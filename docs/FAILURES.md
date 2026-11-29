@@ -159,3 +159,19 @@ A later connection reached a Tesla T4 and produced a verified full-model
 checkpoint after the first weight-changing optimizer update. The checkpoint
 archive was verified within the runtime. A copy outside Colab could not be
 verified. [Checkpoint receipt](../results/phase3_t4_first_checkpoint_20261129.json)
+
+## Phase 3 runtime ended and training restarted (2026-11-30 IST)
+
+Colab showed no active session when reopened. The last verified observation
+of the prior run was step 61. A complete step 20 checkpoint and both frozen
+input files were verified on the desktop. Transfer through terminal output
+was blocked by automatic review because it would expose private checkpoint
+bytes through that channel. The backup stayed on the desktop.
+
+The replacement started a fresh run on a free Tesla T4 using the same
+pinned source, model, configuration, and seed. It rebuilds the frozen
+inputs from the official TRAIN sources and checks their digests. This repeats
+the early optimizer steps. The recorded elapsed time from the previous run
+is a lower bound. The eventual cost report must keep that time separate
+from the successful run.
+[Restart receipt](../results/phase3_t4_public_restart_20261130.json)
