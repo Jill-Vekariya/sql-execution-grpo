@@ -42,3 +42,13 @@ weights and produced a checkpoint with adapter, trainer, optimizer,
 scheduler, RNG and scaler state. The fixture supplies a precision and
 checkpoint check. Full-epoch validation accuracy is pending.
 [Saved smoke-test result](../results/phase3_t4_precision_smoke_20261129.json)
+
+## First full-model checkpoint
+
+The restarted Colab run verified the frozen input hashes, initialized the
+pinned Qwen model on a free Tesla T4 and passed the 120 tests. The first
+weight-changing optimizer update occurred at step 2 of 807. The step 2 ZIP
+was checked against its manifest and contains the full trainer state, including
+the optimizer, scheduler, RNG and FP16 gradient scaler. The checkpoint was
+verified within the runtime. The full epoch and validation results are pending.
+[Run receipt](../results/phase3_t4_first_checkpoint_20261129.json)

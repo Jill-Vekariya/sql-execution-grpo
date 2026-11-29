@@ -1,0 +1,55 @@
+{
+  "phase": 3,
+  "observed_date": "2026-11-29",
+  "status": "training",
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "model_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "source_commit": "179aa53fa0e20d57ee62bb2487348bf26dcfccd9",
+  "source_config": "configs/free_batch8_v2/sft_t4_resume.json",
+  "hardware": {
+    "provider": "Colab free tier",
+    "gpu": "Tesla T4",
+    "gpu_memory_mib": 15360,
+    "fp16_compute": true,
+    "trainable_parameter_dtype": "torch.float32",
+    "trainable_parameters": 33030144
+  },
+  "frozen_inputs": {
+    "eligible_train": {
+      "records": 12908,
+      "sha256": "0af7954617e81a26b5fda24a2923c68477792043ca2c464e00e17f62c319b290"
+    },
+    "val": {
+      "records": 2304,
+      "sha256": "37e7187b1e3d8fdd463f1173f822da84fa227874a42b7441b0b169ddbb6a0cef"
+    },
+    "runtime_zip": {
+      "bytes": 2301368,
+      "sha256": "3f673ee014fd79bddeb8ac09fc61f7eb19aec0afae28f6b01feddbff3f303e16",
+      "scope": "current Colab runtime"
+    }
+  },
+  "first_adapter_update": {
+    "step": 2,
+    "planned_steps": 807,
+    "optimizer_step_skipped": false,
+    "adapter_weights_changed": true,
+    "elapsed_s": 100.83228458300005
+  },
+  "full_trainer_checkpoint": {
+    "step": 2,
+    "file_name": "sqlrl-phase3-t4-step-2.zip",
+    "bytes": 230883443,
+    "sha256": "7a97e48e97f3d143fe5a707f1105089dea94f5fac022003a48333a85a1a1226a",
+    "all_required_files_verified": true,
+    "scope": "current Colab runtime"
+  },
+  "pytest": {
+    "passed": 120,
+    "elapsed_s": 5.19
+  },
+  "cash_spend_usd": 0,
+  "training_gpu_hours_final": null,
+  "val_results": null,
+  "final_test_accessed": false
+}

@@ -154,3 +154,8 @@ and no complete full-model checkpoint. Two attempts stayed on Connecting.
 Full SFT and validation remain pending. The notebook now has a restart cell
 that fetches the exact trainer commit and locked dependencies from public sources.
 [Saved runtime receipt](../results/phase3_t4_runtime_20261129.json)
+
+A later connection reached a Tesla T4 and produced a verified full-model
+checkpoint after the first weight-changing optimizer update. The checkpoint
+archive was verified within the runtime. A copy outside Colab could not be
+verified. [Checkpoint receipt](../results/phase3_t4_first_checkpoint_20261129.json)
