@@ -129,3 +129,10 @@ error message for 352 of 352
 original SQLite errors. It skipped 340 cases whose official TRAIN database
 snapshots were unavailable under the targeted restore.
 See the [failure analysis](GOLD_QUERY_FAILURE_ANALYSIS.md) and [replay receipt](../results/gold_recheck_20261129.json).
+
+## Phase 2 hosted baseline (2026-11-29)
+
+Gemini generation returned HTTP 503 on the first frozen VAL request and one
+retry. The full run is pending under the 20-request daily Free tier cap.
+The prior T4 SFT attempt failed before a checkpoint when CUDA rejected
+BFloat16 during gradient unscaling. [Aggregate status](../results/phase2_val_aggregates_20261129.json)

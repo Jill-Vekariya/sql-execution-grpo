@@ -39,24 +39,28 @@
       "cost_usd": null
     },
     "Base few-shot": {
-      "status": "generation_running",
-      "imported_predictions": 1632,
-      "last_observed_predictions": 1632,
-      "last_observed_utc": "2026-11-19T19:13:35.583867+00:00",
-      "accuracy": null,
-      "last_user_reported_predictions": 872,
-      "current_runtime_count_verified": true
+      "status": "completed",
+      "predictions": 2304,
+      "summary": "results/phase2_val_aggregates_20261129.json",
+      "accuracy": 0.6328125,
+      "ci95": [
+        0.5711526234136168,
+        0.6902863364685168
+      ],
+      "cost_usd": null
     },
     "Frontier": {
-      "status": "blocked_owner_free_project_credential",
+      "status": "paused_provider_unavailable",
       "predictions": 0,
-      "api_requests_made_in_this_continuation": 0,
-      "accuracy": null
+      "accuracy": null,
+      "cost_usd": null,
+      "evidence": "results/phase2_val_aggregates_20261129.json"
     },
     "SFT": {
-      "status": "queued_after_few_shot",
+      "status": "prior_attempt_failed_before_first_optimizer_step",
       "complete_checkpoint_observed": false,
-      "accuracy": null
+      "accuracy": null,
+      "evidence": "results/phase2_val_aggregates_20261129.json"
     },
     "GRPO": {
       "status": "future_phase_5",
@@ -5249,7 +5253,8 @@
   "latest_resume_evidence": "results/resume_20261120.json",
   "gold_failure_analysis": "results/gold_failure_analysis_20261119.json",
   "current_blockers": [
-    "Hosted baseline requires an authorized Free-tier API key configured in Colab Secrets; owner setup pending."
+    "The configured Gemini baseline returned HTTP 503 twice. The free-tier quota requires at least 116 successful quota days for the full validation cohort.",
+    "The prior T4 SFT attempt failed before a checkpoint on a CUDA BFloat16 unscale operation."
   ],
   "resolved_access_blocker": "Owner yes; Google authorization and checksum-verified backup restore succeeded."
 }

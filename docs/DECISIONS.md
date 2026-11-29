@@ -263,3 +263,11 @@ the recorded failure mechanism. A rewritten query would require a separate
 annotation review and would change the comparison with the existing baseline.
 The [replay evidence](../results/gold_recheck_20261129.json) records coverage and the checksums
 used for the replays.
+
+## Phase 2 validation reporting (2026-11-29)
+
+Record paired database-bootstrap comparisons on the frozen VAL questions.
+The Spider difficulty breakdown uses the pinned official hardness rules on
+the original parsed SQL. BIRD VAL difficulty stays unknown because the
+original BIRD TRAIN annotations lack difficulty labels. Publish aggregate
+metrics and retain the full evidence separately. [Aggregate results](../results/phase2_val_aggregates_20261129.json)

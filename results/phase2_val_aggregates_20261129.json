@@ -1,0 +1,282 @@
+{
+  "scope": "Aggregate results for the frozen project validation cohort",
+  "validation_questions": 2304,
+  "qwen_zero_shot": {
+    "n": 2304,
+    "databases": 31,
+    "execution_accuracy": 0.6475694444444444,
+    "execution_accuracy_ci95": [
+      0.5867580856681543,
+      0.7052655075187969
+    ],
+    "ci_method": "database_cluster_percentile_bootstrap",
+    "bootstrap_seed": 42,
+    "bootstrap_samples": 2000,
+    "valid_sql_rate": 0.9383680555555556,
+    "timeout_rate": 0.003472222222222222,
+    "gold_errors": 26,
+    "average_output_tokens": 44.53081597222222,
+    "token_counts_complete": true,
+    "total_cost_usd": null,
+    "average_latency_s": 12.014086556303813,
+    "average_generation_latency_s": 11.832127707034727,
+    "by_difficulty": {
+      "unknown": {
+        "n": 2304,
+        "accuracy": 0.6475694444444444,
+        "ci95": [
+          0.5867580856681543,
+          0.7052655075187969
+        ]
+      }
+    }
+  },
+  "qwen_few_shot": {
+    "n": 2304,
+    "databases": 31,
+    "execution_accuracy": 0.6328125,
+    "execution_accuracy_ci95": [
+      0.5711526234136168,
+      0.6902863364685168
+    ],
+    "ci_method": "database_cluster_percentile_bootstrap",
+    "bootstrap_seed": 42,
+    "bootstrap_samples": 2000,
+    "valid_sql_rate": 0.9292534722222222,
+    "timeout_rate": 0.004774305555555556,
+    "gold_errors": 26,
+    "average_output_tokens": 45.138020833333336,
+    "token_counts_complete": true,
+    "total_cost_usd": null,
+    "average_latency_s": 27.286115401665786,
+    "average_generation_latency_s": 27.10176343031598,
+    "by_difficulty": {
+      "unknown": {
+        "n": 2304,
+        "accuracy": 0.6328125,
+        "ci95": [
+          0.5711526234136168,
+          0.6902863364685168
+        ]
+      }
+    }
+  },
+  "paired": {
+    "comparison": "zero-shot minus few-shot",
+    "wins": 151,
+    "losses": 117,
+    "ties": 2036,
+    "delta": 0.014756944444444444,
+    "delta_ci95": [
+      -0.0022694252932127087,
+      0.032091391162399695
+    ],
+    "distinguishable_at_95pct": false
+  },
+  "difficulty_by_dataset": {
+    "zero-shot": {
+      "by_dataset": {
+        "spider": {
+          "n": 1028,
+          "databases": 21,
+          "execution_accuracy": 0.730544747081712,
+          "execution_accuracy_ci95": [
+            0.6503524380817959,
+            0.8155736473778303
+          ],
+          "ci_method": "database_cluster_percentile_bootstrap",
+          "bootstrap_seed": 42,
+          "bootstrap_samples": 2000,
+          "valid_sql_rate": 0.9688715953307393,
+          "timeout_rate": 0.0,
+          "gold_errors": 0,
+          "average_output_tokens": 35.36186770428016,
+          "token_counts_complete": true,
+          "total_cost_usd": null,
+          "average_latency_s": 8.627707887398815,
+          "average_generation_latency_s": 8.552299496653701,
+          "by_difficulty": {
+            "easy": {
+              "n": 242,
+              "accuracy": 0.8760330578512396,
+              "ci95": [
+                0.8195089717416998,
+                0.9246911033846033
+              ]
+            },
+            "extra": {
+              "n": 151,
+              "accuracy": 0.5960264900662252,
+              "ci95": [
+                0.47952302631578947,
+                0.7301739926739925
+              ]
+            },
+            "hard": {
+              "n": 260,
+              "accuracy": 0.6307692307692307,
+              "ci95": [
+                0.5130575980392157,
+                0.7611940298507462
+              ]
+            },
+            "medium": {
+              "n": 375,
+              "accuracy": 0.76,
+              "ci95": [
+                0.6723765686292452,
+                0.8533333333333334
+              ]
+            }
+          }
+        },
+        "bird": {
+          "n": 1276,
+          "databases": 10,
+          "execution_accuracy": 0.5807210031347962,
+          "execution_accuracy_ci95": [
+            0.48161473749805267,
+            0.6472614775302226
+          ],
+          "ci_method": "database_cluster_percentile_bootstrap",
+          "bootstrap_seed": 42,
+          "bootstrap_samples": 2000,
+          "valid_sql_rate": 0.9137931034482759,
+          "timeout_rate": 0.006269592476489028,
+          "gold_errors": 26,
+          "average_output_tokens": 51.91771159874608,
+          "token_counts_complete": true,
+          "total_cost_usd": null,
+          "average_latency_s": 14.742297584230409,
+          "average_generation_latency_s": 14.474497142984333,
+          "by_difficulty": {
+            "unknown": {
+              "n": 1276,
+              "accuracy": 0.5807210031347962,
+              "ci95": [
+                0.48161473749805267,
+                0.6472614775302226
+              ]
+            }
+          }
+        }
+      }
+    },
+    "few-shot": {
+      "by_dataset": {
+        "spider": {
+          "n": 1028,
+          "databases": 21,
+          "execution_accuracy": 0.7110894941634242,
+          "execution_accuracy_ci95": [
+            0.6245123012147693,
+            0.7995523169743005
+          ],
+          "ci_method": "database_cluster_percentile_bootstrap",
+          "bootstrap_seed": 42,
+          "bootstrap_samples": 2000,
+          "valid_sql_rate": 0.9766536964980544,
+          "timeout_rate": 0.0,
+          "gold_errors": 0,
+          "average_output_tokens": 36.35019455252918,
+          "token_counts_complete": true,
+          "total_cost_usd": null,
+          "average_latency_s": 22.60651302454379,
+          "average_generation_latency_s": 22.52640112108175,
+          "by_difficulty": {
+            "easy": {
+              "n": 242,
+              "accuracy": 0.859504132231405,
+              "ci95": [
+                0.810477248646103,
+                0.9061041338282402
+              ]
+            },
+            "extra": {
+              "n": 151,
+              "accuracy": 0.6158940397350994,
+              "ci95": [
+                0.4774610703418651,
+                0.7821815855054893
+              ]
+            },
+            "hard": {
+              "n": 260,
+              "accuracy": 0.6076923076923076,
+              "ci95": [
+                0.48053040341578324,
+                0.7418211143695015
+              ]
+            },
+            "medium": {
+              "n": 375,
+              "accuracy": 0.7253333333333334,
+              "ci95": [
+                0.6345164347464288,
+                0.8200703426367143
+              ]
+            }
+          }
+        },
+        "bird": {
+          "n": 1276,
+          "databases": 10,
+          "execution_accuracy": 0.5697492163009404,
+          "execution_accuracy_ci95": [
+            0.4716872695727608,
+            0.6373247237343626
+          ],
+          "ci_method": "database_cluster_percentile_bootstrap",
+          "bootstrap_seed": 42,
+          "bootstrap_samples": 2000,
+          "valid_sql_rate": 0.8910658307210031,
+          "timeout_rate": 0.008620689655172414,
+          "gold_errors": 26,
+          "average_output_tokens": 52.21786833855799,
+          "token_counts_complete": true,
+          "total_cost_usd": null,
+          "average_latency_s": 31.056202583234292,
+          "average_generation_latency_s": 30.78787036910343,
+          "by_difficulty": {
+            "unknown": {
+              "n": 1276,
+              "accuracy": 0.5697492163009404,
+              "ci95": [
+                0.4716872695727608,
+                0.6373247237343626
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "difficulty_label_counts": {
+    "easy": 242,
+    "extra": 151,
+    "hard": 260,
+    "medium": 375,
+    "unknown": 1276
+  },
+  "spider_hardness_revision": "b7b5b8c890cd30e35427348bb9eb8c6d1350ca7c",
+  "hosted_gemini": {
+    "model": "gemini-3.8-flash",
+    "status": "paused_provider_unavailable",
+    "predictions": 0,
+    "accuracy": null,
+    "measured_cost_usd": null,
+    "validation_attempt_statuses": [
+      503,
+      503
+    ],
+    "free_requests_per_day": 20,
+    "minimum_quota_days": 116
+  },
+  "sft": {
+    "status": "prior_attempt_failed_before_first_optimizer_step",
+    "failure": "CUDA BFloat16 unscale unsupported in the attempted setup",
+    "trained_checkpoint": false,
+    "accuracy": null
+  },
+  "final_test_accessed": false
+}

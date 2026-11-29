@@ -1,0 +1,46 @@
+# Phase 2 validation baselines
+
+The saved Qwen baselines each cover all 2,304 project VAL questions across
+31 databases. The few-shot import preserves the earlier 600,
+1,552 and 1,632 answer prefixes. The verification checked the compressed
+prediction bytes, evaluation inputs, ordered cohort and reproduced metrics.
+
+| System | Execution accuracy and 95% CI | Valid SQL | Timeout | Mean output tokens |
+|---|---:|---:|---:|---:|
+| Zero-shot | 64.76% [58.68, 70.53] | 93.84% | 0.35% | 44.53 |
+| Few-shot | 63.28% [57.12, 69.03] | 92.93% | 0.48% | 45.14 |
+
+Zero-shot was correct where few-shot was wrong on 151 questions.
+Few-shot was correct where zero-shot was wrong on 117. The
+zero-shot minus few-shot difference was 1.48 percentage points,
+with a paired database-bootstrap 95% interval of
+[-0.23, 3.21] percentage points. The interval includes zero.
+
+The archived Qwen summaries retain their original scores. A supplemental report
+applies the pinned official Spider hardness rules to parsed gold SQL for all
+1,028 Spider VAL questions. The original BIRD TRAIN annotations supply no
+difficulty labels for the 1,276 BIRD VAL questions, which are reported as
+unknown. Both Qwen runs retain the same cohort, prompts and comparator. The
+price field in the saved Qwen evaluations is null, so measured cost stays unknown.
+
+[Aggregate result file](../results/phase2_val_aggregates_20261129.json)
+
+Full predictions and per-question records are retained separately.
+
+## Hosted baseline
+
+The authorized Colab CPU runtime authenticated to Gemini's model metadata
+endpoint with the existing secret. A synthetic generation request timed out.
+The first frozen VAL payload matched its checksum and returned HTTP 503
+`UNAVAILABLE`. One retry returned the same status. The hosted baseline has
+zero of 2,304 predictions and no measured execution score or cost.
+
+The project's AI Studio dashboard lists 5 requests per minute, 250,000 input
+tokens per minute and 20 requests per day for Gemini 3.8 Flash at the Free
+tier. The full one-request-per-question benchmark therefore requires at least
+116 quota days under uninterrupted successful use of this quota. Billing and
+the fixed model, request format, output cap and validation cohort remain
+as configured.
+
+The aggregate result file records both HTTP statuses. The [provider rate-limit documentation](https://aistudio.google.com/docs/rate-limits)
+explains project-level enforcement and daily resets.

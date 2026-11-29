@@ -2,15 +2,17 @@
 
 Study whether execution rewards improve a small Qwen model beyond prompting and LoRA SFT, with auditable costs and reward exploits.
 
-**Work in progress: one complete validation baseline is measured. Few-shot, SFT and hosted comparisons remain incomplete; no RL improvement or released adapter is claimed.** [Saved status](results/project_status.json).
+**Work in progress. Both Qwen validation baselines are complete. Hosted Gemini, trained SFT, and GRPO results are pending.** [Saved status](results/project_status.json)
 
 | System | Validation execution accuracy / 95% CI | Measured cost | Status |
 |---|---|---|---|
 | Base zero-shot | **64.76% [58.68, 70.53]** | Unknown | Complete |
-| Base few-shot | Not measured | Unknown | 1,632/2,304 saved; generation resumed |
-| Hosted / frontier | Not measured | Unknown | Owner-managed free API credential pending |
-| SFT | Not measured | Unknown | No trained checkpoint verified |
+| Base few-shot | **63.28% [57.12, 69.03]** | Unknown | Complete |
+| Hosted / frontier | Not measured | Unknown | Paused after provider HTTP 503 |
+| SFT | Not measured | Unknown | First T4 training attempt failed before a checkpoint |
 | GRPO | Not measured | Unknown | Future Phase 5 |
+
+[Validation results, paired comparison, and difficulty breakdown](docs/PHASE2_BASELINES.md)
 
 The measured system is pinned Qwen3-4B-Instruct-2507, NF4/FP16, seed 42, generation batch size 8. On **2,304 questions across 31 held-out databases**, it answers **1,492** correctly under this project's stricter SQLite comparator. The interval uses **2,000 database-cluster bootstrap samples**. These are project VAL results, not official benchmark leaderboard scores. [Raw outputs, config and environment](results/free_runs_batch8_v2/base_zero); [evaluation](results/free_runs_batch8_v2/base_zero_evaluation/summary.json); [recomputed evidence](results/saved_baseline_check_20261118.json).
 
