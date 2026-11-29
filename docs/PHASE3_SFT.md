@@ -1,0 +1,34 @@
+# Phase 3 SFT on a free Tesla T4
+
+The pinned TRL trainer casts trainable 4-bit PEFT parameters to BFloat16.
+The previous FP16 training attempt failed during CUDA gradient unscaling
+before saving a checkpoint. For FP16 training, cast only trainable parameters
+to FP32 after constructing the trainer and before creating its optimizer.
+The quantized model retains its configured NF4 weights and FP16 compute dtype.
+
+The restart uses the original 12,908 training and 2,304 validation records,
+the original model revision, LoRA configuration, seed and one-epoch schedule.
+Both processed inputs must match their recorded SHA-256 values. Their
+stored schema and SQL labels are sufficient for supervised loss. The
+execution evaluator still requires the frozen validation SQLite files.
+
+The training run records the first confirmed adapter update, saves its full
+trainer checkpoint and continues the same optimizer schedule. Periodic
+checkpoints contain the adapter, optimizer, scheduler, RNG and FP16 scaler
+state. A session time limit requests a checkpoint at an optimizer boundary.
+The final adapter is selected after the full epoch.
+
+Set up the locked environment using `requirements-free.lock` and place the
+two verified JSONL inputs under `data/processed`. Run from the project root.
+
+```sh
+PYTHONPATH=src python -m sqlrl.train_sft.run \
+  --config configs/free_batch8_v2/sft_t4_resume.json --session-seconds 7500
+```
+
+Resume using the same source commit, config and data with
+`--resume-from-checkpoint` pointing to the newest complete trainer checkpoint.
+The training GPU-hour report sums recorded trainer sessions. An unexpected
+runtime loss is counted through the most recent recorded step.
+
+[TRL 1.17.1 implementation](https://github.com/huggingface/trl/blob/v1.17.1/trl/trainer/sft_trainer.py#L947)
