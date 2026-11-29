@@ -32,3 +32,13 @@ The training GPU-hour report sums recorded trainer sessions. An unexpected
 runtime loss is counted through the most recent recorded step.
 
 [TRL 1.17.1 implementation](https://github.com/huggingface/trl/blob/v1.17.1/trl/trainer/sft_trainer.py#L947)
+
+## CUDA verification
+
+A synthetic Qwen3 fixture used the locked TRL, PEFT and CUDA stack on a Tesla
+T4. The trainer had BFloat16 trainable weights before the correction and
+FP32 trainable weights after it. Two optimizer steps changed the adapter
+weights and produced a checkpoint with adapter, trainer, optimizer,
+scheduler, RNG and scaler state. The fixture supplies a precision and
+checkpoint check. Full-epoch validation accuracy is pending.
+[Saved smoke-test result](../results/phase3_t4_precision_smoke_20261129.json)

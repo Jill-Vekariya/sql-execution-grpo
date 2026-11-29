@@ -1,0 +1,27 @@
+{
+  "scope": "Synthetic two-step Qwen3 fixture, with the pinned T4 training stack",
+  "synthetic_model": true,
+  "gpu": "Tesla T4",
+  "before_trainable_dtypes": [
+    "torch.bfloat16"
+  ],
+  "after_trainable_dtypes": [
+    "torch.float32"
+  ],
+  "optimizer_steps": 2,
+  "adapter_weights_changed": true,
+  "full_checkpoint": true,
+  "checkpoint_components": [
+    "adapter",
+    "trainer_state",
+    "optimizer",
+    "scheduler",
+    "rng",
+    "scaler"
+  ],
+  "training_source_commit": "179aa53fa0e20d57ee62bb2487348bf26dcfccd9",
+  "tests_passed_t4_environment": 120,
+  "original_sft_epoch_complete": false,
+  "validation_execution_accuracy": null,
+  "final_test_accessed": false
+}

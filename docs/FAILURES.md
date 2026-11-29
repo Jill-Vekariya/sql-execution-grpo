@@ -136,3 +136,12 @@ Gemini generation returned HTTP 503 on the first frozen VAL request and one
 retry. The full run is pending under the 20-request daily Free tier cap.
 The prior T4 SFT attempt failed before a checkpoint when CUDA rejected
 BFloat16 during gradient unscaling. [Aggregate status](../results/phase2_val_aggregates_20261129.json)
+
+## Phase 3 prior CUDA failure reproduced at initialization (2026-11-29)
+
+TRL initialized the trainable 4-bit adapter weights as BFloat16 in an FP16
+trainer. The earlier full-model run failed while unscaling CUDA gradients.
+The corrected synthetic T4 fixture changed its adapter weights and saved
+a complete checkpoint. The full training corpus is rebuilt from official
+TRAIN sources and verified before the corrected run starts.
+[Saved smoke-test result](../results/phase3_t4_precision_smoke_20261129.json)

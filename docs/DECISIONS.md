@@ -271,3 +271,11 @@ The Spider difficulty breakdown uses the pinned official hardness rules on
 the original parsed SQL. BIRD VAL difficulty stays unknown because the
 original BIRD TRAIN annotations lack difficulty labels. Publish aggregate
 metrics and retain the full evidence separately. [Aggregate results](../results/phase2_val_aggregates_20261129.json)
+
+## Phase 3 Tesla T4 precision (2026-11-29)
+
+Keep the original run's NF4 base and FP16 compute. Restore FP32 only for the
+trainable adapters after TRL creates them, before the FP16 optimizer stage.
+Use the original one-epoch schedule and exact TRAIN/VAL hashes. Save the first
+verified update and periodic resumable checkpoints.
+[Saved smoke-test result](../results/phase3_t4_precision_smoke_20261129.json)
