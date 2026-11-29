@@ -254,3 +254,12 @@ See [the verification receipt](../results/phase0_reverification_20261129.json).
 
 See the model cards for [Qwen3-4B-Instruct-2507](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507)
 and [Qwen3.5-4B](https://huggingface.co/Qwen/Qwen3.5-4B).
+
+## Phase 1 gold-query replay (2026-11-29)
+
+Preserve the original gold SQL, executor limits, result comparator, and VAL
+denominator. Replaying a gold failure on a byte-matching snapshot can establish
+the recorded failure mechanism. A rewritten query would require a separate
+annotation review and would change the comparison with the existing baseline.
+The [replay evidence](../results/gold_recheck_20261129.json) records coverage and the checksums
+used for the replays.

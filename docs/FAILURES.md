@@ -119,3 +119,13 @@ that a label is incorrect; inspect the error and original annotation first.
 - Hosted baseline: the public Colab wrapper still lacks the required output
   controls and usage/version receipts. The existing owner-managed free API
   credential/billing-disabled gate remains; no hosted inference was performed.
+
+## Phase 1 gold-query audit (2026-11-29)
+
+The near-100% gold execution target remains unmet. The frozen TRAIN/VAL audit
+executed 15,651 of 16,371 queries. The latest
+replay reran 380 previously failing cases and reproduced the saved SQLite
+error message for 352 of 352
+original SQLite errors. It skipped 340 cases whose official TRAIN database
+snapshots were unavailable under the targeted restore.
+See the [failure analysis](GOLD_QUERY_FAILURE_ANALYSIS.md) and [replay receipt](../results/gold_recheck_20261129.json).

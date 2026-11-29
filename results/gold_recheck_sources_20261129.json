@@ -1,0 +1,140 @@
+{
+  "purpose": "Restore selected official TRAIN database files from a byte-matching mirror for Phase 1 diagnostics",
+  "mirror_revision": "2c2b4c153abb088942737b3c58340e333f699a96",
+  "known_fingerprints": "results/data_audit.json",
+  "planned_bytes": 236556288,
+  "download_selection_cap_bytes": 268435456,
+  "sources": [
+    {
+      "database": "retail_world",
+      "url": "https://huggingface.co/datasets/Rubyando59/ml-table-retrieval-benchmarks/resolve/2c2b4c153abb088942737b3c58340e333f699a96/bird/train/train_databases/retail_world/retail_world.sqlite",
+      "status": "already_verified",
+      "sha256": "90ac33a038f95e9f2fae7ed4782b3bbe5e65ee94b7df5422915a745419f77d33",
+      "bytes": 65536,
+      "initial_recovery_url": "https://huggingface.co/datasets/Rubyando59/ml-table-retrieval-benchmarks/resolve/99ff835579b0c8e52675be9f9676b3367ebe142f/bird/train/train_databases/retail_world/retail_world.sqlite"
+    },
+    {
+      "database": "shooting",
+      "url": "https://huggingface.co/datasets/Rubyando59/ml-table-retrieval-benchmarks/resolve/2c2b4c153abb088942737b3c58340e333f699a96/bird/train/train_databases/shooting/shooting.sqlite",
+      "status": "restored",
+      "sha256": "9d96c60a9ef532f6c02b942ac5691eda753937324ddedd2dae7a131185cae82b",
+      "bytes": 180224
+    },
+    {
+      "database": "app_store",
+      "url": "https://huggingface.co/datasets/Rubyando59/ml-table-retrieval-benchmarks/resolve/2c2b4c153abb088942737b3c58340e333f699a96/bird/train/train_databases/app_store/app_store.sqlite",
+      "status": "restored",
+      "sha256": "5abf267faa3c2b25f1b23c0a82bca1ca7b65368b84b16be2a6e7228168a681ef",
+      "bytes": 18018304
+    },
+    {
+      "database": "works_cycles",
+      "url": "https://huggingface.co/datasets/Rubyando59/ml-table-retrieval-benchmarks/resolve/2c2b4c153abb088942737b3c58340e333f699a96/bird/train/train_databases/works_cycles/works_cycles.sqlite",
+      "status": "restored",
+      "sha256": "5a5968b86a2de3cf521294eca7cdc54887830b765e8ca7ab0b103d0f1d7daf1b",
+      "bytes": 114724864
+    },
+    {
+      "database": "student_loan",
+      "url": "https://huggingface.co/datasets/Rubyando59/ml-table-retrieval-benchmarks/resolve/2c2b4c153abb088942737b3c58340e333f699a96/bird/train/train_databases/student_loan/student_loan.sqlite",
+      "status": "restored",
+      "sha256": "8dac8a8757e66599716907071ebdfb20bfd1d06b90d9cecc945dd5a040a0f3b6",
+      "bytes": 307200
+    },
+    {
+      "database": "simpson_episodes",
+      "url": "https://huggingface.co/datasets/Rubyando59/ml-table-retrieval-benchmarks/resolve/2c2b4c153abb088942737b3c58340e333f699a96/bird/train/train_databases/simpson_episodes/simpson_episodes.sqlite",
+      "status": "restored",
+      "sha256": "777172b55c622b0106dc4e0a03a1c1af61a0413d0a358f40e6210b8f0ca64f4d",
+      "bytes": 753664
+    },
+    {
+      "database": "restaurant",
+      "url": "https://huggingface.co/datasets/Rubyando59/ml-table-retrieval-benchmarks/resolve/2c2b4c153abb088942737b3c58340e333f699a96/bird/train/train_databases/restaurant/restaurant.sqlite",
+      "status": "restored",
+      "sha256": "39dbaf39bf244e1062e50d3be9dfd952320bd12e8471a58ae93db6ff83d57504",
+      "bytes": 806912
+    },
+    {
+      "database": "video_games",
+      "url": "https://huggingface.co/datasets/Rubyando59/ml-table-retrieval-benchmarks/resolve/2c2b4c153abb088942737b3c58340e333f699a96/bird/train/train_databases/video_games/video_games.sqlite",
+      "status": "restored",
+      "sha256": "d45a2b2e9014c1bac97ab0a94ca71a3d17632f046e48e3766134d01f5e155641",
+      "bytes": 2547712
+    },
+    {
+      "database": "books",
+      "url": "https://huggingface.co/datasets/Rubyando59/ml-table-retrieval-benchmarks/resolve/2c2b4c153abb088942737b3c58340e333f699a96/bird/train/train_databases/books/books.sqlite",
+      "status": "restored",
+      "sha256": "8b34bb9752cb1550a622945e1b814b5978cd9435a00ab037c2758b552a7f856e",
+      "bytes": 4337664
+    },
+    {
+      "database": "food_inspection",
+      "url": "https://huggingface.co/datasets/Rubyando59/ml-table-retrieval-benchmarks/resolve/2c2b4c153abb088942737b3c58340e333f699a96/bird/train/train_databases/food_inspection/food_inspection.sqlite",
+      "status": "restored",
+      "sha256": "c76a6576ba7fe150e12b64a9eefa0ad418b10449f771f91830a87319e34f64c1",
+      "bytes": 5021696
+    },
+    {
+      "database": "hockey",
+      "url": "https://huggingface.co/datasets/Rubyando59/ml-table-retrieval-benchmarks/resolve/2c2b4c153abb088942737b3c58340e333f699a96/bird/train/train_databases/hockey/hockey.sqlite",
+      "status": "restored",
+      "sha256": "2987cba3921e2544fcd4603eccf5ff97b17f63103d8feb6fb908d55eb5bd9ba2",
+      "bytes": 6893568
+    },
+    {
+      "database": "movies_4",
+      "url": "https://huggingface.co/datasets/Rubyando59/ml-table-retrieval-benchmarks/resolve/2c2b4c153abb088942737b3c58340e333f699a96/bird/train/train_databases/movies_4/movies_4.sqlite",
+      "status": "restored",
+      "sha256": "65bdaa5265e5d84fc97cc22eb977bff86755c7d07f2f607d7bb3d9e36046afcd",
+      "bytes": 13070336
+    },
+    {
+      "database": "olympics",
+      "url": "https://huggingface.co/datasets/Rubyando59/ml-table-retrieval-benchmarks/resolve/2c2b4c153abb088942737b3c58340e333f699a96/bird/train/train_databases/olympics/olympics.sqlite",
+      "status": "restored",
+      "sha256": "c34a94838914a78f62c2989b729907aa9f58cd45b93567ab211a8a840957e074",
+      "bytes": 18145280
+    },
+    {
+      "database": "retail_complains",
+      "url": "https://huggingface.co/datasets/Rubyando59/ml-table-retrieval-benchmarks/resolve/2c2b4c153abb088942737b3c58340e333f699a96/bird/train/train_databases/retail_complains/retail_complains.sqlite",
+      "status": "restored",
+      "sha256": "03dce545a321d5564f5ac1ccd123bd5948c90ef7b56253fea534e11235cbe8bc",
+      "bytes": 25133056
+    },
+    {
+      "database": "address",
+      "url": "https://huggingface.co/datasets/Rubyando59/ml-table-retrieval-benchmarks/resolve/2c2b4c153abb088942737b3c58340e333f699a96/bird/train/train_databases/address/address.sqlite",
+      "status": "restored",
+      "sha256": "cc75a98289fc6998bb0cc314306b92277f23c97000ef3f2bd0d8b220cb1e8771",
+      "bytes": 26550272
+    }
+  ],
+  "deferred_databases": [
+    "public_review_platform",
+    "chicago_crime",
+    "social_media",
+    "movielens",
+    "airline",
+    "sales",
+    "image_and_language",
+    "food_inspection_2",
+    "menu",
+    "software_company",
+    "sales_in_weather",
+    "authors",
+    "retails",
+    "coinmarketcap",
+    "music_platform_2",
+    "talkingdata",
+    "language_corpus",
+    "world_development_indicators",
+    "movie_platform",
+    "codebase_comments",
+    "donor",
+    "bike_share_1"
+  ],
+  "final_test_accessed": false
+}
