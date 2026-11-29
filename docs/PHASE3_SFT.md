@@ -52,3 +52,10 @@ was checked against its manifest and contains the full trainer state, including
 the optimizer, scheduler, RNG and FP16 gradient scaler. The checkpoint was
 verified within the runtime. The full epoch and validation results are pending.
 [Run receipt](../results/phase3_t4_first_checkpoint_20261129.json)
+
+## Verified checkpoint copy outside Colab
+
+The step 20 checkpoint ZIP was downloaded and its SHA-256 matched the
+verified Colab archive byte for byte. The run had reached step 40 of 807
+at the next recorded check. The full epoch and validation remain pending.
+[Backup and progress receipt](../results/phase3_t4_checkpoint_backup_20261129.json)

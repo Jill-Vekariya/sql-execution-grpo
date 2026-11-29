@@ -1,0 +1,28 @@
+{
+  "phase": 3,
+  "observed_date": "2026-11-29",
+  "status": "training",
+  "source_commit": "179aa53fa0e20d57ee62bb2487348bf26dcfccd9",
+  "gpu": "Tesla T4",
+  "gpu_provider": "Colab free tier",
+  "cash_spend_usd": 0,
+  "downloaded_checkpoint": {
+    "step": 20,
+    "file_name": "sqlrl-phase3-t4-step-20.zip",
+    "bytes": 369173014,
+    "sha256": "87176d64eab019e269f481de91c892082480ca04e0d781724eb25422c6ff111f",
+    "runtime_and_desktop_sha256_match": true,
+    "all_required_files_verified_in_runtime": true
+  },
+  "trainer_progress": {
+    "step": 40,
+    "planned_steps": 807,
+    "elapsed_s": 1839.640211381,
+    "complete_checkpoints_in_runtime": [
+      30,
+      40
+    ]
+  },
+  "val_results": null,
+  "final_test_accessed": false
+}
