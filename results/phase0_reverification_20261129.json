@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "checked_on": "2026-11-29",
+  "source_commit": "23ec897ece7e0eb23babb4ca4c7e8ad2be30ca9a",
+  "scope": "TRAIN and VAL manifests from official TRAIN only",
+  "split_seed": 42,
+  "splits": {
+    "train": {
+      "questions": 14067,
+      "databases": 178,
+      "by_dataset": {
+        "bird": 8137,
+        "spider": 5930
+      },
+      "manifest_sha256": "87a08cc5faba8aca42bff16358ce23af1602dfd223f0e215b1b33feaee81e24f"
+    },
+    "val": {
+      "questions": 2304,
+      "databases": 31,
+      "by_dataset": {
+        "bird": 1276,
+        "spider": 1028
+      },
+      "manifest_sha256": "7a9bd16649b60245d1dd1d2bdeeccee298889dbefc24b40bbad6ff1aa3fc389c"
+    }
+  },
+  "eligible_train": {
+    "questions": 12908,
+    "manifest_sha256": "60d16615a69d97c2b3d30104f3186e1126428d999bd255fdf8b006e4c07367c3"
+  },
+  "duplicate_count": 57,
+  "duplicate_removals_by_split": {
+    "val": 3,
+    "train": 54
+  },
+  "overlapping_database_ids": 0,
+  "overlapping_database_fingerprints": 0,
+  "overlapping_question_digests": 0,
+  "source_questions": {
+    "spider": 7000,
+    "bird": 9428
+  },
+  "final_test_accessed": false,
+  "final_checks_deferred_to_phase_9": [
+    "database overlap",
+    "question deduplication",
+    "manifest checksum"
+  ],
+  "experiment": {
+    "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+    "base_model_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+    "compute": "Free Colab Tesla T4 only",
+    "compute_budget_usd": 0,
+    "hosted_model": "gemini-3.8-flash",
+    "hosted_api_budget_usd": 0,
+    "hosted_billing_requirement": "Free tier with billing disabled"
+  },
+  "passed": true
+}

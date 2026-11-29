@@ -231,3 +231,26 @@ manifest records both stored and uncompressed hashes. scripts/verify_saved_run.p
 supports plain/gzip artifacts, requires the complete ordered VAL cohort, checks
 generation/evaluation input hashes, and replays saved database-bootstrap metrics.
 It does not execute SQL or establish new model accuracy from an incomplete run.
+
+## Phase 0 verification and continuation constraints (2026-11-29)
+
+Keep `Qwen/Qwen3-4B-Instruct-2507` at revision
+`cdbee75f17c01a7cc42f958dc650907174af0554`. Its non-thinking chat template
+supports SQL-only answers, and the pinned checkpoint preserves the comparison
+with the existing zero-shot and few-shot generations. Qwen3.5-4B is the
+newer 4B alternative and would require new comparator runs. The model cards
+do not establish relative SQLite execution accuracy on this validation split.
+
+Use only a free Colab Tesla T4 for SFT and only the existing
+`gemini-3.8-flash` configuration on the free tier with billing disabled.
+The spending limit is USD 0 for compute and USD 0 for hosted inference.
+Obtain approval at each phase boundary before starting the next phase.
+
+The TRAIN and VAL manifest hashes, normalized question hashes and database
+memberships were checked against the existing audit. The eligible TRAIN
+manifest hash and subset membership were also checked. Official dev remains
+reserved for Phase 9.
+See [the verification receipt](../results/phase0_reverification_20261129.json).
+
+See the model cards for [Qwen3-4B-Instruct-2507](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507)
+and [Qwen3.5-4B](https://huggingface.co/Qwen/Qwen3.5-4B).
