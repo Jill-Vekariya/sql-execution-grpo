@@ -1,0 +1,19 @@
+{
+  "phase": 3,
+  "date": "2026-11-29",
+  "training_source_commit": "179aa53fa0e20d57ee62bb2487348bf26dcfccd9",
+  "checkpoint": {
+    "step": 20,
+    "bytes": 369173014,
+    "sha256": "87176d64eab019e269f481de91c892082480ca04e0d781724eb25422c6ff111f"
+  },
+  "restore": {
+    "environment": "Windows Python 3.12.10",
+    "restored_from_real_download": true,
+    "restored_trainer_step": 20,
+    "existing_trainer_state_preserved": true,
+    "wrong_archive_digest_rejected": true
+  },
+  "resume_trial_scope": "file restoration",
+  "final_test_accessed": false
+}

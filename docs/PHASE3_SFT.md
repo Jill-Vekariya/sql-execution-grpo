@@ -59,3 +59,25 @@ The step 20 checkpoint ZIP was downloaded and its SHA-256 matched the
 verified Colab archive byte for byte. The run had reached step 40 of 807
 at the next recorded check. The full epoch and validation remain pending.
 [Backup and progress receipt](../results/phase3_t4_checkpoint_backup_20261129.json)
+
+## Restore after a runtime ends
+
+Keep the verified checkpoint ZIP and its exported SHA-256. Use a clean
+checkout whose training source matches the archive. Put the two frozen
+processed JSONL inputs at the paths in the training configuration. The
+trainer checks their SHA-256 hashes again on resume.
+
+```sh
+python scripts/restore_t4_checkpoint.py /path/to/checkpoint.zip --sha256 "$checkpoint_sha256"
+PYTHONPATH=src python -m sqlrl.train_sft.run \
+  --config configs/free_batch8_v2/sft_t4_resume.json \
+  --resume-from-checkpoint "$verified_checkpoint_directory" --session-seconds 7500
+```
+
+Use the `checkpoint` field printed by the restore command as
+`verified_checkpoint_directory`. The restore validates the archive manifest,
+source bytes, configuration and each member hash before publishing the run
+directory. The downloaded step 20 ZIP passed the restore test in a fresh
+checkout. A second restore preserved the existing trainer state, and a
+wrong ZIP digest was rejected.
+[Restore receipt](../results/phase3_t4_checkpoint_restore_20261129.json)
