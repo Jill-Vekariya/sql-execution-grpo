@@ -145,3 +145,12 @@ The corrected synthetic T4 fixture changed its adapter weights and saved
 a complete checkpoint. The full training corpus is rebuilt from official
 TRAIN sources and verified before the corrected run starts.
 [Saved smoke-test result](../results/phase3_t4_precision_smoke_20261129.json)
+
+## Phase 3 runtime interruption (2026-11-29)
+
+Colab's session manager showed no active runtime when the notebook was reopened.
+The last saved status showed reconstruction of the frozen TRAIN and VAL inputs
+and no complete full-model checkpoint. Two attempts stayed on Connecting.
+Full SFT and validation remain pending. The notebook now has a restart cell
+that fetches the exact trainer commit and locked dependencies from public sources.
+[Saved runtime receipt](../results/phase3_t4_runtime_20261129.json)

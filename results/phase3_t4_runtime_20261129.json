@@ -1,0 +1,26 @@
+{
+  "phase": 3,
+  "observed_date": "2026-11-29",
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "source_commit": "179aa53fa0e20d57ee62bb2487348bf26dcfccd9",
+  "required_hardware": "Free Colab Tesla T4",
+  "cash_spend_usd": 0,
+  "previous_colab_observation": {
+    "last_saved_stage": "building_frozen_train_and_val",
+    "active_sessions_on_reopen": 0,
+    "complete_checkpoints_in_last_saved_status": 0
+  },
+  "continuation": {
+    "runtime_status": "connecting",
+    "runtime_connected": false,
+    "train_artifact_recovered": false,
+    "full_epoch_verified": false,
+    "validation_evaluation_verified": false,
+    "training_gpu_hours": null
+  },
+  "latest_verified_tests": {
+    "count_passed": 120,
+    "source": "results/phase3_t4_precision_smoke_20261129.json"
+  },
+  "final_test_accessed": false
+}
