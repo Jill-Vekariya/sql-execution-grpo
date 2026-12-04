@@ -81,3 +81,12 @@ directory. The downloaded step 20 ZIP passed the restore test in a fresh
 checkout. A second restore preserved the existing trainer state, and a
 wrong ZIP digest was rejected.
 [Restore receipt](../results/phase3_t4_checkpoint_restore_20261129.json)
+
+## Step 20 restored on a free T4
+
+The recovery bundle, frozen input files, and full step 20 trainer state passed
+their SHA-256 checks on a fresh Colab T4. The trainer started with the original
+model, configuration, and seed. Checkpoint continuation is queued for the
+active runtime. After the full epoch, the evaluation checks every frozen VAL
+SQLite snapshot before generating and scoring the SFT predictions.
+[Run receipt](../results/phase3_t4_resume_20261204.json)

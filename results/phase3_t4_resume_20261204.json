@@ -1,0 +1,23 @@
+{
+  "phase": 3,
+  "date_ist": "2026-12-04",
+  "training_source_commit": "179aa53fa0e20d57ee62bb2487348bf26dcfccd9",
+  "seed": 42,
+  "hardware": "Tesla T4, 15360 MiB",
+  "provider": "Colab free tier",
+  "cash_budget_usd": 0,
+  "recovery_bundle_bytes": 372044698,
+  "recovery_bundle_sha256": "ec1a40143f116169ebb4e375b39551224c556bf3199aaaa36eb0422697640cf4",
+  "recovery_bundle_sha256_verified_in_runtime": true,
+  "restored_checkpoint_step": 20,
+  "checkpoint_sha256": "87176d64eab019e269f481de91c892082480ca04e0d781724eb25422c6ff111f",
+  "frozen_input_sha256_verified_in_runtime": true,
+  "optimizer_steps_planned": 807,
+  "training_process_started": true,
+  "checkpoint_continuation_queued": true,
+  "validation_after_full_epoch_queued": true,
+  "validation_databases_require_frozen_sha256_match": true,
+  "final_adapter": null,
+  "validation_results": null,
+  "final_test_accessed": false
+}
