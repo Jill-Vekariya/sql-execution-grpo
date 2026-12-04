@@ -1,0 +1,47 @@
+{
+  "date_ist": "2026-12-04",
+  "verified_commit": "a2f1303634789f31b9b3d0dcae9678077e5e4870",
+  "cash_budget_usd": 0,
+  "train_val_verification": {
+    "manifest_checksums_match": true,
+    "train_questions": 14067,
+    "eligible_train_questions": 12908,
+    "val_questions": 2304,
+    "train_databases": 178,
+    "val_databases": 31,
+    "database_id_overlap": 0,
+    "database_sha256_overlap": 0,
+    "question_hash_overlap": 0,
+    "tests_passed": 120,
+    "zero_shot_saved_metrics_replayed": true,
+    "few_shot_saved_aggregate_consistency_checked": true
+  },
+  "gemini_connection_check": {
+    "model": "gemini-3.8-flash",
+    "receipt_modified_at": "2026-12-04T21:06:24+05:30",
+    "scope": "Synthetic SQL prompt in the existing Colab notebook",
+    "generation_config": {
+      "max_output_tokens": 512,
+      "thinking_level": "LOW"
+    },
+    "model_metadata_http_status": 200,
+    "generation_http_status": 503,
+    "generation_provider_status": "UNAVAILABLE",
+    "generation_elapsed_s": 0.41,
+    "benchmark_predictions_added": 0
+  },
+  "sft": {
+    "checkpoint_host_online": true,
+    "prior_verified_backup_step": 20,
+    "recovery_bundle_bytes": 372044698,
+    "recovery_bundle_sha256_verified": "ec1a40143f116169ebb4e375b39551224c556bf3199aaaa36eb0422697640cf4",
+    "backup_restored": false,
+    "replacement_gpu": "Tesla T4, 15360 MiB",
+    "locked_setup_installed_packages": 79,
+    "training_source_commit": "179aa53fa0e20d57ee62bb2487348bf26dcfccd9",
+    "seed": 42,
+    "training_started": false,
+    "validation_results": null
+  },
+  "final_test_accessed": false
+}

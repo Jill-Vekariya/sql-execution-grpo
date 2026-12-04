@@ -175,3 +175,15 @@ the early optimizer steps. The recorded elapsed time from the previous run
 is a lower bound. The eventual cost report must keep that time separate
 from the successful run.
 [Restart receipt](../results/phase3_t4_public_restart_20261130.json)
+
+## Free-tier continuation check (2026-12-04 IST)
+
+Gemini 3.8 Flash returned HTTP 200 for model metadata and HTTP 503
+`UNAVAILABLE` for a synthetic SQL generation prompt. The check produced
+zero benchmark predictions. The existing zero-cash budget applies.
+
+Colab allocated a free Tesla T4 and installed the locked environment
+from commit `179aa53`. The desktop reconnected and the SHA-256 of the
+step 20 recovery bundle matched the saved receipt. The bundle awaits
+upload to the Colab session. Training and validation results are pending.
+[Continuation receipt](../results/phase03_continuation_20261204.json)
