@@ -91,6 +91,7 @@ active runtime. After the full epoch, the evaluation checks every frozen VAL
 SQLite snapshot before generating and scoring the SFT predictions.
 [Run receipt](../results/phase3_t4_resume_20261204.json)
 
-The resumed trainer reached step 51 and saved a complete checkpoint at
-step 50. Colab verified the step-50 archive and each trainer-state member
-against its SHA-256. The active runtime holds the verified archive.
+The resumed trainer reached step 88. Colab verified the complete step-80
+trainer checkpoint and packaged it with the frozen inputs in a recovery ZIP.
+The new bundle is available in the active runtime. The Drive mount failed,
+and durable backup is pending Drive API authorization.
