@@ -14,6 +14,16 @@
   "frozen_input_sha256_verified_in_runtime": true,
   "optimizer_steps_planned": 807,
   "training_process_started": true,
+  "resumed_step_verified": 30,
+  "last_verified_new_checkpoint": {
+    "step": 30,
+    "elapsed_s_at_observation": 574.507965963,
+    "runtime_archive_name": "sqlrl-phase3-t4-step-30.zip",
+    "archive_bytes": 369011087,
+    "archive_sha256": "678ebf27e8d1bb04455050144b209912000418b03c01ecce3bad20c030aafffa",
+    "trainer_state_members_verified": true,
+    "copy_outside_runtime_verified": false
+  },
   "checkpoint_continuation_queued": true,
   "validation_after_full_epoch_queued": true,
   "validation_databases_require_frozen_sha256_match": true,
