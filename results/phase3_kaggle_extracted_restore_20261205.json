@@ -1,0 +1,32 @@
+{
+  "phase": 3,
+  "date_ist": "2026-12-05",
+  "scope": "Local recovery and notebook preparation, no GPU training",
+  "recovery_step": 20,
+  "planned_optimizer_steps": 807,
+  "remaining_optimizer_steps": 787,
+  "recovery_outer_sha256": "ec1a40143f116169ebb4e375b39551224c556bf3199aaaa36eb0422697640cf4",
+  "checkpoint_manifest_sha256": "ec3be166d7e4f7515afa69436376a163831ad9dfb824673f0cee37560fa218d7",
+  "frozen_input_manifest_sha256": "aa1990736fbc558b5ab2f2e791a2a0ca1b1c6bb534dcf2d2682e31d1224efc91",
+  "checkpoint_files_verified": 19,
+  "restored_input_files": 2,
+  "source_files_verified": 25,
+  "source_payload_sha256": "a9454574f8927aee5451425593585bb303bbeca6e525b1e43825d74bc5a019fb",
+  "notebook_sha256": "9f62c002dda3e47a2f17d01379e81b665c58a0e1b764f323ae7adfe87d62a607",
+  "original_training_commit": "179aa53fa0e20d57ee62bb2487348bf26dcfccd9",
+  "recovery_specific_tests": {
+    "passed": 5,
+    "failed": 0
+  },
+  "nonpinned_windows_python_314_test_attempt": {
+    "passed": 96,
+    "failed": 26,
+    "errors": 3,
+    "note": "Includes locale/platform failures. Does not establish pinned Linux suite status."
+  },
+  "kaggle_cli_authenticated": false,
+  "kaggle_training_started": false,
+  "final_adapter_available": false,
+  "validation_results": null,
+  "final_test_accessed": false
+}
