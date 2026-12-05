@@ -30,7 +30,20 @@
     "bytes": 371752559,
     "sha256": "6b106083ef1b60f53263f683111a648f21444952ea35d5ce684adda40d1ebf6f",
     "frozen_inputs_and_checkpoint_verified_in_runtime": true,
-    "drive_backup_status": "authorization_pending"
+    "drive_backup_status": "runtime_ended_without_verified_external_copy"
+  },
+  "restart_20261205": {
+    "previous_runtime_active": false,
+    "step_80_search_locations": ["Google Drive", "ChatGPT file library", "desktop Downloads and Desktop folders"],
+    "step_80_recovery_zip_found": false,
+    "restored_checkpoint_step": 20,
+    "recovery_bundle_sha256_verified_in_runtime": true,
+    "trainer_process_started": true,
+    "validation_databases_rebuilding": true,
+    "checkpoint_continuation_queued": true,
+    "validation_after_full_epoch_queued": true,
+    "drive_authorization_available": false,
+    "final_test_accessed": false
   },
   "checkpoint_continuation_queued": true,
   "validation_after_full_epoch_queued": true,

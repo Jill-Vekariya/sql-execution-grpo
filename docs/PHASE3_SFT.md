@@ -93,5 +93,10 @@ SQLite snapshot before generating and scoring the SFT predictions.
 
 The resumed trainer reached step 88. Colab verified the complete step-80
 trainer checkpoint and packaged it with the frozen inputs in a recovery ZIP.
-The new bundle is available in the active runtime. The Drive mount failed,
-and durable backup is pending Drive API authorization.
+The runtime ended before a durable copy of that bundle was verified.
+
+On 5 December the trainer resumed on a fresh free T4 from the verified
+step-20 recovery ZIP. The original training and validation inputs passed
+their SHA-256 checks. The notebook restarted database preparation and queued
+checkpoint continuation and the full VAL evaluation. Drive authorization
+remains unavailable in the replacement runtime.
