@@ -100,3 +100,9 @@ step-20 recovery ZIP. The original training and validation inputs passed
 their SHA-256 checks. The notebook restarted database preparation and queued
 checkpoint continuation and the full VAL evaluation. Drive authorization
 remains unavailable in the replacement runtime.
+
+The replacement passed step 35 of 807 and verified a full step-30 checkpoint.
+The recovery ZIP includes the frozen inputs and the optimizer, scheduler,
+gradient scaler, RNG and adapter state. Verification completed within the
+Colab runtime. The download did not complete during the check.
+[Step 30 receipt](../results/phase3_t4_resume_20261204.json#L42)

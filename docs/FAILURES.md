@@ -187,3 +187,10 @@ from commit `179aa53`. The desktop reconnected and the SHA-256 of the
 step 20 recovery bundle matched the saved receipt. The bundle awaits
 upload to the Colab session. Training and validation results are pending.
 [Continuation receipt](../results/phase03_continuation_20261204.json)
+
+## Phase 3 checkpoint export (2026-12-05 IST)
+
+The Colab file download timed out for the verified step-30 recovery ZIP and
+a small status file. The last verified copy of step 30 remains in the active
+runtime. The replacement trainer was still running at step 35.
+[Recovery receipt](../results/phase3_t4_resume_20261204.json#L42)

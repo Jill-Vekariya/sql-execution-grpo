@@ -39,6 +39,21 @@
     "restored_checkpoint_step": 20,
     "recovery_bundle_sha256_verified_in_runtime": true,
     "trainer_process_started": true,
+    "resumed_optimizer_step_verified": 35,
+    "trainer_elapsed_seconds_at_observation": 890.29535878,
+    "checkpoint": {
+      "step": 30,
+      "archive_bytes": 369011091,
+      "archive_sha256": "b1a836248ddac0078677b912c0f9cd9c0063836567c99341c80f5998460c174a",
+      "trainer_state_members_verified": true
+    },
+    "recovery_bundle": {
+      "filename": "sqlrl-phase3-recovery-step-30.zip",
+      "bytes": 371882775,
+      "sha256": "fde84cd403c23ed685509ac791807d4378365eea1258534a1597ba50bdc141af",
+      "frozen_inputs_and_checkpoint_verified_in_runtime": true,
+      "copy_outside_runtime_verified": false
+    },
     "validation_databases_rebuilding": true,
     "checkpoint_continuation_queued": true,
     "validation_after_full_epoch_queued": true,
