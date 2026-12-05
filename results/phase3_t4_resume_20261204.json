@@ -54,7 +54,27 @@
       "frozen_inputs_and_checkpoint_verified_in_runtime": true,
       "copy_outside_runtime_verified": false
     },
-    "validation_databases_rebuilding": true,
+    "validation_databases_rebuilt": true,
+    "validation_database_readiness": {
+      "questions": 2304,
+      "required_databases": 31,
+      "verified_by_dataset": {"bird": 10, "spider": 21},
+      "missing": [],
+      "checksum_mismatches": []
+    },
+    "latest_observation": {
+      "date_ist": "2026-12-05",
+      "optimizer_step": 50,
+      "elapsed_seconds": 1638.71342029,
+      "checkpoint_step": 50,
+      "checkpoint_archive_bytes": 368967398,
+      "checkpoint_archive_sha256": "ec1f7d9bb0bcb3c90365f88d8d9a20f1d6eb3fd3fe66d726be0098fcd48e641c",
+      "recovery_bundle_filename": "sqlrl-phase3-recovery-step-50.zip",
+      "recovery_bundle_bytes": 371839082,
+      "recovery_bundle_sha256": "7ec2e4b545c11105ebff554d1ceb101ba2b0385b662161ad3830e87ce051f938",
+      "checkpoint_verified_in_runtime": true,
+      "copy_outside_runtime_verified": false
+    },
     "checkpoint_continuation_queued": true,
     "validation_after_full_epoch_queued": true,
     "drive_authorization_available": false,
