@@ -9,10 +9,10 @@ Study whether execution rewards improve a small Qwen model beyond prompting and 
 | Base zero-shot | **64.76% [58.68, 70.53]** | Unknown | Complete |
 | Base few-shot | **63.28% [57.12, 69.03]** | Unknown | Complete |
 | Hosted Gemini 3.8 Flash | Not measured | Unknown | Generation timed out during the latest free-tier check |
-| SFT | Not measured | Unknown | Paused at the free GPU limit. Step 90 is recoverable |
+| SFT | Not measured | Unknown | Free Kaggle T4 verified. The step-90 recovery ZIP awaits attachment |
 | GRPO | Not measured | Unknown | Future Phase 5 |
 
-[Validation results, paired comparison, and difficulty breakdown](docs/PHASE2_BASELINES.md) · [SFT progress and recovery](docs/PHASE3_SFT.md)
+[Validation results, paired comparison, and difficulty breakdown](docs/PHASE2_BASELINES.md) · [SFT progress and recovery](docs/PHASE3_SFT.md) · [Kaggle GPU preflight](results/phase3_kaggle_preflight_20261205.json)
 
 Both prompting runs use pinned Qwen3-4B-Instruct-2507, NF4/FP16, seed 42, and generation batch size 8. Zero-shot answers **1,492 of 2,304** project VAL questions correctly across **31 held-out databases**. The interval uses **2,000 database-cluster bootstrap samples**. [Raw outputs, config and environment](results/free_runs_batch8_v2/base_zero) · [Evaluation](results/free_runs_batch8_v2/base_zero_evaluation/summary.json) · [Recomputed evidence](results/saved_baseline_check_20261118.json)
 

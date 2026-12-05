@@ -58,7 +58,7 @@
       "evidence": "results/phase03_verification_20261205.json"
     },
     "SFT": {
-      "status": "paused_free_gpu_usage_limit",
+      "status": "awaiting_kaggle_recovery_input",
       "complete_checkpoint_observed": true,
       "last_observed_colab_step": 113,
       "last_verified_external_checkpoint_step": 90,
@@ -67,7 +67,8 @@
       "accuracy": null,
       "training_gpu_hours": null,
       "training_cost_usd": null,
-      "evidence": "results/phase03_verification_20261205.json"
+      "evidence": "results/phase03_verification_20261205.json",
+      "kaggle_preflight": "results/phase3_kaggle_preflight_20261205.json"
     },
     "GRPO": {
       "status": "future_phase_5",
@@ -5217,7 +5218,7 @@
     "benchmark_models_run": false
   },
   "limitations": [
-    "Free Colab GPU availability governs the SFT schedule",
+    "Free GPU availability and notebook session limits govern the SFT schedule",
     "Gemini free-tier generation and quota limit the hosted benchmark",
     "Final checksum and cross-final deduplication are deferred to Phase 9",
     "Benchmark contamination possible",
@@ -5251,7 +5252,7 @@
   "scope_complete": false,
   "phase3_complete": false,
   "cash_budget_usd": 0,
-  "latest_progress_evidence": "results/phase03_verification_20261205.json",
+  "latest_progress_evidence": "results/phase3_kaggle_preflight_20261205.json",
   "baseline_import_evidence": "results/colab_import_20261118/import_manifest.json",
   "baseline_replay_evidence": "results/saved_baseline_check_with_data_20261119.json",
   "schema_integrity_evidence": "results/validation_schema_investigation_20261118.json",
@@ -5260,7 +5261,7 @@
   "latest_resume_evidence": "results/phase3_t4_resume_20261204.json",
   "gold_failure_analysis": "results/gold_failure_analysis_20261119.json",
   "current_blockers": [
-    "Colab declined a free T4 allocation under its usage limit. The newest verified external SFT checkpoint is step 90.",
+    "The free Kaggle T4 passed the locked CUDA preflight. This notebook requires the verified step-90 recovery ZIP as a private input.",
     "The latest synthetic Gemini generation timed out. At the previously observed free quota of 20 requests per day, 2,304 successful VAL requests take at least 116 quota days."
   ]
 }

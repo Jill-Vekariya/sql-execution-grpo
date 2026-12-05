@@ -1,0 +1,28 @@
+{
+  "date_ist": "2026-12-05",
+  "phase": 3,
+  "provider": "Kaggle Notebooks",
+  "notebook_visibility_verified": "private",
+  "accelerator": "GPU T4 x2",
+  "cuda_devices_exposed_to_training": 1,
+  "free_hours_displayed_before_preflight": 30,
+  "internet_enabled": true,
+  "source_commit": "5a0daf148d3803cd5d26411d33783fca9b32fc6f",
+  "notebook_source_commit": "c4ce9cba765d8193f8e41167290a2bcbc19a0611",
+  "locked_packages_installed": 79,
+  "torch_version": "2.13.0+cu126",
+  "cuda_device": "Tesla T4",
+  "cuda_kernel_check_passed": true,
+  "draft_session_stopped_after_preflight": true,
+  "recovery_bundle": {
+    "filename": "sqlrl-phase3-recovery-step-90.zip",
+    "sha256": "c5e7edcec3c0aafa926a6b96054278bf44a65d6e242ebb48fadd4ad34d96736a",
+    "checkpoint_step": 90,
+    "attached_to_kaggle": false
+  },
+  "planned_optimizer_steps": 807,
+  "training_started_on_kaggle": false,
+  "final_adapter_available": false,
+  "validation_accuracy": null,
+  "final_test_accessed": false
+}

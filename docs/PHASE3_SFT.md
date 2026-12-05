@@ -152,6 +152,11 @@ SHA-256. To persist the run, link `results/phase3_t4_sft` to a folder in
 `/kaggle/working` before restoring the archive. Keep raw SQLite files outside
 `/kaggle/working`.
 
+The private Kaggle notebook allocated its free T4 runtime and passed a CUDA
+kernel check in the locked environment. The draft session was stopped after
+the check. Training can resume once the verified recovery ZIP is attached.
+[Kaggle preflight receipt](../results/phase3_kaggle_preflight_20261205.json)
+
 ```sh
 python scripts/restore_t4_bundle.py "$recovery_zip" --sha256 "$recovery_sha256"
 CUDA_VISIBLE_DEVICES=0 PYTHONPATH=src python -m sqlrl.train_sft.run \
