@@ -194,3 +194,15 @@ The Colab file download timed out for the verified step-30 recovery ZIP and
 a small status file. The last verified copy of step 30 remains in the active
 runtime. The replacement trainer was still running at step 35.
 [Recovery receipt](../results/phase3_t4_resume_20261204.json#L42)
+
+## Free compute and hosted generation (2026-12-05)
+
+The Colab runtime was disconnected when checked. Colab declined a new free
+T4 due to its GPU usage limit. The saved 12:49 IST snapshot showed step 113
+and a complete step-110 checkpoint inside Colab. The verified desktop copy
+contains step 90, so the intervening steps need to be replayed from it.
+
+From the free CPU runtime, Gemini model metadata returned HTTP 200. The
+synthetic generation request timed out after 25 seconds. No VAL response
+or hosted cost was recorded.
+[Run verification](../results/phase03_verification_20261205.json)

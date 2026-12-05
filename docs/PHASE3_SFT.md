@@ -114,3 +114,18 @@ for 2,304 VAL examples against the frozen SHA-256 digests. It found no missing
 files or checksum mismatches. The final adapter and validation scores remain
 pending.
 [Checkpoint and validation preflight receipt](../results/phase3_t4_resume_20261204.json#L57)
+
+## Recovery point after the GPU session ended
+
+The 5 December snapshot at 12:49 IST recorded step 113 of 807 and showed
+step 110 as the latest complete checkpoint inside Colab. A later connection
+check found the runtime disconnected. Colab declined a new free T4 allocation
+under its GPU usage limit.
+
+The newest verified external recovery bundle is
+`sqlrl-phase3-recovery-step-90.zip` in Windows Downloads. Its outer ZIP,
+inner checkpoint ZIP, both frozen inputs, all 21 manifest-listed checkpoint
+files, and pinned training source hashes were checked. Resume the existing
+807-step schedule from checkpoint 90 when a free T4 is available. The final
+adapter, full VAL evaluation, and complete GPU-hour accounting are pending.
+[Run verification](../results/phase03_verification_20261205.json)

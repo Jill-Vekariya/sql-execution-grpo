@@ -1,0 +1,213 @@
+{
+  "date_ist": "2026-12-05",
+  "scope": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "source_commit_verified": "c97bb02c29c89a4f5733df97fcfefd050f8aef04",
+  "cash_budget_usd": 0,
+  "phase_0": {
+    "receipt": "results/phase0_reverification_20261129.json",
+    "sha256": "129464253f0385ee9426c6a179d5b4be4ae6a82ed761193964d1803fcbcd1756"
+  },
+  "phase_1": {
+    "gold_audit": "results/gold_audit/summary.json",
+    "gold_failure_replay": "results/gold_recheck_20261129.json",
+    "gold_failure_replay_sha256": "17ecb7dc02b9479f5a714b8fc7f415b023c349c79b0ef30441bf2426409745fa",
+    "near_100_percent_target_met": false,
+    "desktop_replay": {
+      "sha256": "5d8a1f699db8197f2cbd6eb408f553302b7334deb5e785406e607e0b5fa713fe",
+      "python_version": "3.12.3",
+      "sqlite_version": "3.45.1",
+      "workers": 4,
+      "replayed": 402,
+      "skipped": {
+        "missing": 318
+      },
+      "replayed_by_dataset": {
+        "bird": 393,
+        "spider": 9
+      },
+      "replay_status_transitions": {
+        "memory_limit -> timeout": 7,
+        "row_limit -> row_limit": 26,
+        "row_limit -> timeout": 9,
+        "sql_error -> sql_error": 348,
+        "sql_error -> timeout": 4,
+        "timeout -> timeout": 8
+      },
+      "unique_replays_across_both_runs": 402,
+      "original_sql_errors_matching_in_latest_run": 348,
+      "missing_database_snapshots": [
+        "bird:airline",
+        "bird:authors",
+        "bird:bike_share_1",
+        "bird:chicago_crime",
+        "bird:codebase_comments",
+        "bird:coinmarketcap",
+        "bird:donor",
+        "bird:food_inspection_2",
+        "bird:image_and_language",
+        "bird:language_corpus",
+        "bird:menu",
+        "bird:movie_platform",
+        "bird:movielens",
+        "bird:music_platform_2",
+        "bird:public_review_platform",
+        "bird:retails",
+        "bird:social_media",
+        "bird:software_company",
+        "bird:talkingdata",
+        "bird:world_development_indicators"
+      ],
+      "scope": "Repeat saved gold failures using only available checksum-matched TRAIN-origin SQLite snapshots from the project desktop",
+      "diagnostic_changes_benchmark_scores": false
+    }
+  },
+  "verifier_suite": {
+    "tests": 120,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "pytest": "9.2.0",
+    "sqlglot": "30.30.0",
+    "python": "3.12.16",
+    "sqlite": "3.53.1",
+    "xml": "results/tests-phase03-20261205.xml",
+    "xml_sha256": "52cc99de407d66fcf818a82fe74966ec7e7812712fc839c70148c187b941b007"
+  },
+  "phase_2": {
+    "aggregates": "results/phase2_val_aggregates_20261129.json",
+    "aggregates_sha256": "a76ce58902eae80c397b5793f6935a3c21988714aa820cccfe2f29d65e27dae1",
+    "zero_shot_saved_run_replay": {
+      "passed": true,
+      "questions": 2304,
+      "correct": 1492,
+      "export_files_verified": 24,
+      "summary_and_bootstrap_reproduced": true
+    },
+    "few_shot_saved_run_replay": {
+      "passed": true,
+      "questions": 2304,
+      "correct": 1458,
+      "final_test_accessed": false,
+      "validation_data_sha256": "37e7187b1e3d8fdd463f1173f822da84fa227874a42b7441b0b169ddbb6a0cef",
+      "validation_bytes_checked": true,
+      "summary_and_bootstrap_reproduced": true,
+      "desktop_archive_members": [
+        {
+          "file": "base_few/config.json",
+          "bytes": 796,
+          "sha256": "56281094d6c918ea461bd678d1b9a1d939bba48f9135b5f63eb4b49a04343e78"
+        },
+        {
+          "file": "base_few/status.json",
+          "bytes": 304,
+          "sha256": "3691df1f91f7b951294eaeafd4069fec417a10181a0f8818c3fff9c2748f53c3"
+        },
+        {
+          "file": "base_few/predictions.jsonl.gz",
+          "bytes": 394928,
+          "sha256": "f34458bf8734576b3f1f2768be8b95680816f030b68d3aae6cb465a07d0a8a83"
+        },
+        {
+          "file": "base_few_evaluation/config.json",
+          "bytes": 370,
+          "sha256": "28526c0754dec08b76b28639f7731bf60edd1c43420b1761cbbf42146418b233"
+        },
+        {
+          "file": "base_few_evaluation/per_question.jsonl",
+          "bytes": 1209527,
+          "sha256": "9e56d4bba077295d5a5dcc84cfd2b2269b9df1f64bd3bac34ae5bc0209ad7f71"
+        },
+        {
+          "file": "base_few_evaluation/summary.json",
+          "bytes": 739,
+          "sha256": "ca611352da5600c8e9ab72bf6773b87a500329f1007a43d2eafaa2c7ee5f8a60"
+        }
+      ]
+    },
+    "hosted": {
+      "model": "gemini-3.8-flash",
+      "latest_check": {
+        "scope": "Synthetic SQL prompt in free Colab CPU runtime",
+        "metadata_http_status": 200,
+        "generation_http_status": null,
+        "generation_transport_error": "TimeoutError",
+        "generation_elapsed_seconds": 25.03,
+        "validation_predictions_added": 0
+      },
+      "validation_predictions": 0,
+      "prior_validation_http_statuses": [
+        503,
+        503
+      ],
+      "free_requests_per_day_previously_observed": 20,
+      "minimum_quota_days_at_observed_rate": 116,
+      "batch_inference_free_tier_available": false,
+      "pricing_source": "https://aistudio.google.com/docs/pricing#gemini-3.8-flash",
+      "execution_accuracy": null,
+      "measured_cost_usd": null
+    },
+    "paired_saved_run_replay": {
+      "comparison": "zero-shot minus few-shot",
+      "wins": 151,
+      "losses": 117,
+      "ties": 2036,
+      "delta": 0.014756944444444444,
+      "delta_ci95": [
+        -0.0022694252932127087,
+        0.032091391162399695
+      ],
+      "distinguishable_at_95pct": false
+    }
+  },
+  "phase_3": {
+    "previous_recovery_receipt": "results/phase3_t4_resume_20261204.json",
+    "previous_recovery_receipt_sha256": "eac8a428f9655c10846659ac7c01be4578b6dc53ce0e9120f70a397b9df00651",
+    "latest_saved_colab_snapshot": {
+      "observed_ist": "2026-12-05T12:49:24+05:30",
+      "optimizer_step": 113,
+      "complete_checkpoint_inside_runtime": 110,
+      "planned_optimizer_steps": 807,
+      "evidence_file": "phase3-colab-status-2026-12-05-1249-ist.jpg",
+      "evidence_sha256": "a5674e9dc8dd9c68e1eabc013a9e3601289f2d5ce28201d9eea85ff56b4e7812"
+    },
+    "latest_runtime_check": {
+      "previous_runtime_connected": false,
+      "free_t4_allocation": "denied_gpu_usage_limit"
+    },
+    "newest_verified_external_recovery": {
+      "filename": "sqlrl-phase3-recovery-step-90.zip",
+      "location": "Windows Downloads",
+      "outer_sha256": "c5e7edcec3c0aafa926a6b96054278bf44a65d6e242ebb48fadd4ad34d96736a",
+      "outer_bytes": 371688823,
+      "checkpoint_sha256": "daba570f83d51e094d663448bdaea04e3a10e58dd5eddc3a3dbc041c7f443c35",
+      "verified_checkpoint_files": 21,
+      "training_source": "179aa53fa0e20d57ee62bb2487348bf26dcfccd9",
+      "frozen_inputs": {
+        "train_data": {
+          "sha256": "0af7954617e81a26b5fda24a2923c68477792043ca2c464e00e17f62c319b290",
+          "records": 12908
+        },
+        "val_data": {
+          "sha256": "37e7187b1e3d8fdd463f1173f822da84fa227874a42b7441b0b169ddbb6a0cef",
+          "records": 2304
+        }
+      },
+      "global_step": 90,
+      "max_steps": 807,
+      "manifest_and_member_sha256_verified": true,
+      "training_source_sha256_verified": true
+    },
+    "remaining_optimizer_steps_from_recovery": 717,
+    "final_adapter_available": false,
+    "full_validation_predictions": null,
+    "full_validation_accuracy": null,
+    "full_training_gpu_hours": null,
+    "full_training_measured_cost_usd": null
+  },
+  "final_test_accessed": false
+}

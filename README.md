@@ -8,17 +8,17 @@ Study whether execution rewards improve a small Qwen model beyond prompting and 
 |---|---|---|---|
 | Base zero-shot | **64.76% [58.68, 70.53]** | Unknown | Complete |
 | Base few-shot | **63.28% [57.12, 69.03]** | Unknown | Complete |
-| Hosted / frontier | Not measured | Unknown | Paused after provider HTTP 503 |
-| SFT | Not measured | Unknown | First T4 training attempt failed before a checkpoint |
+| Hosted Gemini 3.8 Flash | Not measured | Unknown | Generation timed out during the latest free-tier check |
+| SFT | Not measured | Unknown | Paused at the free GPU limit. Step 90 is recoverable |
 | GRPO | Not measured | Unknown | Future Phase 5 |
 
-[Validation results, paired comparison, and difficulty breakdown](docs/PHASE2_BASELINES.md)
+[Validation results, paired comparison, and difficulty breakdown](docs/PHASE2_BASELINES.md) · [SFT progress and recovery](docs/PHASE3_SFT.md)
 
-The measured system is pinned Qwen3-4B-Instruct-2507, NF4/FP16, seed 42, generation batch size 8. On **2,304 questions across 31 held-out databases**, it answers **1,492** correctly under this project's stricter SQLite comparator. The interval uses **2,000 database-cluster bootstrap samples**. These are project VAL results, not official benchmark leaderboard scores. [Raw outputs, config and environment](results/free_runs_batch8_v2/base_zero); [evaluation](results/free_runs_batch8_v2/base_zero_evaluation/summary.json); [recomputed evidence](results/saved_baseline_check_20261118.json).
+Both prompting runs use pinned Qwen3-4B-Instruct-2507, NF4/FP16, seed 42, and generation batch size 8. Zero-shot answers **1,492 of 2,304** project VAL questions correctly across **31 held-out databases**. The interval uses **2,000 database-cluster bootstrap samples**. [Raw outputs, config and environment](results/free_runs_batch8_v2/base_zero) · [Evaluation](results/free_runs_batch8_v2/base_zero_evaluation/summary.json) · [Recomputed evidence](results/saved_baseline_check_20261118.json)
 
-Valid-SQL rate is **93.84%**, timeout rate **0.35%**, mean output **44.53 tokens**. All **26** gold-query errors remain in the denominator. Difficulty labels are unavailable for this training-derived VAL cohort. Recorded generation latency is shared batch wall time; it must not be presented as isolated per-query latency. Missing costs remain unknown, so cost per accuracy point is not yet available. [Per-question evidence](results/free_runs_batch8_v2/base_zero_evaluation/per_question.jsonl).
+Zero-shot led few-shot by **1.48 percentage points**. The paired database-bootstrap 95% interval **[−0.23, 3.21]** includes zero. All **26** gold-query errors remain in each denominator. The supplemental difficulty breakdown applies the official Spider hardness rules. BIRD difficulty is unknown. Recorded generation latency measures batch wall time. Cost per accuracy point is pending. [Comparison data](results/phase2_val_aggregates_20261129.json)
 
-Latest CPU verifier suite: **118 passed** ([XML](results/tests-evidence-replay-20261120.xml)); the earlier Colab suite had **111 passed** ([XML](results/colab_import_20261118/tests-resumed-20261118.xml), [GPU/runtime receipt](results/resume_verified_20261118.json)). Train/VAL manifests have zero database/question-hash overlap ([resume audit](results/resume_audit_20261118/summary.json)). The audit records **16,428 source questions**, **57 duplicates removed**, and a shared eligible training pool of **12,908**. Historical gold execution was **15,651/16,371 (95.60%)**, below the near-100% target; all 720 failures are accounted for in the [saved failure analysis](docs/GOLD_QUERY_FAILURE_ANALYSIS.md), with no labels or limits changed. [Data audit](results/data_audit.json), [eligibility](results/training_eligibility.json), [gold audit](results/gold_audit/summary.json).
+The CPU verifier suite passed **120 tests**. TRAIN and VAL share zero database IDs, database hashes, or normalized question hashes. The audit removed **57 duplicates** and produced **12,908 eligible training examples**. Gold SQL executed for **15,651 of 16,371 questions (95.60%)**, below the near-100% target. All **720** failures are classified. [Run verification](results/phase03_verification_20261205.json) · [Split audit](results/phase0_reverification_20261129.json) · [Gold failure analysis](docs/GOLD_QUERY_FAILURE_ANALYSIS.md)
 
 Planned comparison:
 
@@ -41,15 +41,15 @@ uv run --no-sync pytest
 uv run --no-sync python scripts/verify_saved_baseline.py --output results/reproduction_baseline_check.json
 ```
 
-The third command verifies imported hashes and recomputes saved metrics and intervals; it does not regenerate answers. [Full reproduction](docs/REPRODUCE.md), [free GPU notebook](notebooks/Free_Phase03_Colab_Batch8_Resume.ipynb), [current continuation](docs/STATUS_20261120.md). The zero cash budget is binding. A free hosted Flash model would be a budget baseline, not evidence of beating the strongest frontier model.
+The third command checks imported hashes and recomputes metrics and intervals from saved execution records. The experiment uses a zero cash budget and the configured Flash model as its hosted comparison. [Full reproduction](docs/REPRODUCE.md) · [Free GPU notebook](notebooks/Free_Phase03_Colab_Batch8_Resume.ipynb)
 
-What failed and what remains: [FAILURES.md](docs/FAILURES.md) records environment, export and data-schema problems; [DECISIONS.md](docs/DECISIONS.md) explains evaluation choices. [Cheating analysis](docs/WHAT_THE_MODEL_LEARNED_TO_CHEAT.md) currently concerns anticipated exploits, not learned RL behavior.
+The failure log records environment, export, and data-schema problems. The decision log explains evaluation choices. The current cheating analysis catalogs anticipated failure modes for future experiments. [Failures](docs/FAILURES.md) · [Decisions](docs/DECISIONS.md) · [Cheating analysis](docs/WHAT_THE_MODEL_LEARNED_TO_CHEAT.md)
 
-Limitations: no completed SFT/RL training seed, possible benchmark contamination, SQLite only, stricter resource-limited metric, and official-dev-as-final-test caveat. Final data remains sealed; final manifest/dedup checks are deferred under that rule ([status](results/project_status.json)).
+Limitations include incomplete SFT and RL runs, possible benchmark contamination, SQLite-only execution, and a resource-limited comparator. The official dev data is reserved for the one-time final evaluation and its checksum and overlap checks. [Project status](results/project_status.json)
 
 How I would extend this:
 
-- Finish the frozen few-shot, SFT and hosted comparisons.
+- Finish the frozen SFT and hosted comparisons.
 - Finalize the reward with counterfactual-database checks.
 - Run budget-matched GRPO ablations and multiple seeds.
 - Report measured costs, paired differences and concrete exploits.

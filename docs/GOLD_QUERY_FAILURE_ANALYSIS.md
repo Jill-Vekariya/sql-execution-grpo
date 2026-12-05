@@ -73,3 +73,13 @@ root with an existing TRAIN/VAL checkout and available SQLite snapshots.
 uv run --no-sync python scripts/recheck_gold_failures.py \
   --data-root /path/to/train-checkout --output /tmp/gold_recheck.json
 ```
+
+## Desktop replay on 5 December 2026
+
+The original limits were applied to 402 cases on checksum-matched snapshots.
+SQLite returned the same error message for 348 of the 352 original
+`sql_error` cases. The other four timed out in this run. The 29 November
+replay reproduced all 352 error messages. The latest desktop checkout lacked
+the 20 BIRD databases needed to replay the other 318 saved failures.
+The frozen audit score and benchmark denominator were preserved.
+[Desktop replay summary](../results/phase03_verification_20261205.json)

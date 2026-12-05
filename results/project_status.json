@@ -18,10 +18,10 @@
       "https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507",
       "https://huggingface.co/Qwen/Qwen3.5-4B"
     ],
-    "weights_location": "temporary free Colab T4 runtime; not committed"
+    "weights_location": "Temporary Colab runtime cache during training"
   },
   "tests": {
-    "tests": 118,
+    "tests": 120,
     "failures": 0,
     "errors": 0,
     "skipped": 0
@@ -47,20 +47,27 @@
         0.5711526234136168,
         0.6902863364685168
       ],
-      "cost_usd": null
+      "cost_usd": null,
+      "replay_evidence": "results/phase03_verification_20261205.json"
     },
     "Frontier": {
-      "status": "paused_provider_unavailable",
+      "status": "paused_generation_unavailable",
       "predictions": 0,
       "accuracy": null,
       "cost_usd": null,
-      "evidence": "results/phase2_val_aggregates_20261129.json"
+      "evidence": "results/phase03_verification_20261205.json"
     },
     "SFT": {
-      "status": "prior_attempt_failed_before_first_optimizer_step",
-      "complete_checkpoint_observed": false,
+      "status": "paused_free_gpu_usage_limit",
+      "complete_checkpoint_observed": true,
+      "last_observed_colab_step": 113,
+      "last_verified_external_checkpoint_step": 90,
+      "planned_optimizer_steps": 807,
+      "final_adapter_available": false,
       "accuracy": null,
-      "evidence": "results/phase2_val_aggregates_20261129.json"
+      "training_gpu_hours": null,
+      "training_cost_usd": null,
+      "evidence": "results/phase03_verification_20261205.json"
     },
     "GRPO": {
       "status": "future_phase_5",
@@ -69,7 +76,7 @@
   },
   "data_audit": "results/data_audit.json",
   "gold_audit": "results/gold_audit/summary.json",
-  "test_evidence": "results/tests-evidence-replay-20261120.xml",
+  "test_evidence": "results/tests-phase03-20261205.xml",
   "final_test_accessed": false,
   "rl_trained": false,
   "adapter_released": false,
@@ -5210,12 +5217,12 @@
     "benchmark_models_run": false
   },
   "limitations": [
-    "No CUDA GPU available",
-    "No frontier model/API budget configured",
-    "Final checksum/cross-final duplicate audit pending under no-access rule",
+    "Free Colab GPU availability governs the SFT schedule",
+    "Gemini free-tier generation and quota limit the hosted benchmark",
+    "Final checksum and cross-final deduplication are deferred to Phase 9",
     "Benchmark contamination possible",
     "SQLite only",
-    "No benchmark training seeds run yet",
+    "SFT epoch and VAL evaluation are incomplete",
     "Official dev will serve as final test"
   ],
   "historical_laptop_preflights": {
@@ -5240,21 +5247,20 @@
       "reason": "No NVIDIA CUDA runtime detected; Qwen SFT was not started and no adapter exists"
     }
   },
-  "updated_on": "2026-11-20",
+  "updated_on": "2026-12-05",
   "scope_complete": false,
   "phase3_complete": false,
   "cash_budget_usd": 0,
-  "latest_progress_evidence": "results/continuation_running_20261120.json",
+  "latest_progress_evidence": "results/phase03_verification_20261205.json",
   "baseline_import_evidence": "results/colab_import_20261118/import_manifest.json",
   "baseline_replay_evidence": "results/saved_baseline_check_with_data_20261119.json",
   "schema_integrity_evidence": "results/validation_schema_investigation_20261118.json",
   "final_manifest_status": "deferred_under_no_final_access_rule",
   "gold_near_100_percent_target_met": false,
-  "latest_resume_evidence": "results/resume_20261120.json",
+  "latest_resume_evidence": "results/phase3_t4_resume_20261204.json",
   "gold_failure_analysis": "results/gold_failure_analysis_20261119.json",
   "current_blockers": [
-    "The configured Gemini baseline returned HTTP 503 twice. The free-tier quota requires at least 116 successful quota days for the full validation cohort.",
-    "The prior T4 SFT attempt failed before a checkpoint on a CUDA BFloat16 unscale operation."
-  ],
-  "resolved_access_blocker": "Owner yes; Google authorization and checksum-verified backup restore succeeded."
+    "Colab declined a free T4 allocation under its usage limit. The newest verified external SFT checkpoint is step 90.",
+    "The latest synthetic Gemini generation timed out. At the previously observed free quota of 20 requests per day, 2,304 successful VAL requests take at least 116 quota days."
+  ]
 }

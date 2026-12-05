@@ -25,7 +25,10 @@ price field in the saved Qwen evaluations is null, so measured cost stays unknow
 
 [Aggregate result file](../results/phase2_val_aggregates_20261129.json)
 
-Full predictions and per-question records are retained separately.
+The saved few-shot scores and intervals were replayed from the desktop
+archive with the frozen VAL checksum verified. The paired comparison was
+recomputed from the aligned zero-shot and few-shot per-question execution
+records. [Replay receipt](../results/phase03_verification_20261205.json)
 
 ## Hosted baseline
 
@@ -44,3 +47,10 @@ as configured.
 
 The aggregate result file records both HTTP statuses. The [provider rate-limit documentation](https://aistudio.google.com/docs/rate-limits)
 explains project-level enforcement and daily resets.
+
+On 5 December 2026, the model metadata request returned HTTP 200.
+A synthetic SQL generation request timed out after 25 seconds. The hosted
+run still has zero VAL predictions. Google's published Gemini 3.8 Flash
+Batch pricing places batch inference outside the free tier.
+[Run verification](../results/phase03_verification_20261205.json) ·
+[Gemini pricing](https://aistudio.google.com/docs/pricing#gemini-3.8-flash)

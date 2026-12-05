@@ -279,3 +279,13 @@ trainable adapters after TRL creates them, before the FP16 optimizer stage.
 Use the original one-epoch schedule and exact TRAIN/VAL hashes. Save the first
 verified update and periodic resumable checkpoints.
 [Saved smoke-test result](../results/phase3_t4_precision_smoke_20261129.json)
+
+## Phase 0–3 consolidation (2026-12-05)
+
+Keep Qwen3-4B-Instruct-2507 and its pinned revision for both prompting and
+SFT so the comparison retains the same starting weights. Keep the frozen
+cohort, seed, optimizer schedule, and zero cash budget. Resume from the
+newest checksum-verified external trainer state. Publish metrics, checksums,
+and recovery instructions. Store raw recovery weights and optimizer state
+with the desktop recovery bundle.
+[Run verification](../results/phase03_verification_20261205.json)
