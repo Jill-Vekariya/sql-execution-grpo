@@ -129,3 +129,33 @@ files, and pinned training source hashes were checked. Resume the existing
 807-step schedule from checkpoint 90 when a free T4 is available. The final
 adapter, full VAL evaluation, and complete GPU-hour accounting are pending.
 [Run verification](../results/phase03_verification_20261205.json)
+
+## Resume on a free Kaggle T4
+
+Use the private notebook with internet enabled and the **GPU T4 ×2**
+accelerator. Expose only GPU 0 so the run retains its single-GPU trainer
+configuration. The documented Kaggle GPU session limit is 12 hours, so
+allow time to verify and save an output before it ends. A timed segment
+pauses at an optimizer boundary and writes a resumable checkpoint.
+[Kaggle notebook limits](https://www.kaggle.com/docs/notebooks) ·
+[PyTorch CUDA environment variables](https://docs.pytorch.org/docs/stable/cuda_environment_variables.html)
+
+Clone the repository into temporary Kaggle disk and install
+`requirements-free.lock` with the CUDA 12.6 wheel index and Python 3.12.
+Mount the recovery ZIP through a private notebook input and pass its verified
+SHA-256. To persist the run, link `results/phase3_t4_sft` to a folder in
+`/kaggle/working` before restoring the archive. Keep raw SQLite files outside
+`/kaggle/working`.
+
+```sh
+python scripts/restore_t4_bundle.py "$recovery_zip" --sha256 "$recovery_sha256"
+CUDA_VISIBLE_DEVICES=0 PYTHONPATH=src python -m sqlrl.train_sft.run \
+  --config configs/free_batch8_v2/sft_t4_resume.json \
+  --resume-from-checkpoint "$verified_checkpoint_directory" --session-seconds 21600
+```
+
+Use the `checkpoint` field printed by the restore as
+`verified_checkpoint_directory`. For a subsequent session, restore the saved
+private Kaggle output and resume the newest full checkpoint. After the final
+epoch, verify all 31 VAL database hashes before generating and scoring all
+2,304 responses with the saved SFT evaluation profile.
