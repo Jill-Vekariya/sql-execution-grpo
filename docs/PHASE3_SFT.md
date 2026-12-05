@@ -132,6 +132,11 @@ adapter, full VAL evaluation, and complete GPU-hour accounting are pending.
 
 ## Resume on a free Kaggle T4
 
+The [Kaggle continuation notebook](../notebooks/Phase03_Kaggle_SFT_Resume.ipynb)
+installs the locked environment and saves trainer checkpoints as private
+notebook output. Attach the step-90 recovery bundle for the first session.
+Attach the prior private notebook output for the next session.
+
 Use the private notebook with internet enabled and the **GPU T4 ×2**
 accelerator. Expose only GPU 0 so the run retains its single-GPU trainer
 configuration. The documented Kaggle GPU session limit is 12 hours, so
