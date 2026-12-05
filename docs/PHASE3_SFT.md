@@ -107,7 +107,7 @@ gradient scaler, RNG and adapter state. Verification completed within the
 Colab runtime. The download did not complete during the check.
 [Step 30 receipt](../results/phase3_t4_resume_20261204.json#L42)
 
-The replacement trainer reached step 80 and verified its new recovery ZIP
+The replacement trainer reached step 90 and verified its new recovery ZIP
 in Colab. The validation preflight checked all 31 required SQLite files
 for 2,304 VAL examples against the frozen SHA-256 digests. It found no missing
 files or checksum mismatches. The final adapter and validation scores remain
