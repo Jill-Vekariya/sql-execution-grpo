@@ -184,5 +184,5 @@ def cell(source):
 notebook = dict(original)
 notebook["cells"] = [{"cell_type":"markdown","metadata":{},"source":["# Private Phase 3 — verified step-20 Kaggle recovery\n","Only SFT and project VAL. No final test or GRPO.\n"]}, *map(cell,[config,setup,training,evaluation])]
 out = Path("notebooks/Phase03_Kaggle_SFT_Step20.ipynb")
-out.write_text(json.dumps(notebook,indent=1),encoding="utf-8")
+out.write_bytes(json.dumps(notebook,indent=1).encode("utf-8"))
 print(json.dumps({"notebook":str(out),"bytes":out.stat().st_size,"source_sha256":digest,"source_revision":REV,"code_cells":4}))

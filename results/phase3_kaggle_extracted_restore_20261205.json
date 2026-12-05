@@ -12,7 +12,7 @@
   "restored_input_files": 2,
   "source_files_verified": 25,
   "source_payload_sha256": "a9454574f8927aee5451425593585bb303bbeca6e525b1e43825d74bc5a019fb",
-  "notebook_sha256": "9f62c002dda3e47a2f17d01379e81b665c58a0e1b764f323ae7adfe87d62a607",
+  "notebook_sha256": "ec57d8504bddceafd434d86a2f35fd50b84a53b0762cff55d5d7815c3246334d",
   "original_training_commit": "179aa53fa0e20d57ee62bb2487348bf26dcfccd9",
   "recovery_specific_tests": {
     "passed": 5,
