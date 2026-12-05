@@ -73,7 +73,14 @@
       "recovery_bundle_bytes": 371688823,
       "recovery_bundle_sha256": "c5e7edcec3c0aafa926a6b96054278bf44a65d6e242ebb48fadd4ad34d96736a",
       "checkpoint_verified_in_runtime": true,
-      "copy_outside_runtime_verified": false
+      "copy_outside_runtime_verified": true,
+      "external_copy": {
+        "verified_date_ist": "2026-12-05",
+        "location": "Windows Downloads",
+        "filename": "sqlrl-phase3-recovery-step-90.zip",
+        "bytes": 371688823,
+        "sha256": "c5e7edcec3c0aafa926a6b96054278bf44a65d6e242ebb48fadd4ad34d96736a"
+      }
     },
     "checkpoint_continuation_queued": true,
     "validation_after_full_epoch_queued": true,
