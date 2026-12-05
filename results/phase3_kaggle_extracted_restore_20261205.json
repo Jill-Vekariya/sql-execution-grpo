@@ -28,5 +28,13 @@
   "kaggle_training_started": false,
   "final_adapter_available": false,
   "validation_results": null,
-  "final_test_accessed": false
+  "final_test_accessed": false,
+  "linux_python_312_wsl_tests": {
+    "passed": 125,
+    "failed": 0,
+    "errors": 0,
+    "seconds": 63.87,
+    "python": "3.12.3",
+    "scope": "full CPU suite in Ubuntu-24.04 WSL"
+  }
 }
