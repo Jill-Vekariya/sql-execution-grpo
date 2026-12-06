@@ -58,17 +58,16 @@
       "evidence": "results/phase03_verification_20261205.json"
     },
     "SFT": {
-      "status": "awaiting_kaggle_recovery_input",
-      "complete_checkpoint_observed": true,
-      "last_observed_colab_step": 113,
-      "last_verified_external_checkpoint_step": 90,
+      "status": "trained_validation_generation_running",
+      "completed_optimizer_steps": 807,
       "planned_optimizer_steps": 807,
-      "final_adapter_available": false,
+      "final_adapter_available": true,
+      "adapter_sha256": "49ce8740f4ce5490edaffeec4b517c361497fafcd0ae0c9e9d722bdfccbdff72",
       "accuracy": null,
-      "training_gpu_hours": null,
-      "training_cost_usd": null,
-      "evidence": "results/phase03_verification_20261205.json",
-      "kaggle_preflight": "results/phase3_kaggle_preflight_20261205.json"
+      "training_gpu_hours": 15.54216502189111,
+      "training_cost_usd": 0.0,
+      "evidence": "results/phase3_kaggle_v4_training_verified.json",
+      "validation_launch_evidence": "results/phase3_kaggle_val_launch_20261206.json"
     },
     "GRPO": {
       "status": "future_phase_5",
@@ -5223,7 +5222,7 @@
     "Final checksum and cross-final deduplication are deferred to Phase 9",
     "Benchmark contamination possible",
     "SQLite only",
-    "SFT epoch and VAL evaluation are incomplete",
+    "Phase 3 SFT validation is in progress",
     "Official dev will serve as final test"
   ],
   "historical_laptop_preflights": {
@@ -5248,11 +5247,11 @@
       "reason": "No NVIDIA CUDA runtime detected; Qwen SFT was not started and no adapter exists"
     }
   },
-  "updated_on": "2026-12-05",
+  "updated_on": "2026-12-06",
   "scope_complete": false,
   "phase3_complete": false,
   "cash_budget_usd": 0,
-  "latest_progress_evidence": "results/phase3_kaggle_preflight_20261205.json",
+  "latest_progress_evidence": "results/phase3_kaggle_val_launch_20261206.json",
   "baseline_import_evidence": "results/colab_import_20261118/import_manifest.json",
   "baseline_replay_evidence": "results/saved_baseline_check_with_data_20261119.json",
   "schema_integrity_evidence": "results/validation_schema_investigation_20261118.json",
@@ -5261,7 +5260,7 @@
   "latest_resume_evidence": "results/phase3_t4_resume_20261204.json",
   "gold_failure_analysis": "results/gold_failure_analysis_20261119.json",
   "current_blockers": [
-    "The free Kaggle T4 passed the locked CUDA preflight. This notebook requires the verified step-90 recovery ZIP as a private input.",
+    "Kaggle inference is running from the verified step-807 adapter. Validation accuracy requires execution and replay.",
     "The latest synthetic Gemini generation timed out. At the previously observed free quota of 20 requests per day, 2,304 successful VAL requests take at least 116 quota days."
   ]
 }

@@ -1,0 +1,19 @@
+{
+  "phase": 3,
+  "provider": "Kaggle",
+  "observed_at_ist": "2026-12-06T23:13:22+05:30",
+  "training_notebook_version": 4,
+  "validation_notebook_version": 1,
+  "generation_source_commit": "9db8aafdf2209f46b1f1a4ba60cbfb496cad9b7f",
+  "private": true,
+  "provider_accelerator": "GPU T4 x2",
+  "visible_gpus": 1,
+  "cash_budget_usd": 0,
+  "configured_queries": 2304,
+  "last_observed_state": "running",
+  "last_observed_predictions": 128,
+  "last_observed_generation_errors": 0,
+  "locally_verified_validation_databases": 31,
+  "phase3_complete": false,
+  "final_test_accessed": false
+}
