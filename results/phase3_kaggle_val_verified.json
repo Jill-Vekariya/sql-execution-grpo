@@ -1,0 +1,147 @@
+{
+  "phase": 3,
+  "phase3_complete": true,
+  "training_notebook_version": 4,
+  "validation_notebook_version": 1,
+  "validation_status": "complete_with_documented_gold_timeout_variation",
+  "final_test_accessed": false,
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "model_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "seed": 42,
+  "adapter_sha256": "49ce8740f4ce5490edaffeec4b517c361497fafcd0ae0c9e9d722bdfccbdff72",
+  "training_output_manifest_sha256": "05f7d76c5f2b2b2802836fed26a39fda0a0be583a64c86de7ad88a572844747f",
+  "validation_questions": 2304,
+  "validation_databases": 31,
+  "validation_database_verification_sha256": "b896ee892b1522c3f86f1c27118bb575e4865418b4ae94d171ff32d16e0a0ba9",
+  "validated_ordered_prediction_ids": true,
+  "frozen_validation_data_sha256": "37e7187b1e3d8fdd463f1173f822da84fa227874a42b7441b0b169ddbb6a0cef",
+  "predictions_sha256": "33aa412a7a590d829071a007e0281763d3f786c7750b89361c1bc0af6e110245",
+  "per_question_sha256": "6761865a69712055386ca0a397831aafc36a13cd4748acb73ad558533992d033",
+  "correct": 1544,
+  "summary": {
+    "n": 2304,
+    "databases": 31,
+    "execution_accuracy": 0.6701388888888888,
+    "execution_accuracy_ci95": [
+      0.6056363213222979,
+      0.7374225175975911
+    ],
+    "ci_method": "database_cluster_percentile_bootstrap",
+    "bootstrap_seed": 42,
+    "bootstrap_samples": 2000,
+    "valid_sql_rate": 0.9353298611111112,
+    "timeout_rate": 0.004340277777777778,
+    "gold_errors": 24,
+    "average_output_tokens": 48.54253472222222,
+    "token_counts_complete": true,
+    "total_cost_usd": null,
+    "average_latency_s": 15.316607553631933,
+    "average_generation_latency_s": 15.144360660836794,
+    "by_difficulty": {
+      "unknown": {
+        "n": 2304,
+        "accuracy": 0.6701388888888888,
+        "ci95": [
+          0.6056363213222979,
+          0.7374225175975911
+        ]
+      }
+    }
+  },
+  "independent_sql_replay": {
+    "correct": 1547,
+    "correctness_differences": 3,
+    "execution_status_differences": 3,
+    "saved_metrics_and_intervals_reproduced": true,
+    "replay_evaluation_sha256": "4d807046a2eb88baa039f467dc0134662b63af7f89cb8d14fc612a1f3f9a1151",
+    "python": "3.12.3",
+    "sqlite": "3.45.1",
+    "sqlglot": "30.30.0",
+    "execution_accuracy": 0.6714409722222222,
+    "delta_from_primary_percentage_points": 0.13020833333333334,
+    "diagnosed_difference": "Each changed correctness verdict was a primary gold-query timeout that completed with a matching answer on replay.",
+    "primary_gold_query_timeouts_that_resolved": 3,
+    "unchanged_per_query_limit_seconds": 3.0,
+    "paired_comparisons": {
+      "zero_shot": {
+        "wins": 232,
+        "losses": 177,
+        "ties": 1895,
+        "delta": 0.023871527777777776,
+        "delta_ci95": [
+          0.006573532098037457,
+          0.045144348546285205
+        ],
+        "distinguishable_at_95pct": true,
+        "same_direction_and_significance_as_primary": true
+      },
+      "few_shot": {
+        "wins": 259,
+        "losses": 170,
+        "ties": 1875,
+        "delta": 0.038628472222222224,
+        "delta_ci95": [
+          0.016521404415242028,
+          0.06320603065324501
+        ],
+        "distinguishable_at_95pct": true,
+        "same_direction_and_significance_as_primary": true
+      }
+    }
+  },
+  "comparisons": {
+    "zero_shot": {
+      "saved_baseline_correct": 1492,
+      "saved_baseline_execution_accuracy": 0.6475694444444444,
+      "delta_percentage_points": 2.2569444444444446,
+      "paired": {
+        "wins": 229,
+        "losses": 177,
+        "ties": 1898,
+        "delta": 0.022569444444444444,
+        "delta_ci95": [
+          0.006183640734800019,
+          0.04381241969790216
+        ],
+        "distinguishable_at_95pct": true
+      },
+      "baseline_per_question_sha256": "be4af4ea8599271647068ea0005d7bcd2675f08875986852ad5c9b6ad3adc439"
+    },
+    "few_shot": {
+      "saved_baseline_correct": 1458,
+      "saved_baseline_execution_accuracy": 0.6328125,
+      "delta_percentage_points": 3.732638888888889,
+      "paired": {
+        "wins": 256,
+        "losses": 170,
+        "ties": 1878,
+        "delta": 0.03732638888888889,
+        "delta_ci95": [
+          0.015711927633807268,
+          0.06184539839744122
+        ],
+        "distinguishable_at_95pct": true
+      },
+      "baseline_per_question_sha256": "9e56d4bba077295d5a5dcc84cfd2b2269b9df1f64bd3bac34ae5bc0209ad7f71"
+    }
+  },
+  "baseline_execution_replays": {
+    "zero_shot": {
+      "correct": 1492,
+      "per_question_sha256": "b716dbb40e0259c7fabc4643c185d36ee85375029ca4723723967af239facc42"
+    },
+    "few_shot": {
+      "correct": 1458,
+      "per_question_sha256": "f428996ac9a659aa03323ea5d546c93475664333312b17b779fcaead6d78a010"
+    }
+  },
+  "recorded_training_gpu_hours": 15.54216502189111,
+  "recorded_generation_gpu_hours": 1.237849851086667,
+  "historical_discarded_training_elapsed_lower_bound_s": 7183.327400129,
+  "training_cost_usd": 0.0,
+  "generation_cost_usd": 0,
+  "cost_scope": "Free allocation. GPU hours describe recorded work using one visible T4, excluding provider setup and unused reserved capacity.",
+  "decision_rule": "Keep the first complete evaluation as primary. Report the full independent replay as a timing sensitivity check.",
+  "private_replay_receipt_sha256": "bc9e3acea8bc518634c7c74f5e00c89a83c07f1155acdd2ad95243350f90c099",
+  "published_on_ist": "2026-12-07"
+}

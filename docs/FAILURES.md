@@ -216,3 +216,9 @@ the final adapter and complete checkpoint. The saved report did not capture
 the underlying traceback.
 
 [Verified training and failure receipt](../results/phase3_kaggle_v4_training_verified.json)
+
+## Baseline replay checks for Phase 3
+
+The first desktop replay read SQLite snapshots through the Windows mount. Its zero-shot count was 1,458. The repository's few-shot prediction snapshot covered 600 IDs, so the evaluator rejected that input. A replay on checksum-matched Linux copies using the full archived predictions reproduced 1,492 zero-shot and 1,458 few-shot correct answers. The saved baseline figures underpin the paired SFT comparisons.
+
+[Phase 3 validation receipt](../results/phase3_kaggle_val_verified.json)
