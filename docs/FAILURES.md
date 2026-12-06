@@ -222,3 +222,9 @@ the underlying traceback.
 The first desktop replay read SQLite snapshots through the Windows mount. Its zero-shot count was 1,458. The repository's few-shot prediction snapshot covered 600 IDs, so the evaluator rejected that input. A replay on checksum-matched Linux copies using the full archived predictions reproduced 1,492 zero-shot and 1,458 few-shot correct answers. The saved baseline figures underpin the paired SFT comparisons.
 
 [Phase 3 validation receipt](../results/phase3_kaggle_val_verified.json)
+
+## Phase 4 reward coverage
+
+The preliminary robust reward withheld execution credit from 5 valid empty reference queries in the frozen TRAIN sample. The final rule grants credit when the executed answer matches the reference query and the results agree. Different empty queries still require an alternate witness.
+
+[Validation receipt](../results/phase4_reward_validation_20261207.json)

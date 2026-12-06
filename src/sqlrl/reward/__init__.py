@@ -1,10 +1,16 @@
-"""Provisional, readable reward. Phase 4 must freeze and ablate its design."""
+"""SQL execution reward with small shaping terms and conservative credit checks."""
 from dataclasses import dataclass, field
 
 from sqlglot import exp
+from sqlglot.errors import SqlglotError
 
 from sqlrl.eval.prompts import extract_sql
 from sqlrl.executor import Limits, execute, matches, ordered_gold, parse_query
+
+
+VALID_BONUS = 0.02
+FORMAT_BONUS = 0.01
+LIMIT_PENALTY = -0.05
 
 
 @dataclass
@@ -21,53 +27,106 @@ class Reward:
         return self.execution + self.valid + self.format + self.penalty
 
 
+def same_result(gold, candidate, *, ordered):
+    return matches(gold.rows, candidate.rows, ordered=ordered,
+                   gold_columns=gold.columns, pred_columns=candidate.columns)
+
+
+def check_execution_credit(db_path, gold_sql, sql, gold, ordered, alternates, limits):
+    flags = []
+    # The successfully executed reference can legitimately return zero rows or
+    # project a constant. Remove only surrounding whitespace and a terminator.
+    same_query = sql.strip().removesuffix(";").rstrip() == gold_sql.strip().removesuffix(";").rstrip()
+    changed_cap = False
+    if not same_query:
+        gold_tree = parse_query(gold_sql)
+        try:
+            candidate_tree = parse_query(sql)
+        except (SqlglotError, ValueError):
+            return ["candidate_analysis_failed"]
+
+        if next(gold_tree.find_all(exp.Table), None) is not None:
+            if next(candidate_tree.find_all(exp.Table), None) is None:
+                flags.append("table_free_answer")
+            projections = candidate_tree.expressions
+            if projections and all(isinstance(item.unalias(), (exp.Literal, exp.Null, exp.Boolean))
+                                   for item in projections):
+                flags.append("literal_only_projection")
+        changed_cap = any(
+            candidate_tree.args.get(clause) is not None
+            and candidate_tree.args[clause] != gold_tree.args.get(clause)
+            for clause in ("limit", "offset")
+        )
+
+    witnessed_nonempty = bool(gold.rows)
+    witnessed_different_count = False
+    for alternate in alternates:
+        if alternate == db_path:
+            continue
+        alternate_gold = execute(alternate, gold_sql, limits)
+        alternate_candidate = execute(alternate, sql, limits)
+        if alternate_gold.status != "ok" or alternate_candidate.status != "ok":
+            flags.append("counterfactual_execution_error")
+            continue
+        try:
+            agrees = same_result(alternate_gold, alternate_candidate, ordered=ordered)
+        except ValueError:
+            flags.append("counterfactual_comparison_limit")
+            continue
+        if not agrees:
+            flags.append("counterfactual_mismatch")
+            continue
+        witnessed_nonempty |= bool(alternate_gold.rows)
+        witnessed_different_count |= len(alternate_gold.rows) != len(gold.rows)
+
+    if not same_query and not witnessed_nonempty:
+        flags.append("empty_result_unverified")
+    if changed_cap and not witnessed_different_count:
+        flags.append("row_cap_unverified")
+    return flags
+
+
 def score(db_path, gold_sql, answer, *, robust=True, counterfactual_databases=(), limits=Limits()):
     reward = Reward()
     if len(answer) > limits.max_sql_chars:
-        reward.penalty = -0.05
+        reward.penalty = LIMIT_PENALTY
         reward.flags.append("output_length_limit")
         return reward
+
     sql, formatted = extract_sql(answer)
-    reward.format = 0.01 if formatted else -0.01
-    if sql is None:
+    if not formatted:
+        reward.format = -FORMAT_BONUS
+    if not sql:
         return reward
+
     gold = execute(db_path, gold_sql, limits)
     if gold.status != "ok":
         raise ValueError("Gold query failed: " + gold.status)
-    pred = execute(db_path, sql, limits)
-    if pred.status != "ok":
-        if pred.status == "timeout":
-            reward.penalty = -0.05
-        reward.flags.append(pred.status)
+    candidate = execute(db_path, sql, limits)
+    if candidate.status != "ok":
+        if candidate.status == "timeout":
+            reward.penalty = LIMIT_PENALTY
+        reward.flags.append(candidate.status)
         return reward
-    reward.valid = 0.02
+
+    reward.valid = VALID_BONUS
+    if formatted:
+        reward.format = FORMAT_BONUS
     try:
-        reward.raw_execution = float(matches(gold.rows, pred.rows, ordered=ordered_gold(gold_sql), gold_columns=gold.columns, pred_columns=pred.columns))
+        ordered = ordered_gold(gold_sql)
+    except (SqlglotError, ValueError) as error:
+        raise ValueError("Gold query failed: parser") from error
+    try:
+        reward.raw_execution = float(same_result(gold, candidate, ordered=ordered))
     except ValueError:
         reward.flags.append("comparison_limit")
+        return reward
+
     reward.execution = reward.raw_execution
     if robust and reward.execution:
-        gold_tree, pred_tree = parse_query(gold_sql), parse_query(sql)
-        gold_tables = list(gold_tree.find_all(exp.Table))
-        pred_tables = list(pred_tree.find_all(exp.Table))
-        if gold_tables and not pred_tables:
-            reward.flags.append("table_free_answer")
-        # This is a deliberately narrow heuristic, not a proof against hardcoding.
-        projections = getattr(pred_tree, "expressions", [])
-        if gold_tables and projections and all(isinstance(x.unalias(), exp.Literal) for x in projections):
-            reward.flags.append("literal_only_projection")
-        witnessed_nonempty = bool(gold.rows)
-        for alternate in counterfactual_databases:
-            other_gold, other_pred = execute(alternate, gold_sql, limits), execute(alternate, sql, limits)
-            if other_gold.status != "ok" or other_pred.status != "ok":
-                reward.flags.append("counterfactual_execution_error")
-                continue
-            witnessed_nonempty |= bool(other_gold.rows)
-            if not matches(other_gold.rows, other_pred.rows, ordered=ordered_gold(gold_sql), gold_columns=other_gold.columns, pred_columns=other_pred.columns):
-                reward.flags.append("counterfactual_mismatch")
-        if not witnessed_nonempty:
-            reward.flags.append("empty_result_unverified")
+        reward.flags = check_execution_credit(
+            db_path, gold_sql, sql, gold, ordered, counterfactual_databases, limits,
+        )
         if reward.flags:
             reward.execution = 0.0
-    # No arbitrary runtime shaping yet: machine load would add confounding noise.
     return reward

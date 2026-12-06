@@ -299,3 +299,9 @@ Record the same prompt, model revision, NF4/FP16 inference, batch size and seed
 as the preregistered profile. Keep the output predictions and adapter private.
 
 [Verified training receipt](../results/phase3_kaggle_v4_training_verified.json)
+
+## Phase 4 frozen reward
+
+The robust execution reward distinguishes raw result agreement from adjusted credit. Exact reference queries keep credit on empty results. Other empty matches and altered outer row caps require an alternate with the relevant evidence. The Phase 5 smoke run will log every reward component.
+
+[Phase 4 design](PHASE4_REWARD.md) · [Validation receipt](../results/phase4_reward_validation_20261207.json)

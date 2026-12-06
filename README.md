@@ -20,6 +20,8 @@ Zero-shot led few-shot by **1.48 percentage points**. The paired database-bootst
 
 The CPU verifier suite passed **120 tests**. TRAIN and VAL share zero database IDs, database hashes, or normalized question hashes. The audit removed **57 duplicates** and produced **12,908 eligible training examples**. Gold SQL executed for **15,651 of 16,371 questions (95.60%)**, below the near-100% target. All **720** failures are classified. [Run verification](results/phase03_verification_20261205.json) · [Split audit](results/phase0_reverification_20261129.json) · [Gold failure analysis](docs/GOLD_QUERY_FAILURE_ANALYSIS.md)
 
+[Phase 4 reward validation](docs/PHASE4_REWARD.md) confirms the frozen reward on synthetic cases and sampled TRAIN references. [Saved evidence](results/phase4_reward_validation_20261207.json)
+
 Planned comparison:
 
 ```mermaid

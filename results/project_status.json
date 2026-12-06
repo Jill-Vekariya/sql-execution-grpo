@@ -3,7 +3,8 @@
     0,
     1,
     2,
-    3
+    3,
+    4
   ],
   "project": "Execution-rewarded text-to-SQL with GRPO",
   "model": {
@@ -5258,7 +5259,7 @@
   "scope_complete": false,
   "phase3_complete": true,
   "cash_budget_usd": 0,
-  "latest_progress_evidence": "results/phase3_kaggle_val_verified.json",
+  "latest_progress_evidence": "results/phase4_reward_validation_20261207.json",
   "baseline_import_evidence": "results/colab_import_20261118/import_manifest.json",
   "baseline_replay_evidence": "results/saved_baseline_check_with_data_20261119.json",
   "schema_integrity_evidence": "results/validation_schema_investigation_20261118.json",
@@ -5268,5 +5269,14 @@
   "gold_failure_analysis": "results/gold_failure_analysis_20261119.json",
   "current_blockers": [
     "The latest synthetic Gemini generation timed out. At the previously observed free quota of 20 requests per day, 2,304 successful VAL requests take at least 116 quota days."
-  ]
+  ],
+  "phase4_complete": true,
+  "phase4_reward": {
+    "configuration": "configs/phase4_reward.json",
+    "validation_receipt": "results/phase4_reward_validation_20261207.json",
+    "verified_fixtures": 25,
+    "train_reference_questions": 192,
+    "train_databases": 24,
+    "train_reference_execution_credit": 192
+  }
 }
