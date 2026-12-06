@@ -206,3 +206,13 @@ From the free CPU runtime, Gemini model metadata returned HTTP 200. The
 synthetic generation request timed out after 25 seconds. No VAL response
 or hosted cost was recorded.
 [Run verification](../results/phase03_verification_20261205.json)
+
+## Phase 3 Kaggle validation preparation (2026-12-06 IST)
+
+Kaggle version 4 completed the frozen SFT schedule at optimizer step 807.
+The post-training step `prepare_val_t4.py` exited with status 1 before
+prediction generation. The notebook recorded the command failure and saved
+the final adapter and complete checkpoint. The saved report did not capture
+the underlying traceback.
+
+[Verified training and failure receipt](../results/phase3_kaggle_v4_training_verified.json)

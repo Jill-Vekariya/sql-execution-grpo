@@ -2,14 +2,14 @@
 
 Study whether execution rewards improve a small Qwen model beyond prompting and LoRA SFT, with auditable costs and reward exploits.
 
-**Work in progress. Both Qwen validation baselines are complete. Hosted Gemini, trained SFT, and GRPO results are pending.** [Saved status](results/project_status.json)
+**Work in progress. Both Qwen validation baselines are complete. The final SFT adapter is verified. SFT validation, the hosted baseline, and GRPO results are pending.** [Verified SFT training](results/phase3_kaggle_v4_training_verified.json)
 
 | System | Validation execution accuracy / 95% CI | Measured cost | Status |
 |---|---|---|---|
 | Base zero-shot | **64.76% [58.68, 70.53]** | Unknown | Complete |
 | Base few-shot | **63.28% [57.12, 69.03]** | Unknown | Complete |
 | Hosted Gemini 3.8 Flash | Not measured | Unknown | Generation timed out during the latest free-tier check |
-| SFT | Not measured | Unknown | Free Kaggle T4 verified. The step-90 recovery ZIP awaits attachment |
+| SFT | Pending | USD 0 training | 807 of 807 steps complete. [Training receipt](results/phase3_kaggle_v4_training_verified.json) |
 | GRPO | Not measured | Unknown | Future Phase 5 |
 
 [Validation results, paired comparison, and difficulty breakdown](docs/PHASE2_BASELINES.md) · [SFT progress and recovery](docs/PHASE3_SFT.md) · [Kaggle GPU preflight](results/phase3_kaggle_preflight_20261205.json)
@@ -45,7 +45,7 @@ The third command checks imported hashes and recomputes metrics and intervals fr
 
 The failure log records environment, export, and data-schema problems. The decision log explains evaluation choices. The current cheating analysis catalogs anticipated failure modes for future experiments. [Failures](docs/FAILURES.md) · [Decisions](docs/DECISIONS.md) · [Cheating analysis](docs/WHAT_THE_MODEL_LEARNED_TO_CHEAT.md)
 
-Limitations include incomplete SFT and RL runs, possible benchmark contamination, SQLite-only execution, and a resource-limited comparator. The official dev data is reserved for the one-time final evaluation and its checksum and overlap checks. [Project status](results/project_status.json)
+Limitations include pending SFT validation and RL runs, possible benchmark contamination, SQLite-only execution, and a resource-limited comparator. The official dev data is reserved for the one-time final evaluation and its checksum and overlap checks. [Project status](results/project_status.json)
 
 How I would extend this:
 

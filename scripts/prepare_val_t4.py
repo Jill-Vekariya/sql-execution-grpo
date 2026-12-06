@@ -1,4 +1,5 @@
 """Restore only project VAL SQLite snapshots from official TRAIN sources."""
+import argparse
 import json
 import shutil
 import tempfile
@@ -33,6 +34,9 @@ def extract(archive, required, hashes):
         print(f"{db}: SHA-256 verified", flush=True)
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--local-only", action="store_true", help="Check existing snapshots without downloading")
+    args = parser.parse_args()
     config = json.loads(Path("configs/free_batch8_v2/sft_t4_resume.json").read_bytes())
     if sha256(config["val_data"]) != config["frozen_data_sha256"]["val_data"]:
         raise ValueError("VAL input bytes changed")
@@ -48,6 +52,8 @@ def main():
         hashes = {db: audit["sources"][dataset]["database_sha256"][db] for db in paths}
         needed = {db:p for db,p in paths.items() if not p.is_file() or sha256(p) != hashes[db]}
         if needed:
+            if args.local_only:
+                raise ValueError(f"Missing or changed local {dataset} snapshots: {sorted(needed)}")
             if dataset == "spider":
                 with zipfile.ZipFile(RangeReader(SOURCES[dataset])) as archive:
                     extract(archive, needed, hashes)

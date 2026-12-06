@@ -39,8 +39,10 @@ def generate(config, directory, *, resume=False):
         raise RuntimeError("A CUDA GPU and pinned model revision are required")
     batch_size = batch_size_from_config(config)
     rows = load_records(config["data"], expected_split="val")
-    if len(rows) != 2304 or any(not r.get("schema") or not Path(r["db_path"]).is_file() for r in rows):
-        raise RuntimeError("The full frozen validation set, schemas and databases are required")
+    if len(rows) != 2304 or any(not r.get("schema") for r in rows):
+        raise RuntimeError("The full frozen validation set and schemas are required")
+    if not config.get("generate_without_databases") and any(not Path(r["db_path"]).is_file() for r in rows):
+        raise RuntimeError("The validation databases must be present for a combined run")
     examples = []
     if config.get("few_shot", 0):
         train = load_records(config["train_data"], expected_split="train")

@@ -289,3 +289,13 @@ newest checksum-verified external trainer state. Publish metrics, checksums,
 and recovery instructions. Store raw recovery weights and optimizer state
 with the desktop recovery bundle.
 [Run verification](../results/phase03_verification_20261205.json)
+
+## Phase 3 validation recovery (2026-12-06 IST)
+
+Use the verified final-epoch adapter from the private Kaggle version 4 output
+for validation. GPU generation reads only the frozen prompts and the adapter.
+SQLite execution uses the 31 local checksum-pinned validation databases.
+Record the same prompt, model revision, NF4/FP16 inference, batch size and seed
+as the preregistered profile. Keep the output predictions and adapter private.
+
+[Verified training receipt](../results/phase3_kaggle_v4_training_verified.json)
