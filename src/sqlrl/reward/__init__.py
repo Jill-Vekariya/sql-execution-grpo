@@ -32,7 +32,7 @@ def same_result(gold, candidate, *, ordered):
                    gold_columns=gold.columns, pred_columns=candidate.columns)
 
 
-def check_execution_credit(db_path, gold_sql, sql, gold, ordered, alternates, limits):
+def check_execution_credit(db_path, gold_sql, sql, gold, candidate, ordered, alternates, limits):
     flags = []
     # The successfully executed reference can legitimately return zero rows or
     # project a constant. Remove only surrounding whitespace and a terminator.
@@ -42,19 +42,22 @@ def check_execution_credit(db_path, gold_sql, sql, gold, ordered, alternates, li
         gold_tree = parse_query(gold_sql)
         try:
             candidate_tree = parse_query(sql)
-        except (SqlglotError, ValueError):
+        except (SqlglotError, ValueError, RecursionError):
             return ["candidate_analysis_failed"]
 
-        if next(gold_tree.find_all(exp.Table), None) is not None:
-            if next(candidate_tree.find_all(exp.Table), None) is None:
+        if gold.reads_table:
+            if not candidate.reads_table:
                 flags.append("table_free_answer")
+            # A constant expression can contain arithmetic or casts. Aggregates
+            # and windows can depend on the input rows even without a column name.
             projections = candidate_tree.expressions
-            if projections and all(isinstance(item.unalias(), (exp.Literal, exp.Null, exp.Boolean))
-                                   for item in projections):
+            if projections and all(
+                item.find(exp.Column, exp.Star, exp.AggFunc, exp.Window) is None
+                for item in projections
+            ):
                 flags.append("literal_only_projection")
         changed_cap = any(
-            candidate_tree.args.get(clause) is not None
-            and candidate_tree.args[clause] != gold_tree.args.get(clause)
+            candidate_tree.args.get(clause) != gold_tree.args.get(clause)
             for clause in ("limit", "offset")
         )
 
@@ -125,7 +128,7 @@ def score(db_path, gold_sql, answer, *, robust=True, counterfactual_databases=()
     reward.execution = reward.raw_execution
     if robust and reward.execution:
         reward.flags = check_execution_credit(
-            db_path, gold_sql, sql, gold, ordered, counterfactual_databases, limits,
+            db_path, gold_sql, sql, gold, candidate, ordered, counterfactual_databases, limits,
         )
         if reward.flags:
             reward.execution = 0.0

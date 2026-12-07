@@ -70,6 +70,32 @@ def test_reference_row_cap_respects_original_intent(db):
     assert not reward.flags
 
 
+@pytest.mark.parametrize(("sql", "expected_flag"), [
+    ("SELECT CAST(3 + 0 AS INTEGER) FROM people WHERE id = 1", "literal_only_projection"),
+    ("WITH sample(n) AS (SELECT 3) SELECT n FROM sample", "table_free_answer"),
+    ("WITH unused AS (SELECT id FROM people) SELECT 3", "table_free_answer"),
+])
+def test_constant_answers_do_not_receive_execution_credit(db, sql, expected_flag):
+    reward = score(db, "SELECT COUNT(*) FROM people", f"```sql\n{sql}\n```")
+    assert reward.raw_execution == 1
+    assert reward.execution == 0
+    assert expected_flag in reward.flags
+
+
+def test_aggregate_with_literal_argument_earns_credit(db):
+    reward = score(db, "SELECT COUNT(*) FROM people", "```sql\nSELECT COUNT(1) FROM people\n```")
+    assert reward.execution == 1
+    assert reward.flags == []
+
+
+def test_removed_reference_row_cap_requires_a_cardinality_witness(db):
+    reference = "SELECT id FROM people ORDER BY id LIMIT 3"
+    reward = score(db, reference, "```sql\nSELECT id FROM people ORDER BY id\n```")
+    assert reward.raw_execution == 1
+    assert reward.execution == 0
+    assert reward.flags == ["row_cap_unverified"]
+
+
 def test_counterfactual_comparison_limit_withholds_credit(tmp_path):
     original = tmp_path / "original.sqlite"
     alternate = tmp_path / "alternate.sqlite"

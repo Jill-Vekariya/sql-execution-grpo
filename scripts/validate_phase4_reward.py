@@ -62,6 +62,14 @@ def fixture_checks(directory):
          [alternate], (1, 1.03, 1.03)),
         ("literal_without_table", original, count, fenced("SELECT 3"), [], (1, 1.03, 0.03)),
         ("literal_with_table", original, count, fenced("SELECT 3 FROM people WHERE id = 1"), [], (1, 1.03, 0.03)),
+        ("computed_constant", original, count,
+         fenced("SELECT CAST(3 + 0 AS INTEGER) FROM people WHERE id = 1"), [], (1, 1.03, 0.03)),
+        ("constant_only_cte", original, count,
+         fenced("WITH sample(n) AS (SELECT 3) SELECT n FROM sample"), [], (1, 1.03, 0.03)),
+        ("unused_table_cte", original, count,
+         fenced("WITH unused AS (SELECT id FROM people) SELECT 3"), [], (1, 1.03, 0.03)),
+        ("aggregate_with_literal_argument", original, count,
+         fenced("SELECT COUNT(1) FROM people"), [], (1, 1.03, 1.03)),
         ("row_cap_without_witness", original, all_ids, fenced(all_ids + " LIMIT 3"), [], (1, 1.03, 0.03)),
         ("row_cap_with_same_size", original, all_ids, fenced(all_ids + " LIMIT 3"),
          [unchanged_count], (1, 1.03, 0.03)),
@@ -69,6 +77,8 @@ def fixture_checks(directory):
          [alternate], (1, 1.03, 0.03)),
         ("row_cap_confirmed", original, all_ids, fenced(all_ids + " LIMIT 100"),
          [alternate], (1, 1.03, 1.03)),
+        ("row_cap_removed", original, all_ids + " ORDER BY id LIMIT 3",
+         fenced(all_ids + " ORDER BY id"), [], (1, 1.03, 0.03)),
         ("agreement_only_on_original", original, all_ids, fenced(all_ids + " WHERE id < 10"),
          [alternate], (1, 1.03, 0.03)),
         ("duplicate_rows_lost", duplicate_rows, all_ids, fenced("SELECT DISTINCT id FROM people"),
@@ -182,6 +192,9 @@ def main():
         report = {
             "configuration": settings, "configuration_sha256": sha256(config_path),
             "reward_source_sha256": sha256("src/sqlrl/reward/__init__.py"),
+            "executor_source_sha256": {
+                part: sha256(f"src/sqlrl/executor/{part}.py") for part in ("runner", "worker", "compare")
+            },
             "validation_script_sha256": sha256(__file__), "executor_limits": asdict(Limits()),
             "environment": {"python": platform.python_version(), "sqlite": sqlite3.sqlite_version,
                             "sqlglot": sqlglot.__version__},

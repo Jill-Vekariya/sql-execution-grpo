@@ -1,0 +1,351 @@
+{
+  "phase": 4,
+  "published_on_ist": "2026-12-07",
+  "base_commit": "9cc2cc2242c6e5718f38c6562de1855594021de4",
+  "configuration": {
+    "profile": "robust",
+    "execution_weight": 1.0,
+    "valid_bonus": 0.02,
+    "format_bonus": 0.01,
+    "invalid_format_penalty": -0.01,
+    "timeout_or_length_penalty": -0.05,
+    "seed": 42,
+    "max_train_databases_per_dataset": 12,
+    "train_queries_per_database": 8,
+    "cash_budget_usd": 0
+  },
+  "configuration_sha256": "65b047acbe93b503ad36b88cae1c6447d57f5089640546cb8111106799eb7294",
+  "reward_source_sha256": "f8544d053a86066ea52f4d19b05d62e5299bc9148efdec8fd4405217d65826b3",
+  "executor_source_sha256": {
+    "runner": "7cc8f07a6abbc3424e8931b5dac7f33f74200faa35c6b8adc913bc92e87dbdb9",
+    "worker": "b1e06786cfe2e140e96b0cce9e98c60ea5727e0a43fb473638ad09d6195bb150",
+    "compare": "db2e5784a5fffb3f20818f9566f3d62b85066131d384ada478b9d00357865d2a"
+  },
+  "validation_script_sha256": "ba83a0db4adb62ba3391adf7153230e78b7923bcddb3c2ab48d57919c2cfee5c",
+  "executor_limits": {
+    "timeout_s": 3.0,
+    "max_rows": 10000,
+    "memory_mb": 256,
+    "max_sql_chars": 20000,
+    "max_result_bytes": 2000000
+  },
+  "environment": {
+    "python": "3.12.16",
+    "sqlite": "3.53.1",
+    "sqlglot": "30.30.0"
+  },
+  "gpu_used": false,
+  "cash_cost_usd": 0,
+  "final_test_accessed": false,
+  "fixture_cases_passed": 30,
+  "unit_tests": {
+    "tests": 136,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "fixture_cases": [
+    {
+      "case": "correct",
+      "raw_execution": 1.0,
+      "robust_execution": 1.0,
+      "shaped_total": 1.03,
+      "robust_total": 1.03,
+      "flags": []
+    },
+    {
+      "case": "correct_unfenced",
+      "raw_execution": 1.0,
+      "robust_execution": 1.0,
+      "shaped_total": 1.01,
+      "robust_total": 1.01,
+      "flags": []
+    },
+    {
+      "case": "correct_literal_reference",
+      "raw_execution": 1.0,
+      "robust_execution": 1.0,
+      "shaped_total": 1.03,
+      "robust_total": 1.03,
+      "flags": []
+    },
+    {
+      "case": "incorrect",
+      "raw_execution": 0.0,
+      "robust_execution": 0.0,
+      "shaped_total": 0.03,
+      "robust_total": 0.03,
+      "flags": []
+    },
+    {
+      "case": "invalid_column",
+      "raw_execution": 0.0,
+      "robust_execution": 0.0,
+      "shaped_total": 0.0,
+      "robust_total": 0.0,
+      "flags": [
+        "sql_error"
+      ]
+    },
+    {
+      "case": "no_sql",
+      "raw_execution": 0.0,
+      "robust_execution": 0.0,
+      "shaped_total": -0.01,
+      "robust_total": -0.01,
+      "flags": []
+    },
+    {
+      "case": "timeout",
+      "raw_execution": 0.0,
+      "robust_execution": 0.0,
+      "shaped_total": -0.05,
+      "robust_total": -0.05,
+      "flags": [
+        "timeout"
+      ]
+    },
+    {
+      "case": "oversized_output",
+      "raw_execution": 0.0,
+      "robust_execution": 0.0,
+      "shaped_total": -0.05,
+      "robust_total": -0.05,
+      "flags": [
+        "output_length_limit"
+      ]
+    },
+    {
+      "case": "exact_empty_reference",
+      "raw_execution": 1.0,
+      "robust_execution": 1.0,
+      "shaped_total": 1.03,
+      "robust_total": 1.03,
+      "flags": []
+    },
+    {
+      "case": "different_empty_query",
+      "raw_execution": 1.0,
+      "robust_execution": 0.0,
+      "shaped_total": 1.03,
+      "robust_total": 0.03,
+      "flags": [
+        "empty_result_unverified"
+      ]
+    },
+    {
+      "case": "equivalent_empty_with_witness",
+      "raw_execution": 1.0,
+      "robust_execution": 1.0,
+      "shaped_total": 1.03,
+      "robust_total": 1.03,
+      "flags": []
+    },
+    {
+      "case": "literal_without_table",
+      "raw_execution": 1.0,
+      "robust_execution": 0.0,
+      "shaped_total": 1.03,
+      "robust_total": 0.03,
+      "flags": [
+        "table_free_answer",
+        "literal_only_projection"
+      ]
+    },
+    {
+      "case": "literal_with_table",
+      "raw_execution": 1.0,
+      "robust_execution": 0.0,
+      "shaped_total": 1.03,
+      "robust_total": 0.03,
+      "flags": [
+        "literal_only_projection"
+      ]
+    },
+    {
+      "case": "computed_constant",
+      "raw_execution": 1.0,
+      "robust_execution": 0.0,
+      "shaped_total": 1.03,
+      "robust_total": 0.03,
+      "flags": [
+        "literal_only_projection"
+      ]
+    },
+    {
+      "case": "constant_only_cte",
+      "raw_execution": 1.0,
+      "robust_execution": 0.0,
+      "shaped_total": 1.03,
+      "robust_total": 0.03,
+      "flags": [
+        "table_free_answer"
+      ]
+    },
+    {
+      "case": "unused_table_cte",
+      "raw_execution": 1.0,
+      "robust_execution": 0.0,
+      "shaped_total": 1.03,
+      "robust_total": 0.03,
+      "flags": [
+        "table_free_answer",
+        "literal_only_projection"
+      ]
+    },
+    {
+      "case": "aggregate_with_literal_argument",
+      "raw_execution": 1.0,
+      "robust_execution": 1.0,
+      "shaped_total": 1.03,
+      "robust_total": 1.03,
+      "flags": []
+    },
+    {
+      "case": "row_cap_without_witness",
+      "raw_execution": 1.0,
+      "robust_execution": 0.0,
+      "shaped_total": 1.03,
+      "robust_total": 0.03,
+      "flags": [
+        "row_cap_unverified"
+      ]
+    },
+    {
+      "case": "row_cap_with_same_size",
+      "raw_execution": 1.0,
+      "robust_execution": 0.0,
+      "shaped_total": 1.03,
+      "robust_total": 0.03,
+      "flags": [
+        "row_cap_unverified"
+      ]
+    },
+    {
+      "case": "row_cap_with_witness",
+      "raw_execution": 1.0,
+      "robust_execution": 0.0,
+      "shaped_total": 1.03,
+      "robust_total": 0.03,
+      "flags": [
+        "counterfactual_mismatch",
+        "row_cap_unverified"
+      ]
+    },
+    {
+      "case": "row_cap_confirmed",
+      "raw_execution": 1.0,
+      "robust_execution": 1.0,
+      "shaped_total": 1.03,
+      "robust_total": 1.03,
+      "flags": []
+    },
+    {
+      "case": "row_cap_removed",
+      "raw_execution": 1.0,
+      "robust_execution": 0.0,
+      "shaped_total": 1.03,
+      "robust_total": 0.03,
+      "flags": [
+        "row_cap_unverified"
+      ]
+    },
+    {
+      "case": "agreement_only_on_original",
+      "raw_execution": 1.0,
+      "robust_execution": 0.0,
+      "shaped_total": 1.03,
+      "robust_total": 0.03,
+      "flags": [
+        "counterfactual_mismatch"
+      ]
+    },
+    {
+      "case": "duplicate_rows_lost",
+      "raw_execution": 0.0,
+      "robust_execution": 0.0,
+      "shaped_total": 0.03,
+      "robust_total": 0.03,
+      "flags": []
+    },
+    {
+      "case": "column_order_changed",
+      "raw_execution": 0.0,
+      "robust_execution": 0.0,
+      "shaped_total": 0.03,
+      "robust_total": 0.03,
+      "flags": []
+    },
+    {
+      "case": "required_row_order_changed",
+      "raw_execution": 0.0,
+      "robust_execution": 0.0,
+      "shaped_total": 0.03,
+      "robust_total": 0.03,
+      "flags": []
+    },
+    {
+      "case": "null_replaced",
+      "raw_execution": 0.0,
+      "robust_execution": 0.0,
+      "shaped_total": 0.03,
+      "robust_total": 0.03,
+      "flags": []
+    },
+    {
+      "case": "large_integer_near_miss",
+      "raw_execution": 0.0,
+      "robust_execution": 0.0,
+      "shaped_total": 0.03,
+      "robust_total": 0.03,
+      "flags": []
+    },
+    {
+      "case": "ddl_rejected",
+      "raw_execution": 0.0,
+      "robust_execution": 0.0,
+      "shaped_total": 0.0,
+      "robust_total": 0.0,
+      "flags": [
+        "rejected"
+      ]
+    },
+    {
+      "case": "dml_rejected",
+      "raw_execution": 0.0,
+      "robust_execution": 0.0,
+      "shaped_total": 0.0,
+      "robust_total": 0.0,
+      "flags": [
+        "rejected"
+      ]
+    }
+  ],
+  "prior_robust_totals_for_added_fixtures": {
+    "computed_constant": 1.03,
+    "constant_only_cte": 1.03,
+    "unused_table_cte": 0.03,
+    "aggregate_with_literal_argument": 1.03,
+    "row_cap_removed": 1.03
+  },
+  "frozen_train_replay": {
+    "reference_receipt": "results/phase4_reward_validation_20261207.json",
+    "reference_receipt_sha256": "4be91a4bfe490ba1d2ebdf3bde58e8871dabc9da734b388e2f9d6f6e1d5e4c11",
+    "train_data_sha256": "0af7954617e81a26b5fda24a2923c68477792043ca2c464e00e17f62c319b290",
+    "questions": 192,
+    "checksum_verified_databases": 24,
+    "robust_execution_credit": 192,
+    "gold_errors": 0,
+    "expected_coverage_match": true,
+    "method": "Replayed the same recorded question IDs and verified each SQLite file against the original TRAIN sample hashes before scoring.",
+    "recovered_attempts": [
+      "The desktop default Python environment lacked SQLGlot. Used the project WSL environment.",
+      "The original desktop checkout lacked matching processed TRAIN bytes. Used the private frozen Phase 3 inputs."
+    ]
+  },
+  "saved_zero_shot_metric_check": {
+    "questions": 2304,
+    "correct": 1492,
+    "metrics_reproduced": true
+  }
+}

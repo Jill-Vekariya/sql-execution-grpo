@@ -305,3 +305,14 @@ as the preregistered profile. Keep the output predictions and adapter private.
 The robust execution reward distinguishes raw result agreement from adjusted credit. Exact reference queries keep credit on empty results. Other empty matches and altered outer row caps require an alternate with the relevant evidence. The Phase 5 smoke run will log every reward component.
 
 [Phase 4 design](PHASE4_REWARD.md) · [Validation receipt](../results/phase4_reward_validation_20261207.json)
+
+## Phase 4 reward hardening
+
+Use SQLite's authorizer to record table reads while retaining the existing
+authorization rules. Withhold robust execution credit from table-free
+or constant-projection answers that match table-backed references on one
+snapshot. Apply the same counterfactual witness requirement to removed,
+added and changed outer row caps. Keep execution accuracy and all reward
+weights fixed.
+
+[Reward hardening receipt](../results/phase4_reward_hardening_20261207.json)
