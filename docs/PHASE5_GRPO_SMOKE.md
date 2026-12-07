@@ -35,3 +35,28 @@ sequence of sampled TRAIN prompts. The final test set remains sealed.
 [Frozen smoke configuration](../configs/phase5_grpo_smoke.json) ·
 [CPU fixture receipt](../results/phase5_cpu_smoke_20261207.json) ·
 [Phase 4 reward evidence](PHASE4_REWARD.md)
+
+## Verified GPU result
+
+Private Kaggle version 1 completed 50 optimizer steps and generated 200
+completions on one visible Tesla T4. The run used 0.1714 GPU-hours during
+training at USD 0 cash cost. Dependency setup and model download are
+outside the recorded training interval.
+
+| TRAIN diagnostic | Value |
+| --- | ---: |
+| Mean reward, first 10 steps | 0.85425 |
+| Mean reward, last 10 steps | 0.95500 |
+| Mean adjusted execution credit | 0.800 |
+| Invalid SQL fraction | 0.035 |
+| Optimizer steps with within-group reward variation | 12 / 50 |
+
+An independent download and replay verified the step-50 policy adapter,
+the frozen SFT reference, and the per-completion reward logs. The first
+and last windows contain different sampled TRAIN prompts. A controlled VAL
+comparison is required to measure the effect of GRPO on accuracy. The
+full training run and VAL checkpoint selection remain pending.
+
+[Launch receipt](../results/phase5_kaggle_smoke_launch_20261207.json) ·
+[Per-step metrics](../results/phase5_kaggle_smoke_steps_20261207.jsonl) ·
+[Verified GPU receipt](../results/phase5_kaggle_smoke_verified_20261207.json)

@@ -79,15 +79,20 @@
       "evaluation_evidence": "results/phase3_kaggle_val_verified.json"
     },
     "GRPO": {
-      "status": "future_phase_5",
-      "accuracy": null
+      "status": "train_smoke_verified",
+      "accuracy": null,
+      "smoke_optimizer_steps": 50,
+      "smoke_evidence": "results/phase5_kaggle_smoke_verified_20261207.json",
+      "full_training_pending": true
     }
   },
   "data_audit": "results/data_audit.json",
   "gold_audit": "results/gold_audit/summary.json",
   "test_evidence": "results/tests-phase03-20261205.xml",
   "final_test_accessed": false,
-  "rl_trained": false,
+  "rl_trained": true,
+  "phase5_smoke_complete": true,
+  "phase5_complete": false,
   "adapter_released": false,
   "research_accuracy_available": true,
   "cpu_api_smoke": {
@@ -5259,7 +5264,7 @@
   "scope_complete": false,
   "phase3_complete": true,
   "cash_budget_usd": 0,
-  "latest_progress_evidence": "results/phase4_reward_hardening_20261207.json",
+  "latest_progress_evidence": "results/phase5_kaggle_smoke_verified_20261207.json",
   "baseline_import_evidence": "results/colab_import_20261118/import_manifest.json",
   "baseline_replay_evidence": "results/saved_baseline_check_with_data_20261119.json",
   "schema_integrity_evidence": "results/validation_schema_investigation_20261118.json",
