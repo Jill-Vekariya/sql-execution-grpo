@@ -68,13 +68,17 @@ def run(path, sql, limits):
         con.setlimit(sqlite3.SQLITE_LIMIT_EXPR_DEPTH, 100)
         con.setlimit(sqlite3.SQLITE_LIMIT_COMPOUND_SELECT, 50)
 
+        reads_table = False
+
         def authorize(action, first, second, database, source):
+            nonlocal reads_table
             if action == sqlite3.SQLITE_FUNCTION:
                 name = (second or first or "").lower()
                 return sqlite3.SQLITE_DENY if name in {"load_extension", "readfile", "writefile", "eval", "fts3_tokenizer"} else sqlite3.SQLITE_OK
             if action == sqlite3.SQLITE_READ:
                 if database not in {None, "main"} or (first or "").lower().startswith(("pragma_", "sqlite_")):
                     return sqlite3.SQLITE_DENY
+                reads_table = True
                 return sqlite3.SQLITE_OK
             return sqlite3.SQLITE_OK if action in {sqlite3.SQLITE_SELECT, sqlite3.SQLITE_RECURSIVE} else sqlite3.SQLITE_DENY
 
@@ -93,7 +97,7 @@ def run(path, sql, limits):
             if byte_count > limits["max_result_bytes"]:
                 return {"status": "result_limit"}
             rows.append(values)
-        return {"status": "ok", "rows": rows, "columns": columns}
+        return {"status": "ok", "rows": rows, "columns": columns, "reads_table": reads_table}
     finally:
         con.close()
 

@@ -228,3 +228,12 @@ The first desktop replay read SQLite snapshots through the Windows mount. Its ze
 The preliminary robust reward withheld execution credit from 5 valid empty reference queries in the frozen TRAIN sample. The final rule grants credit when the executed answer matches the reference query and the results agree. Different empty queries still require an alternate witness.
 
 [Validation receipt](../results/phase4_reward_validation_20261207.json)
+
+## Phase 4 single-snapshot false positives
+
+The prior reward treated a computed constant as data-dependent, counted
+a constant-only CTE as a table read, and failed to flag a removed outer row
+cap. Each could receive full execution credit on a coincidentally matching
+fixture. The hardened reward withholds execution credit for these cases.
+
+[Reward hardening receipt](../results/phase4_reward_hardening_20261207.json)
