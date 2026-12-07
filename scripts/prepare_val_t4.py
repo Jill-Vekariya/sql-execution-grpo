@@ -10,12 +10,13 @@ from fetch_train import RangeReader, SOURCES
 from sqlrl.common import sha256
 from sqlrl.data.guard import load_records
 
-def extract(archive, required, hashes):
+def extract(archive, required, hashes, *, member_matches=None):
     selected = {}
     for member in archive.infolist():
         db = Path(member.filename).stem
         if (member.filename.endswith(".sqlite") and db in required
-                and "__MACOSX" not in member.filename):
+                and "__MACOSX" not in member.filename
+                and (member_matches is None or member_matches(member, db))):
             if db in selected:
                 raise ValueError(f"Ambiguous TRAIN database: {db}")
             selected[db] = member

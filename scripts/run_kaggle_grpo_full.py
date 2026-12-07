@@ -24,6 +24,11 @@ def read_json(path):
     return json.loads(path.read_bytes())
 
 
+def training_archive_member(dataset, member, database):
+    directory = {"spider": "database", "bird": "train_databases"}[dataset]
+    return Path(member.filename).parts[-3:] == (directory, database, f"{database}.sqlite")
+
+
 def restore_databases(config, rows, root):
     audit = read_json(Path("results/data_audit.json"))["sources"]
     verified = {}
@@ -34,7 +39,8 @@ def restore_databases(config, rows, root):
         targets = {name: root / dataset / name / (name + ".sqlite") for name in ids}
         hashes = {name: audit[dataset]["database_sha256"][name] for name in ids}
         with zipfile.ZipFile(RangeReader(config[f"{dataset}_archive_url"])) as archive:
-            extract(archive, targets, hashes)
+            extract(archive, targets, hashes,
+                    member_matches=lambda member, name: training_archive_member(dataset, member, name))
         verified[dataset] = hashes
     return verified
 

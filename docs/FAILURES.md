@@ -237,3 +237,10 @@ cap. Each could receive full execution credit on a coincidentally matching
 fixture. The hardened reward withholds execution credit for these cases.
 
 [Reward hardening receipt](../results/phase4_reward_hardening_20261207.json)
+
+## Phase 5 archive preflight
+
+Selecting SQLite members by basename found duplicate names in the pinned
+Spider and BIRD archives. The preflight stopped before GPU submission.
+The full-run restore now requires the exact TRAIN-directory suffix and
+checks every restored file against the frozen audit.

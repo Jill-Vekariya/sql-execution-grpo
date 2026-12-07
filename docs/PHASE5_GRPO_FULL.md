@@ -13,6 +13,11 @@ fewer training examples than SFT, so it does not isolate the effect of the
 objective under matched example counts. The smoke adapter is excluded from
 the starting state.
 
+The pinned archives expose more than one directory for some database
+names. Read only the `database` tree for Spider and the `train_databases`
+tree for BIRD. Check the SHA-256 of every extracted SQLite file against
+the original audit.
+
 Validation generates and executes SQL for both candidates on the same
 checksum-verified 2,304 VAL questions and 31 databases. It uses the SFT
 generation settings, with the selected checkpoint as the adapter. Checkpoint
