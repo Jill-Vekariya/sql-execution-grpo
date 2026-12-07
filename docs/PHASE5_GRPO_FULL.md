@@ -1,0 +1,25 @@
+# Phase 5 GRPO training and checkpoint selection
+
+The free-tier run uses one visible Tesla T4 and seed 42. It starts from the
+verified step-807 SFT adapter and the hardened Phase 4 reward. The schedule
+has 300 optimizer steps with four completions per group and a KL coefficient
+of 0.04. The run keeps checkpoints at steps 150 and 300.
+
+The candidate pool is a fixed sample of 480 records from the same frozen
+12,908-example Spider and BIRD TRAIN corpus used for SFT. Prompts above
+2,048 tokens and gold queries that fail the executor are excluded with
+recorded reasons. Both datasets are included. This budget-limited run uses
+fewer training examples than SFT, so it does not isolate the effect of the
+objective under matched example counts. The smoke adapter is excluded from
+the starting state.
+
+Validation generates and executes SQL for both candidates on the same
+checksum-verified 2,304 VAL questions and 31 databases. It uses the SFT
+generation settings, with the selected checkpoint as the adapter. Checkpoint
+selection uses the count of execution-correct answers, with ties going to
+the earlier checkpoint. Gold errors remain in the denominator. Training
+reward is used only to diagnose the optimizer. Evaluation and selection
+use VAL. The final test set remains sealed.
+
+[Frozen configuration](../configs/phase5_grpo_full.json) ·
+[Reference smoke evidence](../results/phase5_kaggle_smoke_verified_20261207.json)

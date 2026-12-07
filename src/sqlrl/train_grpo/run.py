@@ -1,4 +1,4 @@
-"""Run the bounded Phase 5 GRPO smoke experiment on frozen TRAIN examples."""
+"""Run Phase 5 GRPO on frozen TRAIN examples."""
 import argparse
 from collections import defaultdict
 from dataclasses import asdict
@@ -15,12 +15,43 @@ from sqlrl.eval.prompts import count_chat_tokens, messages
 from sqlrl.executor import execute
 from sqlrl.model_loading import model_kwargs
 from sqlrl.reward import Reward, score
+from sqlrl.train_grpo import full_run_candidates
 
 
 REWARD_FIELDS = ("raw_execution", "execution", "valid", "format", "penalty", "total")
 
 
+def full_run_rows(config, train_data, database_root, tokenizer):
+    audit = json.loads(Path("results/data_audit.json").read_bytes())["sources"]
+    verified, accepted, excluded = {}, [], []
+    for row in full_run_candidates(config, train_data):
+        dataset, name = row["dataset"], row["db_id"]
+        database = database_root / dataset / name / (name + ".sqlite")
+        key = f"{dataset}/{name}"
+        if key not in verified:
+            digest = audit[dataset]["database_sha256"][name]
+            if sha256(database) != digest:
+                raise ValueError(f"TRAIN database digest differs: {key}")
+            verified[key] = digest
+        prompt = messages(row)
+        if count_chat_tokens(tokenizer, prompt, add_generation_prompt=True) > config["max_prompt_tokens"]:
+            excluded.append({"question_id": row["id"], "reason": "prompt_token_budget"})
+            continue
+        gold = execute(database, row["sql"])
+        if gold.status != "ok":
+            excluded.append({"question_id": row["id"], "reason": "gold_" + gold.status})
+            continue
+        accepted.append({"prompt": prompt, "question_id": row["id"],
+                         "gold_sql": row["sql"], "database_path": str(database)})
+    if len(accepted) < config["max_steps"]:
+        raise ValueError("Fewer executable TRAIN prompts than planned optimizer steps")
+    return accepted, {"database_sha256": verified, "excluded": excluded,
+                      "ordered_training_ids": [row["question_id"] for row in accepted]}
+
+
 def training_rows(config, train_data, database_root, tokenizer):
+    if "candidate_pool_size" in config:
+        return full_run_rows(config, train_data, database_root, tokenizer)
     if sha256(train_data) != config["train_manifest_sha256"]:
         raise ValueError("Frozen eligible TRAIN digest differs")
     audit = json.loads(Path("results/data_audit.json").read_bytes())
@@ -125,7 +156,8 @@ def create_trainer(model, tokenizer, rows, output, config, *, cpu=False):
         scale_rewards="group", loss_type="grpo", use_vllm=False,
         use_transformers_continuous_batching=False, gradient_checkpointing=not cpu,
         gradient_checkpointing_kwargs={"use_reentrant": False}, optim="adamw_torch",
-        report_to="none", save_strategy="steps", save_steps=config["save_steps"], save_total_limit=1,
+        report_to="none", save_strategy="steps", save_steps=config["save_steps"],
+        save_total_limit=len(config.get("checkpoint_steps", [config["max_steps"]])),
         logging_steps=1, seed=config["seed"], data_seed=config["seed"], log_completions=False,
     )
     trainer = GRPOTrainer(
@@ -217,13 +249,18 @@ def main():
                for name, before in starting_policy.items()):
             raise ValueError("The reference adapter changed")
         summary = summarize_run(directory, config["max_steps"], config["num_generations"])
-        checkpoint = directory / "checkpoints" / f"checkpoint-{trainer.state.global_step}"
-        adapter = checkpoint / "adapter_model.safetensors"
-        summary.update(status="smoke_verified", final_test_accessed=False, validation_accessed=False,
+        checkpoint_steps = config.get("checkpoint_steps", [trainer.state.global_step])
+        adapters = {
+            str(step): sha256(directory / "checkpoints" / f"checkpoint-{step}" / "adapter_model.safetensors")
+            for step in checkpoint_steps
+        }
+        summary.update(status="training_verified" if "checkpoint_steps" in config else "smoke_verified",
+                       final_test_accessed=False, validation_accessed=False,
                        gpu=torch.cuda.get_device_name(0), gpu_hours=gpu_hours, cost_usd=0,
                        model_adapter_updated=True, reference_adapter_unchanged=True,
                        starting_adapter_sha256=config["initial_adapter_sha256"],
-                       checkpoint_adapter_sha256=sha256(adapter), checkpoint_step=trainer.state.global_step,
+                       checkpoint_adapter_sha256=adapters[str(trainer.state.global_step)],
+                       checkpoint_adapter_sha256_by_step=adapters, checkpoint_step=trainer.state.global_step,
                        reward_profile="phase4_robust", benchmark_result=False)
         write_json(directory / "status.json", summary)
         print(json.dumps(summary), flush=True)

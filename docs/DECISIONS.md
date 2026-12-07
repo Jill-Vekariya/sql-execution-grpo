@@ -316,3 +316,13 @@ added and changed outer row caps. Keep execution accuracy and all reward
 weights fixed.
 
 [Reward hardening receipt](../results/phase4_reward_hardening_20261207.json)
+
+## Phase 5 free-tier budget and selection
+
+Use one seed and 300 optimizer steps so training and two full VAL runs
+fit the free-tier compute plan. Sample across the frozen TRAIN corpus used
+by SFT and publish any prompt or executor exclusions. Use exact execution
+counts on VAL to choose between steps 150 and 300. Prefer the earlier
+checkpoint on a tie.
+
+[Phase 5 protocol](PHASE5_GRPO_FULL.md)
