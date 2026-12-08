@@ -28,3 +28,23 @@ use VAL. The final test set remains sealed.
 
 [Frozen configuration](../configs/phase5_grpo_full.json) ·
 [Reference smoke evidence](../results/phase5_kaggle_smoke_verified_20261207.json)
+
+## Verified result
+
+| Checkpoint | Correct / 2,304 | Execution accuracy and 95% CI |
+| --- | ---: | ---: |
+| Step 150 | 1,547 / 2,304 | 67.14% [61.27%, 73.44%] |
+| Step 300 | 1,549 / 2,304 | 67.23% [61.31%, 73.52%] |
+
+Step 300 was selected by the preregistered VAL count. The selected adapter SHA-256 is `a79a290ddcca1dd42eea81d7963a76ae17ba0d596475ac43836e9f6187c8140b`.
+
+| Baseline on 2,304 VAL questions | Baseline correct | GRPO minus baseline, pp [95% CI] | GRPO wins / losses / ties |
+| --- | ---: | ---: | ---: |
+| SFT | 1,544 | +0.22 [-0.58, +1.06] | 45 / 40 / 2219 |
+| Zero-shot Qwen | 1,492 | +2.47 [+0.89, +4.52] | 231 / 174 / 1899 |
+
+Paired intervals use a 95% database-cluster bootstrap. The receipt includes a shared-gold-success analysis.
+
+Training recorded 1.9352 GPU-hours. The two VAL generations recorded 2.2808 GPU-hours combined. The cash cost was USD 0. VAL was used for checkpoint selection. The final test set remains sealed.
+
+[Verified receipt](../results/phase5_grpo_full_verified_20261207.json) · [Per-step metrics](../results/phase5_grpo_full_steps_20261207.jsonl)

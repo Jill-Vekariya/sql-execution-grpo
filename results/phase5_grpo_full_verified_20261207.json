@@ -1,0 +1,191 @@
+{
+  "phase": 5,
+  "phase5_complete": true,
+  "run_source_commit": "e54ce072a485f6e58e350a2e1fe7e495100815f3",
+  "final_test_accessed": false,
+  "candidate_pool_size": 480,
+  "accepted_train_questions": 460,
+  "used_train_questions": 300,
+  "used_train_questions_by_dataset": {
+    "bird": 154,
+    "spider": 146
+  },
+  "excluded_train_questions": {
+    "gold_timeout": 3,
+    "prompt_token_budget": 17
+  },
+  "training_artifact_files_verified": 35,
+  "validation_artifact_files_verified": 22,
+  "training_manifest_sha256": "6a91a9eb9528e37cc6ab951f77accd28945d657fc301c40d38feb44d22fdabaf",
+  "val_manifest_sha256": "b3bed169a4491d4a78d592a1efc54f99511eafd06d1df7566a9fb5fccc20adef",
+  "steps_sha256": "5cc3c90b3ae910670f1e45d487c12fbf62239393d8e972652fa03a2477f0526f",
+  "training": {
+    "optimizer_steps": 300,
+    "generated_completions": 1200,
+    "comparison_window_steps": 10,
+    "mean_reward_first_window": 0.7769999749492854,
+    "mean_reward_last_window": 0.6532499758526683,
+    "mean_adjusted_execution": 0.625,
+    "mean_invalid_fraction": 0.08,
+    "mean_gold_unavailable_fraction": 0.0,
+    "optimizer_steps_with_reward_variation": 119,
+    "status": "training_verified",
+    "final_test_accessed": false,
+    "validation_accessed": false,
+    "gpu": "Tesla T4",
+    "gpu_hours": 1.9352415002655556,
+    "cost_usd": 0,
+    "model_adapter_updated": true,
+    "reference_adapter_unchanged": true,
+    "starting_adapter_sha256": "49ce8740f4ce5490edaffeec4b517c361497fafcd0ae0c9e9d722bdfccbdff72",
+    "checkpoint_adapter_sha256": "a79a290ddcca1dd42eea81d7963a76ae17ba0d596475ac43836e9f6187c8140b",
+    "checkpoint_adapter_sha256_by_step": {
+      "150": "e7bcab90b29722960d602f67425861a7bbd38c8375d147ef076d7a6dc67db08f",
+      "300": "a79a290ddcca1dd42eea81d7963a76ae17ba0d596475ac43836e9f6187c8140b"
+    },
+    "checkpoint_step": 300,
+    "reward_profile": "phase4_robust",
+    "benchmark_result": false
+  },
+  "validation": {
+    "selected_step": 300,
+    "selection_rule": "VAL correct count, ties to earlier checkpoint",
+    "validation_questions": 2304,
+    "validation_databases": 31,
+    "training_manifest_sha256": "6a91a9eb9528e37cc6ab951f77accd28945d657fc301c40d38feb44d22fdabaf",
+    "checkpoint_results": {
+      "150": {
+        "correct": 1547,
+        "summary": {
+          "n": 2304,
+          "databases": 31,
+          "execution_accuracy": 0.6714409722222222,
+          "execution_accuracy_ci95": [
+            0.6126799004395266,
+            0.7344241858826406
+          ],
+          "ci_method": "database_cluster_percentile_bootstrap",
+          "bootstrap_seed": 42,
+          "bootstrap_samples": 2000,
+          "valid_sql_rate": 0.9348958333333334,
+          "timeout_rate": 0.0030381944444444445,
+          "gold_errors": 24,
+          "average_output_tokens": 48.20616319444444,
+          "token_counts_complete": true,
+          "total_cost_usd": null,
+          "average_latency_s": 14.31646924093794,
+          "average_generation_latency_s": 14.144267782336813,
+          "by_difficulty": {
+            "unknown": {
+              "n": 2304,
+              "accuracy": 0.6714409722222222,
+              "ci95": [
+                0.6126799004395266,
+                0.7344241858826406
+              ]
+            }
+          }
+        },
+        "predictions_sha256": "0294ffe154572eb81d2a17ce2b2e618b02a65e10710c0e5ff100ba02cb87f910",
+        "adapter_sha256": "e7bcab90b29722960d602f67425861a7bbd38c8375d147ef076d7a6dc67db08f",
+        "per_question_sha256": "1f4f5b389839b58d362dbbc54aefa322c542f6b97656f92ff571be9c71381a38",
+        "generation_gpu_hours": 1.1581641534475,
+        "generation_cost_usd": 0
+      },
+      "300": {
+        "correct": 1549,
+        "summary": {
+          "n": 2304,
+          "databases": 31,
+          "execution_accuracy": 0.6723090277777778,
+          "execution_accuracy_ci95": [
+            0.6130617908841941,
+            0.7351504531135694
+          ],
+          "ci_method": "database_cluster_percentile_bootstrap",
+          "bootstrap_seed": 42,
+          "bootstrap_samples": 2000,
+          "valid_sql_rate": 0.9366319444444444,
+          "timeout_rate": 0.0030381944444444445,
+          "gold_errors": 22,
+          "average_output_tokens": 48.33637152777778,
+          "token_counts_complete": true,
+          "total_cost_usd": null,
+          "average_latency_s": 14.079675730890628,
+          "average_generation_latency_s": 13.919565378427043,
+          "by_difficulty": {
+            "unknown": {
+              "n": 2304,
+              "accuracy": 0.6723090277777778,
+              "ci95": [
+                0.6130617908841941,
+                0.7351504531135694
+              ]
+            }
+          }
+        },
+        "predictions_sha256": "49b947aa6d7f315de7a2dc5b4df3002aca7aca70a6f402461774a8db170930dd",
+        "adapter_sha256": "a79a290ddcca1dd42eea81d7963a76ae17ba0d596475ac43836e9f6187c8140b",
+        "per_question_sha256": "1e12c1b9752b64f2bec0d7b3a87eafa744e804ba2f22010ed692844f9f47d9ca",
+        "generation_gpu_hours": 1.122639353685278,
+        "generation_cost_usd": 0
+      }
+    }
+  },
+  "selected_checkpoint": 300,
+  "paired_comparisons": {
+    "zero_shot": {
+      "baseline_correct": 1492,
+      "all_val": {
+        "wins": 231,
+        "losses": 174,
+        "ties": 1899,
+        "delta": 0.024739583333333332,
+        "delta_ci95": [
+          0.008919454227325763,
+          0.04517598596786145
+        ],
+        "distinguishable_at_95pct": true
+      },
+      "shared_gold_success_n": 2278,
+      "shared_gold_success": {
+        "wins": 229,
+        "losses": 174,
+        "ties": 1875,
+        "delta": 0.024143985952589993,
+        "delta_ci95": [
+          0.008675484918514784,
+          0.04439725860753831
+        ],
+        "distinguishable_at_95pct": true
+      }
+    },
+    "sft": {
+      "baseline_correct": 1544,
+      "all_val": {
+        "wins": 45,
+        "losses": 40,
+        "ties": 2219,
+        "delta": 0.002170138888888889,
+        "delta_ci95": [
+          -0.0058189560578852054,
+          0.010567143924492624
+        ],
+        "distinguishable_at_95pct": false
+      },
+      "shared_gold_success_n": 2280,
+      "shared_gold_success": {
+        "wins": 43,
+        "losses": 40,
+        "ties": 2197,
+        "delta": 0.0013157894736842105,
+        "delta_ci95": [
+          -0.0068213229477544855,
+          0.009804937519049066
+        ],
+        "distinguishable_at_95pct": false
+      }
+    }
+  },
+  "cash_cost_usd": 0
+}

@@ -2,7 +2,7 @@
 
 Study whether execution rewards improve a small Qwen model beyond prompting and LoRA SFT, with auditable costs and reward exploits.
 
-**Work in progress. The Qwen prompting and SFT baselines are verified on VAL. The GRPO GPU smoke is verified on TRAIN.** [SFT validation receipt](results/phase3_kaggle_val_verified.json) · [GRPO smoke receipt](results/phase5_kaggle_smoke_verified_20261207.json)
+**Work in progress. The Qwen prompting and SFT baselines are verified on VAL. The full GRPO run is verified and its checkpoint is selected on VAL.** [SFT validation receipt](results/phase3_kaggle_val_verified.json) · [GRPO smoke receipt](results/phase5_kaggle_smoke_verified_20261207.json)
 
 | System | Validation execution accuracy / 95% CI | Measured cost | Status |
 |---|---|---|---|
@@ -10,7 +10,7 @@ Study whether execution rewards improve a small Qwen model beyond prompting and 
 | Base few-shot | **63.28% [57.12, 69.03]** | Unknown | Complete |
 | Hosted Gemini 3.8 Flash | Not measured | Unknown | Generation timed out during the latest free-tier check |
 | SFT | **67.01% [60.56%, 73.74%]** | USD 0 training and generation | Verified. [Validation receipt](results/phase3_kaggle_val_verified.json) |
-| GRPO | Not measured | USD 0 for the smoke run | 50-step TRAIN smoke verified. Full training and VAL evaluation pending |
+| GRPO | **67.23% [61.31%, 73.52%]** | USD 0 training and generation | Step 300. [Verified receipt](results/phase5_grpo_full_verified_20261207.json) |
 
 [Validation results, paired comparison, and difficulty breakdown](docs/PHASE2_BASELINES.md) · [SFT closeout](docs/PHASE3_CLOSEOUT.md) · [Kaggle GPU preflight](results/phase3_kaggle_preflight_20261205.json)
 
