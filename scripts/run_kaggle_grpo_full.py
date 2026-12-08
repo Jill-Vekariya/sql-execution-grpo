@@ -67,7 +67,7 @@ def kaggle_environment(work):
     return run, python, name
 
 
-def train(config, inputs, work, output, receipt):
+def train(config, inputs, work, output, receipt, phase5_run=None):
     train_data = inputs / "processed/train_eligible.jsonl"
     rows = full_run_candidates(config, train_data)
     receipt["stage"] = "training_database_verification"
@@ -79,23 +79,29 @@ def train(config, inputs, work, output, receipt):
     receipt["stage"] = "training"
     run(python, "-m", "sqlrl.train_grpo.run", "--config", str(CONFIG),
         "--train-data", str(train_data), "--starting-adapter", str(inputs / "run/sft/adapter"),
-        "--database-root", str(databases), "--output", str(output / "run"))
+        "--database-root", str(databases), "--output", str(output / "run"),
+        *(["--phase5-run", str(phase5_run)] if phase5_run is not None else []))
     return read_json(output / "run/status.json")
 
 
-def training_artifact(config, expected_commit):
-    manifests = list(Path("/kaggle/input").rglob("phase5_full_training_manifest.json"))
+def training_artifact(config, expected_commit, *, phase=5):
+    manifests = list(Path("/kaggle/input").rglob(f"phase{phase}_full_training_manifest.json"))
     if len(manifests) != 1:
-        raise ValueError("Attach exactly one successful private Phase 5 training version")
+        raise ValueError(f"Attach exactly one successful private Phase {phase} training version")
     manifest_path, = manifests
     manifest = read_json(manifest_path)
     source = manifest_path.parent
     status = manifest["result"]
     if (manifest["status"] != "complete" or manifest["run_source_commit"] != expected_commit
             or manifest["config_sha256"] != sha256(CONFIG) or manifest["final_test_accessed"]
-            or status["optimizer_steps"] != config["max_steps"]
-            or status["starting_adapter_sha256"] != config["initial_adapter_sha256"]):
-        raise ValueError("Unexpected Phase 5 training artifact")
+            or status["optimizer_steps"] != config["max_steps"]):
+        raise ValueError(f"Unexpected Phase {phase} training artifact")
+    if phase == 5 and status["starting_adapter_sha256"] != config["initial_adapter_sha256"]:
+        raise ValueError("Unexpected Phase 5 SFT starting adapter")
+    if phase == 6 and (status["initialization"] != "base"
+                       or status["starting_adapter_sha256"] == config["initial_adapter_sha256"]
+                       or status["starting_adapter_sha256"] != manifest["files"]["run/initial_adapter/adapter_model.safetensors"]):
+        raise ValueError("Unexpected Phase 6 base initialization")
     for step in config["checkpoint_steps"]:
         prefix = f"run/checkpoints/checkpoint-{step}"
         adapter_file = f"{prefix}/adapter_model.safetensors"
@@ -109,7 +115,7 @@ def training_artifact(config, expected_commit):
 
 def select_checkpoint(config, inputs, work, output, receipt, training_commit):
     receipt["stage"] = "training_artifact_verification"
-    trained, manifest, status = training_artifact(config, training_commit)
+    trained, manifest, status = training_artifact(config, training_commit, phase=receipt["phase"])
     receipt["stage"] = "validation_database_verification"
     val_data = inputs / "processed/val.jsonl"
     if sha256(val_data) != config["val_sha256"]:
@@ -163,25 +169,44 @@ def select_checkpoint(config, inputs, work, output, receipt, training_commit):
             "training_manifest_sha256": sha256(manifest), "checkpoint_results": results}
 
 
+def verified_phase5_run(config):
+    verified = read_json(Path("results/phase5_grpo_full_verified_20261207.json"))
+    if not verified["phase5_complete"] or verified["final_test_accessed"] or verified["cash_cost_usd"] != 0:
+        raise ValueError("Phase 5 must be verified before Phase 6")
+    root, manifest_path, _ = training_artifact(config, verified["run_source_commit"])
+    if sha256(manifest_path) != verified["training_manifest_sha256"]:
+        raise ValueError("Phase 5 TRAIN receipt differs from the published evidence")
+    manifest = read_json(manifest_path)
+    for relative in ("run/cohort.json", "run/rewards.jsonl"):
+        if sha256(root / relative) != manifest["files"][relative]:
+            raise ValueError(f"Phase 5 TRAIN schedule input differs: {relative}")
+    return root / "run", sha256(manifest_path)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("stage", choices=("training", "validation"))
     parser.add_argument("--training-commit")
+    parser.add_argument("--base", action="store_true", help="Run the Phase 6 base-initialized ablation")
     args = parser.parse_args()
     if args.stage == "validation" and not args.training_commit:
         parser.error("--training-commit is required for validation")
     config = read_json(CONFIG)
-    work = Path(f"/kaggle/temp/sqlrl-grpo-full-{args.stage}")
+    phase = 6 if args.base else 5
+    work = Path(f"/kaggle/temp/sqlrl-grpo-phase{phase}-{args.stage}")
     work.mkdir()
-    output = Path(f"/kaggle/working/sqlrl_grpo_full_{args.stage}")
+    output = Path(f"/kaggle/working/sqlrl_grpo_{'full' if phase == 5 else 'phase6'}_{args.stage}")
     output.mkdir()
-    receipt = {"phase": 5, "kind": args.stage, "stage": "input_verification", "status": "failed",
+    receipt = {"phase": phase, "kind": args.stage, "stage": "input_verification", "status": "failed",
                "cash_budget_usd": 0, "final_test_accessed": False, "config_sha256": sha256(CONFIG),
                "run_source_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()}
     try:
         inputs = starting_inputs(config)
         if args.stage == "training":
-            result = train(config, inputs, work, output, receipt)
+            phase5_run = None
+            if args.base:
+                phase5_run, receipt["phase5_training_manifest_sha256"] = verified_phase5_run(config)
+            result = train(config, inputs, work, output, receipt, phase5_run)
         else:
             result = select_checkpoint(config, inputs, work, output, receipt, args.training_commit)
         receipt.update(result=result, stage="verification", status="complete")
@@ -191,7 +216,7 @@ def main():
     finally:
         receipt["files"] = {path.relative_to(output).as_posix(): sha256(path)
                             for path in sorted(output.rglob("*")) if path.is_file()}
-        write_json(output / f"phase5_full_{args.stage}_manifest.json", receipt)
+        write_json(output / f"phase{phase}_full_{args.stage}_manifest.json", receipt)
         print(json.dumps({key: value for key, value in receipt.items() if key != "files"}), flush=True)
 
 

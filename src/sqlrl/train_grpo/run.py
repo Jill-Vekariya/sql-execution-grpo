@@ -21,9 +21,10 @@ from sqlrl.train_grpo import full_run_candidates
 REWARD_FIELDS = ("raw_execution", "execution", "valid", "format", "penalty", "total")
 
 
-def full_run_rows(config, train_data, database_root, tokenizer):
+def full_run_rows(config, train_data, database_root, tokenizer, *, frozen_cohort=None):
     audit = json.loads(Path("results/data_audit.json").read_bytes())["sources"]
     verified, accepted, excluded = {}, [], []
+    frozen_exclusions = {row["question_id"]: row for row in frozen_cohort["excluded"]} if frozen_cohort else {}
     for row in full_run_candidates(config, train_data):
         dataset, name = row["dataset"], row["db_id"]
         database = database_root / dataset / name / (name + ".sqlite")
@@ -33,20 +34,27 @@ def full_run_rows(config, train_data, database_root, tokenizer):
             if sha256(database) != digest:
                 raise ValueError(f"TRAIN database digest differs: {key}")
             verified[key] = digest
+        if row["id"] in frozen_exclusions:
+            excluded.append(frozen_exclusions[row["id"]])
+            continue
         prompt = messages(row)
         if count_chat_tokens(tokenizer, prompt, add_generation_prompt=True) > config["max_prompt_tokens"]:
             excluded.append({"question_id": row["id"], "reason": "prompt_token_budget"})
             continue
-        gold = execute(database, row["sql"])
-        if gold.status != "ok":
-            excluded.append({"question_id": row["id"], "reason": "gold_" + gold.status})
-            continue
+        if frozen_cohort is None:
+            gold = execute(database, row["sql"])
+            if gold.status != "ok":
+                excluded.append({"question_id": row["id"], "reason": "gold_" + gold.status})
+                continue
         accepted.append({"prompt": prompt, "question_id": row["id"],
                          "gold_sql": row["sql"], "database_path": str(database)})
     if len(accepted) < config["max_steps"]:
         raise ValueError("Fewer executable TRAIN prompts than planned optimizer steps")
-    return accepted, {"database_sha256": verified, "excluded": excluded,
-                      "ordered_training_ids": [row["question_id"] for row in accepted]}
+    cohort = {"database_sha256": verified, "excluded": excluded,
+              "ordered_training_ids": [row["question_id"] for row in accepted]}
+    if frozen_cohort is not None and cohort != frozen_cohort:
+        raise ValueError("TRAIN cohort differs from the verified Phase 5 cohort")
+    return accepted, cohort
 
 
 def training_rows(config, train_data, database_root, tokenizer):
@@ -95,9 +103,24 @@ def append_record(path, row):
         output.write(json.dumps(row, ensure_ascii=False, allow_nan=False) + "\n")
 
 
-def make_reward(output):
+def phase5_schedule(path, steps, group_size):
+    records = [json.loads(line) for line in path.read_bytes().splitlines()]
+    expected_steps = [step for step in range(1, steps + 1) for _ in range(group_size)]
+    if [row["optimizer_step"] for row in records] != expected_steps:
+        raise ValueError("Incomplete Phase 5 training schedule")
+    schedule = [row["question_id"] for row in records]
+    if any(len(set(schedule[i:i + group_size])) != 1 for i in range(0, len(schedule), group_size)):
+        raise ValueError("Phase 5 rollout group spans multiple questions")
+    return schedule[::group_size]
+
+
+def make_reward(output, expected_schedule=None):
     def sql_reward(completions, question_id, gold_sql, database_path, completion_ids,
                    trainer_state, log_metric, **_):
+        if expected_schedule is not None:
+            expected = expected_schedule[trainer_state.global_step]
+            if any(item != expected for item in question_id):
+                raise ValueError(f"TRAIN question differs from Phase 5 at step {trainer_state.global_step + 1}")
         answers = [item if isinstance(item, str) else item[0]["content"] for item in completions]
         scores, unavailable = [], set()
         for query_id, gold, database, answer in zip(question_id, gold_sql, database_path, answers, strict=True):
@@ -130,7 +153,7 @@ def make_reward(output):
     return sql_reward
 
 
-def create_trainer(model, tokenizer, rows, output, config, *, cpu=False):
+def create_trainer(model, tokenizer, rows, output, config, *, cpu=False, expected_schedule=None):
     import torch
     from datasets import Dataset
     from transformers import TrainerCallback
@@ -162,7 +185,7 @@ def create_trainer(model, tokenizer, rows, output, config, *, cpu=False):
     )
     trainer = GRPOTrainer(
         model=model, args=args, train_dataset=Dataset.from_list(rows), processing_class=tokenizer,
-        reward_funcs=make_reward(output), callbacks=[StepMetrics()],
+        reward_funcs=make_reward(output, expected_schedule), callbacks=[StepMetrics()],
     )
     if trainer.optimizer is not None:
         raise ValueError("Expected to validate adapter precision before optimizer construction")
@@ -207,12 +230,13 @@ def summarize_run(output, planned, group_size):
 
 def main():
     import torch
-    from peft import PeftModel, prepare_model_for_kbit_training
+    from peft import LoraConfig, PeftModel, get_peft_model, prepare_model_for_kbit_training
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("config", "train-data", "database-root", "starting-adapter", "output"):
         parser.add_argument("--" + name, type=Path, required=True)
+    parser.add_argument("--phase5-run", type=Path, help="Verified Phase 5 TRAIN artifacts for base initialization")
     args = parser.parse_args()
     config = json.loads(args.config.read_bytes())
     config["phase4_reward_sha256"] = sha256("configs/phase4_reward.json")
@@ -227,7 +251,15 @@ def main():
     try:
         seed_everything(config["seed"])
         tokenizer = AutoTokenizer.from_pretrained(config["model"], revision=config["revision"])
-        rows, cohort = training_rows(config, args.train_data, args.database_root, tokenizer)
+        expected_schedule = None
+        if args.phase5_run is None:
+            rows, cohort = training_rows(config, args.train_data, args.database_root, tokenizer)
+        else:
+            frozen_cohort = json.loads((args.phase5_run / "cohort.json").read_bytes())
+            rows, cohort = full_run_rows(config, args.train_data, args.database_root, tokenizer,
+                                         frozen_cohort=frozen_cohort)
+            expected_schedule = phase5_schedule(args.phase5_run / "rewards.jsonl",
+                                                config["max_steps"], config["num_generations"])
         write_json(directory / "cohort.json", cohort)
         base = AutoModelForCausalLM.from_pretrained(
             config["model"], revision=config["revision"], **model_kwargs(config, training=True)
@@ -235,8 +267,27 @@ def main():
         base = prepare_model_for_kbit_training(
             base, use_gradient_checkpointing=True, gradient_checkpointing_kwargs={"use_reentrant": False},
         )
-        model = PeftModel.from_pretrained(base, args.starting_adapter, is_trainable=True)
-        trainer, starting_policy = create_trainer(model, tokenizer, rows, directory, config)
+        initialization = "sft"
+        starting_digest = config["initial_adapter_sha256"]
+        if args.phase5_run is None:
+            model = PeftModel.from_pretrained(base, args.starting_adapter, is_trainable=True)
+        else:
+            lora = LoraConfig.from_pretrained(args.starting_adapter)
+            if lora.init_lora_weights is not True or lora.use_dora or lora.bias != "none" or lora.modules_to_save:
+                raise ValueError("Expected a zero-effect LoRA initialization on the original base")
+            lora.inference_mode = False
+            model = get_peft_model(base, lora)
+            matrices = [p for name, p in model.named_parameters() if ".lora_B.default." in name]
+            if not matrices or any(torch.count_nonzero(matrix).item() for matrix in matrices):
+                raise ValueError("Fresh LoRA changes the base model at initialization")
+            initial = directory / "initial_adapter"
+            model.save_pretrained(initial, save_embedding_layers=False)
+            starting_digest = sha256(initial / "adapter_model.safetensors")
+            if starting_digest == config["initial_adapter_sha256"]:
+                raise ValueError("Base run starts from the trained SFT adapter")
+            initialization = "base"
+        trainer, starting_policy = create_trainer(model, tokenizer, rows, directory, config,
+                                                  expected_schedule=expected_schedule)
         started = time.monotonic()
         result = trainer.train()
         gpu_hours = (time.monotonic() - started) / 3600
@@ -258,7 +309,7 @@ def main():
                        final_test_accessed=False, validation_accessed=False,
                        gpu=torch.cuda.get_device_name(0), gpu_hours=gpu_hours, cost_usd=0,
                        model_adapter_updated=True, reference_adapter_unchanged=True,
-                       starting_adapter_sha256=config["initial_adapter_sha256"],
+                       initialization=initialization, starting_adapter_sha256=starting_digest,
                        checkpoint_adapter_sha256=adapters[str(trainer.state.global_step)],
                        checkpoint_adapter_sha256_by_step=adapters, checkpoint_step=trainer.state.global_step,
                        reward_profile="phase4_robust", benchmark_result=False)
