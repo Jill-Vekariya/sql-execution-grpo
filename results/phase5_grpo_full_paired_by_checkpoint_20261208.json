@@ -1,0 +1,121 @@
+{
+  "phase": 5,
+  "run_source_commit": "e54ce072a485f6e58e350a2e1fe7e495100815f3",
+  "verification_receipt_sha256": "c8dc3ae61d97c8427dd0362bb082a01ecbe99579fce50926679bfd9ccc9d4428",
+  "provider": "Kaggle",
+  "gpu": "Tesla T4",
+  "validation_questions": 2304,
+  "validation_databases": 31,
+  "paired_comparisons_by_step": {
+    "150": {
+      "sft": {
+        "baseline_correct": 1544,
+        "all_val": {
+          "wins": 47,
+          "losses": 44,
+          "ties": 2213,
+          "delta": 0.0013020833333333333,
+          "delta_ci95": [
+            -0.008010770073960295,
+            0.010496475648721273
+          ],
+          "distinguishable_at_95pct": false
+        },
+        "shared_gold_success_n": 2280,
+        "shared_gold_success": {
+          "wins": 47,
+          "losses": 44,
+          "ties": 2189,
+          "delta": 0.0013157894736842105,
+          "delta_ci95": [
+            -0.008042656267503534,
+            0.01061782212483147
+          ],
+          "distinguishable_at_95pct": false
+        }
+      },
+      "zero_shot": {
+        "baseline_correct": 1492,
+        "all_val": {
+          "wins": 230,
+          "losses": 175,
+          "ties": 1899,
+          "delta": 0.023871527777777776,
+          "delta_ci95": [
+            0.009378888629169519,
+            0.04277809144006773
+          ],
+          "distinguishable_at_95pct": true
+        },
+        "shared_gold_success_n": 2278,
+        "shared_gold_success": {
+          "wins": 230,
+          "losses": 175,
+          "ties": 1873,
+          "delta": 0.024143985952589993,
+          "delta_ci95": [
+            0.009387200197299463,
+            0.043378318179098575
+          ],
+          "distinguishable_at_95pct": true
+        }
+      }
+    },
+    "300": {
+      "sft": {
+        "baseline_correct": 1544,
+        "all_val": {
+          "wins": 45,
+          "losses": 40,
+          "ties": 2219,
+          "delta": 0.002170138888888889,
+          "delta_ci95": [
+            -0.0058189560578852054,
+            0.010567143924492624
+          ],
+          "distinguishable_at_95pct": false
+        },
+        "shared_gold_success_n": 2280,
+        "shared_gold_success": {
+          "wins": 43,
+          "losses": 40,
+          "ties": 2197,
+          "delta": 0.0013157894736842105,
+          "delta_ci95": [
+            -0.0068213229477544855,
+            0.009804937519049066
+          ],
+          "distinguishable_at_95pct": false
+        }
+      },
+      "zero_shot": {
+        "baseline_correct": 1492,
+        "all_val": {
+          "wins": 231,
+          "losses": 174,
+          "ties": 1899,
+          "delta": 0.024739583333333332,
+          "delta_ci95": [
+            0.008919454227325763,
+            0.04517598596786145
+          ],
+          "distinguishable_at_95pct": true
+        },
+        "shared_gold_success_n": 2278,
+        "shared_gold_success": {
+          "wins": 229,
+          "losses": 174,
+          "ties": 1875,
+          "delta": 0.024143985952589993,
+          "delta_ci95": [
+            0.008675484918514784,
+            0.04439725860753831
+          ],
+          "distinguishable_at_95pct": true
+        }
+      }
+    }
+  },
+  "final_test_accessed": false,
+  "cash_cost_usd": 0
+}

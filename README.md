@@ -2,23 +2,31 @@
 
 Study whether execution rewards improve a small Qwen model beyond prompting and LoRA SFT, with auditable costs and reward exploits.
 
-**Work in progress. Both Qwen validation baselines are complete. Hosted Gemini, trained SFT, and GRPO results are pending.** [Saved status](results/project_status.json)
+**Work in progress. The Qwen prompting and SFT baselines are verified on VAL. The full GRPO run is verified and its checkpoint is selected on VAL.** [SFT validation receipt](results/phase3_kaggle_val_verified.json) · [GRPO smoke receipt](results/phase5_kaggle_smoke_verified_20261207.json)
 
 | System | Validation execution accuracy / 95% CI | Measured cost | Status |
 |---|---|---|---|
 | Base zero-shot | **64.76% [58.68, 70.53]** | Unknown | Complete |
 | Base few-shot | **63.28% [57.12, 69.03]** | Unknown | Complete |
 | Hosted Gemini 3.8 Flash | Not measured | Unknown | Generation timed out during the latest free-tier check |
-| SFT | Not measured | Unknown | Free Kaggle T4 verified. The step-90 recovery ZIP awaits attachment |
-| GRPO | Not measured | Unknown | Future Phase 5 |
+| SFT | **67.01% [60.56%, 73.74%]** | USD 0 training and generation | Verified. [Validation receipt](results/phase3_kaggle_val_verified.json) |
+| GRPO | **67.23% [61.31%, 73.52%]** | USD 0 training and generation | Step 300. [Verified receipt](results/phase5_grpo_full_verified_20261207.json) |
 
-[Validation results, paired comparison, and difficulty breakdown](docs/PHASE2_BASELINES.md) · [SFT progress and recovery](docs/PHASE3_SFT.md) · [Kaggle GPU preflight](results/phase3_kaggle_preflight_20261205.json)
+[Validation results, paired comparison, and difficulty breakdown](docs/PHASE2_BASELINES.md) · [SFT closeout](docs/PHASE3_CLOSEOUT.md) · [Kaggle GPU preflight](results/phase3_kaggle_preflight_20261205.json)
 
 Both prompting runs use pinned Qwen3-4B-Instruct-2507, NF4/FP16, seed 42, and generation batch size 8. Zero-shot answers **1,492 of 2,304** project VAL questions correctly across **31 held-out databases**. The interval uses **2,000 database-cluster bootstrap samples**. [Raw outputs, config and environment](results/free_runs_batch8_v2/base_zero) · [Evaluation](results/free_runs_batch8_v2/base_zero_evaluation/summary.json) · [Recomputed evidence](results/saved_baseline_check_20261118.json)
+
+The Phase 5 step-150 checkpoint scored **1,547/2,304 (67.14% [61.27%, 73.44%])**. Step 300 was selected by execution-correct count. Compared with zero-shot Qwen, the selected checkpoint gained **+2.47 points (paired 95% CI +0.89 to +4.52)**. Compared with SFT, the difference was **+0.22 points (paired 95% CI -0.58 to +1.06)**. [Paired comparisons for both checkpoints](results/phase5_grpo_full_paired_by_checkpoint_20261208.json)
+
+SFT recorded **16.7800 GPU-hours** (15.5422 for training and 1.2378 for VAL generation). Phase 5 recorded **4.2160 GPU-hours** (1.9352 for training and 2.2808 for both VAL checkpoints). Both used free GPU allocations. The final test set is sealed for Phase 9.
+
+**Phase 6 status.** The matched GRPO-from-base ablation is training on free Kaggle T4 compute. Frozen VAL results are pending. [TRAIN version 2](https://www.kaggle.com/code/jillvekariya/sqlrl-phase-6-grpo-base-train/edit) · [Saved status](results/project_status.json) · [Phase 6 protocol and working PR](https://github.com/Jill-Vekariya/sql-execution-grpo/pull/1)
 
 Zero-shot led few-shot by **1.48 percentage points**. The paired database-bootstrap 95% interval **[−0.23, 3.21]** includes zero. All **26** gold-query errors remain in each denominator. The supplemental difficulty breakdown applies the official Spider hardness rules. BIRD difficulty is unknown. Recorded generation latency measures batch wall time. Cost per accuracy point is pending. [Comparison data](results/phase2_val_aggregates_20261129.json)
 
 The CPU verifier suite passed **120 tests**. TRAIN and VAL share zero database IDs, database hashes, or normalized question hashes. The audit removed **57 duplicates** and produced **12,908 eligible training examples**. Gold SQL executed for **15,651 of 16,371 questions (95.60%)**, below the near-100% target. All **720** failures are classified. [Run verification](results/phase03_verification_20261205.json) · [Split audit](results/phase0_reverification_20261129.json) · [Gold failure analysis](docs/GOLD_QUERY_FAILURE_ANALYSIS.md)
+
+[Phase 4 reward validation](docs/PHASE4_REWARD.md) confirms the frozen reward on synthetic cases and sampled TRAIN references. [Saved evidence](results/phase4_reward_validation_20261207.json)
 
 Planned comparison:
 
@@ -26,7 +34,7 @@ Planned comparison:
 flowchart TD
   T["Frozen train / VAL cohorts"] --> B["Base prompting"]
   T --> S["LoRA SFT"]
-  S --> R["GRPO: future phase"]
+  S --> R["GRPO full run"]
   B --> E["SQLite verification on VAL"]
   S --> E
   R --> E
@@ -45,11 +53,11 @@ The third command checks imported hashes and recomputes metrics and intervals fr
 
 The failure log records environment, export, and data-schema problems. The decision log explains evaluation choices. The current cheating analysis catalogs anticipated failure modes for future experiments. [Failures](docs/FAILURES.md) · [Decisions](docs/DECISIONS.md) · [Cheating analysis](docs/WHAT_THE_MODEL_LEARNED_TO_CHEAT.md)
 
-Limitations include incomplete SFT and RL runs, possible benchmark contamination, SQLite-only execution, and a resource-limited comparator. The official dev data is reserved for the one-time final evaluation and its checksum and overlap checks. [Project status](results/project_status.json)
+Limitations include pending RL and hosted runs, possible benchmark contamination, SQLite-only execution, and a resource-limited comparator. The official dev data is reserved for the one-time final evaluation and its checksum and overlap checks. [Project status](results/project_status.json)
 
 How I would extend this:
 
-- Finish the frozen SFT and hosted comparisons.
+- Finish the hosted comparison.
 - Finalize the reward with counterfactual-database checks.
 - Run budget-matched GRPO ablations and multiple seeds.
 - Report measured costs, paired differences and concrete exploits.

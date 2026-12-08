@@ -3,7 +3,8 @@
     0,
     1,
     2,
-    3
+    3,
+    4
   ],
   "project": "Execution-rewarded text-to-SQL with GRPO",
   "model": {
@@ -58,28 +59,77 @@
       "evidence": "results/phase03_verification_20261205.json"
     },
     "SFT": {
-      "status": "awaiting_kaggle_recovery_input",
-      "complete_checkpoint_observed": true,
-      "last_observed_colab_step": 113,
-      "last_verified_external_checkpoint_step": 90,
+      "status": "validation_verified",
+      "completed_optimizer_steps": 807,
       "planned_optimizer_steps": 807,
-      "final_adapter_available": false,
-      "accuracy": null,
-      "training_gpu_hours": null,
-      "training_cost_usd": null,
-      "evidence": "results/phase03_verification_20261205.json",
-      "kaggle_preflight": "results/phase3_kaggle_preflight_20261205.json"
+      "final_adapter_available": true,
+      "adapter_sha256": "49ce8740f4ce5490edaffeec4b517c361497fafcd0ae0c9e9d722bdfccbdff72",
+      "accuracy": 0.6701388888888888,
+      "training_gpu_hours": 15.54216502189111,
+      "training_cost_usd": 0.0,
+      "evidence": "results/phase3_kaggle_v4_training_verified.json",
+      "validation_launch_evidence": "results/phase3_kaggle_val_launch_20261206.json",
+      "validation_predictions": 2304,
+      "ci95": [
+        0.6056363213222979,
+        0.7374225175975911
+      ],
+      "generation_gpu_hours": 1.237849851086667,
+      "generation_cost_usd": 0,
+      "evaluation_evidence": "results/phase3_kaggle_val_verified.json"
     },
     "GRPO": {
-      "status": "future_phase_5",
-      "accuracy": null
+      "status": "val_checkpoint_selected",
+      "accuracy": 0.6723090277777778,
+      "smoke_optimizer_steps": 50,
+      "smoke_evidence": "results/phase5_kaggle_smoke_verified_20261207.json",
+      "full_training_pending": false,
+      "selected_checkpoint_step": 300,
+      "full_run_evidence": "results/phase5_grpo_full_verified_20261207.json"
     }
   },
   "data_audit": "results/data_audit.json",
+  "verified_through_phase": 5,
+  "phase5_validation": {
+    "accuracy": 0.6723090277777778,
+    "selected_checkpoint_step": 300,
+    "full_run_evidence": "results/phase5_grpo_full_verified_20261207.json",
+    "correct": 1549,
+    "validation_predictions": 2304,
+    "ci95": [
+      0.6130617908841941,
+      0.7351504531135694
+    ],
+    "training_gpu_hours": 1.9352415002655556,
+    "generation_gpu_hours": 2.280803507132778,
+    "cost_usd": 0,
+    "paired_comparison_evidence": "results/phase5_grpo_full_paired_by_checkpoint_20261208.json"
+  },
+  "phase6": {
+    "phase": 6,
+    "status": "training_running",
+    "provider_status_checked_at": "2026-12-08T18:25:37+05:30",
+    "provider_status": "RUNNING",
+    "provider": "Kaggle",
+    "accelerator": "Tesla T4",
+    "training_notebook": "jillvekariya/sqlrl-phase-6-grpo-base-train",
+    "training_notebook_version": 2,
+    "training_timeout_seconds": 10800,
+    "run_source_commit": "8a9ccb7d56f9083837d150be116e9ed413b449a7",
+    "seed": 42,
+    "planned_optimizer_steps": 300,
+    "validation_questions": 2304,
+    "accuracy": null,
+    "cost_usd": null,
+    "cash_budget_usd": 0,
+    "evidence_pr": "https://github.com/Jill-Vekariya/sql-execution-grpo/pull/1"
+  },
   "gold_audit": "results/gold_audit/summary.json",
   "test_evidence": "results/tests-phase03-20261205.xml",
   "final_test_accessed": false,
-  "rl_trained": false,
+  "rl_trained": true,
+  "phase5_smoke_complete": true,
+  "phase5_complete": true,
   "adapter_released": false,
   "research_accuracy_available": true,
   "cpu_api_smoke": {
@@ -5223,7 +5273,6 @@
     "Final checksum and cross-final deduplication are deferred to Phase 9",
     "Benchmark contamination possible",
     "SQLite only",
-    "SFT epoch and VAL evaluation are incomplete",
     "Official dev will serve as final test"
   ],
   "historical_laptop_preflights": {
@@ -5248,11 +5297,11 @@
       "reason": "No NVIDIA CUDA runtime detected; Qwen SFT was not started and no adapter exists"
     }
   },
-  "updated_on": "2026-12-05",
+  "updated_on": "2026-12-07",
   "scope_complete": false,
-  "phase3_complete": false,
+  "phase3_complete": true,
   "cash_budget_usd": 0,
-  "latest_progress_evidence": "results/phase3_kaggle_preflight_20261205.json",
+  "latest_progress_evidence": "results/phase5_grpo_full_verified_20261207.json",
   "baseline_import_evidence": "results/colab_import_20261118/import_manifest.json",
   "baseline_replay_evidence": "results/saved_baseline_check_with_data_20261119.json",
   "schema_integrity_evidence": "results/validation_schema_investigation_20261118.json",
@@ -5261,7 +5310,16 @@
   "latest_resume_evidence": "results/phase3_t4_resume_20261204.json",
   "gold_failure_analysis": "results/gold_failure_analysis_20261119.json",
   "current_blockers": [
-    "The free Kaggle T4 passed the locked CUDA preflight. This notebook requires the verified step-90 recovery ZIP as a private input.",
     "The latest synthetic Gemini generation timed out. At the previously observed free quota of 20 requests per day, 2,304 successful VAL requests take at least 116 quota days."
-  ]
+  ],
+  "phase4_complete": true,
+  "phase4_reward": {
+    "configuration": "configs/phase4_reward.json",
+    "validation_receipt": "results/phase4_reward_validation_20261207.json",
+    "hardening_receipt": "results/phase4_reward_hardening_20261207.json",
+    "verified_fixtures": 30,
+    "train_reference_questions": 192,
+    "train_databases": 24,
+    "train_reference_execution_credit": 192
+  }
 }
