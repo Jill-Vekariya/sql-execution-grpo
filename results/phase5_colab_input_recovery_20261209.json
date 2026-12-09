@@ -46,6 +46,15 @@
     "runner_checkout_verified": true,
     "training_status": "waiting_for_train_database_prefetch"
   },
+  "training_preflight": {
+    "observed_at_utc_minute": "2026-12-09T17:58Z",
+    "checksum_verified_train_databases": 143,
+    "databases_by_dataset": {"spider": 91, "bird": 52},
+    "run_config_path": "results/phase5_colab_seed43_run_config_20261209.json",
+    "run_config_sha256": "8ec87598aa6f50c8acdb8232111d329427cae330a60941465cb69976ff479aca",
+    "duplicate_prefetch": "Stopped after the complete alternate copy of the public TRAIN donor snapshot passed its frozen checksum",
+    "status": "verifying_cached_snapshots_in_training_runner"
+  },
   "tests": {
     "local_passed": 148,
     "local_failed": 0,
