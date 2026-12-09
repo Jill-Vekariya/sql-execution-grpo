@@ -335,3 +335,10 @@ screen because it requested access outside Drive. The prompt was cancelled.
 Training and checkpoint packaging in the Colab session continued.
 
 [Checkpoint recovery test receipt](../results/phase5_checkpoint_recovery_tests_20261209.json)
+
+The actual step 150 archive was created and passed checksum, trainer state,
+and log-prefix verification inside Colab. The official file-browser download
+still yielded no observable download event. A copy outside the runtime
+remains unverified.
+
+[Step 150 archive verification](../results/phase5_seed43_checkpoint150_20261210.json)
