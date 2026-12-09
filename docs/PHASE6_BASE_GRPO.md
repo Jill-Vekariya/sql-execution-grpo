@@ -30,3 +30,14 @@ Base-initialized GRPO selected step 300. SFT-initialized GRPO selected step 300.
 Phase 6 recorded 2.0336 training GPU-hours and 2.3316 VAL generation GPU-hours. Cash cost was USD 0. The final test set remains sealed.
 
 [Verified receipt](../results\phase6_base_grpo_verified_20261208.json) · [Per-step metrics](../results\phase6_base_grpo_steps_20261208.jsonl)
+
+## Checkpoint accuracy and run provenance
+
+| Phase 6 checkpoint | Correct / frozen VAL | Execution accuracy [95% CI] | VAL generation GPU-hours |
+| --- | ---: | ---: | ---: |
+| Step 150 | 1,493 / 2,304 | 64.80% [59.26%, 70.25%] | 1.1782 |
+| Step 300 | 1,496 / 2,304 | 64.93% [59.42%, 70.51%] | 1.1534 |
+
+TRAIN version 2 and VAL version 1 ran on free Kaggle Tesla T4. Both used the pinned Phase 6 run source in the receipt.
+
+The verifier compares LoRA target module lists independently of serialization order. The two phases recorded the same target names and LoRA settings.

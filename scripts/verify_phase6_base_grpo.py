@@ -14,6 +14,15 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
+def lora_checkpoint_settings(path):
+    config = read(path)
+    config.pop("base_model_name_or_path", None)
+    # PEFT treats a list of target modules as a set.
+    if isinstance(config.get("target_modules"), list):
+        config["target_modules"] = sorted(config["target_modules"])
+    return config
+
+
 def records(path):
     return [json.loads(line) for line in path.read_bytes().splitlines()]
 
@@ -141,10 +150,7 @@ def verify(args):
         cp = run / f"checkpoints/checkpoint-{step}"
         adapter = cp / "adapter_model.safetensors"
         adapter5 = run5 / f"checkpoints/checkpoint-{step}/adapter_config.json"
-        adapter_config = read(cp / "adapter_config.json")
-        require(adapter_config == read(adapter5)
-                or {k: v for k, v in adapter_config.items() if k != "base_model_name_or_path"}
-                == {k: v for k, v in read(adapter5).items() if k != "base_model_name_or_path"},
+        require(lora_checkpoint_settings(cp / "adapter_config.json") == lora_checkpoint_settings(adapter5),
                 "LoRA checkpoint settings differ")
         require(tensor_hashes(cp / "ref/adapter_model.safetensors")[0] == initial_tensors,
                 "Frozen reference changed after base initialization")
