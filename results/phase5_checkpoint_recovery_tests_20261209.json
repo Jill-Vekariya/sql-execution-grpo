@@ -5,6 +5,24 @@
   "checkpoint_step": 150,
   "local_tests_passed": 150,
   "local_tests_failed": 0,
+  "github_actions": {
+    "source_commit": "7fc43a8aa35d6d192ff4c17ae8a19286ed193031",
+    "url": "https://github.com/Jill-Vekariya/sql-execution-grpo/actions/runs/48372489126",
+    "conclusion": "success"
+  },
+  "artifact_transfer_preflight": {
+    "file_scope": "Published experiment config only",
+    "file_context_menu": "no_download_event",
+    "standard_colab_files_download": "no_download_event",
+    "authenticated_colab_kernel_proxy": "blank_frame",
+    "private_drive_checkpoint_backup": {
+      "authorized_scope": "Save the step 150 checkpoint and its checksum to the owner's private My Drive",
+      "status": "automatic_review_rejected_google_consent",
+      "reason": "The Google Drive for desktop consent screen requested additional access to Photos, contacts, messages, and other Google account data outside the approved Drive scope",
+      "authorization_dialog_cancelled": true,
+      "checkpoint_uploaded": false
+    }
+  },
   "new_gpu_resume_executed": false,
   "final_test_accessed": false,
   "verified_upstream": [

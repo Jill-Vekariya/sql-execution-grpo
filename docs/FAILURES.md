@@ -321,3 +321,17 @@ The runner later verified the full cache and logged seed 43 optimizer steps
 under the frozen configuration. The setup failures stopped before training.
 
 [Input recovery receipt](../results/phase5_colab_input_recovery_20261209.json)
+
+## Colab checkpoint download preflight on 9 December 2026
+
+Colab's file context menu and `files.download` did not produce an observable
+download for the public seed 43 experiment config. The authenticated kernel
+proxy displayed a blank frame for the same file. These checks used the small
+published config while seed 43 trained.
+
+The user approved writing the checkpoint and its checksum to private Drive.
+Automatic approval review rejected continuing on Google's additional consent
+screen because it requested access outside Drive. The prompt was cancelled.
+Training and checkpoint packaging in the Colab session continued.
+
+[Checkpoint recovery test receipt](../results/phase5_checkpoint_recovery_tests_20261209.json)
