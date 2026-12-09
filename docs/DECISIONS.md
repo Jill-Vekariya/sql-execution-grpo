@@ -278,6 +278,13 @@ the original parsed SQL. BIRD VAL difficulty stays unknown because the
 original BIRD TRAIN annotations lack difficulty labels. Publish aggregate
 metrics and retain the full evidence separately. [Aggregate results](../results/phase2_val_aggregates_20261129.json)
 
+The 9 December hosted recheck uses the same Gemini alias, system message,
+VAL prompt and generation settings. It sends the first request and one retry
+on the confirmed Free project. An offline check verifies ordered prompt
+fingerprints against the archived Qwen zero-shot messages. The hosted VAL
+score requires all 2,304 predictions.
+[Hosted recheck receipt](../results/phase2_gemini_val_recheck_20261209.json)
+
 ## Phase 3 Tesla T4 precision (2026-11-29)
 
 Keep the original run's NF4 base and FP16 compute. Restore FP32 only for the

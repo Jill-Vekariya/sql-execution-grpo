@@ -289,3 +289,11 @@ messages. Raising the limits for diagnostics allowed 27 of 50 available
 resource cases to execute. The near-100% execution target remains unmet on the
 frozen audit.
 [Paired replay receipt](../results/phase1_gold_diagnostic_closeout_20261209.json)
+
+## Frozen Gemini VAL recheck on 9 December 2026
+
+The first checksum-matched VAL request returned HTTP 503 `UNAVAILABLE`
+in 0.72 seconds. The identical retry returned the same status in 0.55
+seconds. The Free project still has a 20-request daily limit and the hosted
+run still has zero predictions.
+[Hosted recheck receipt](../results/phase2_gemini_val_recheck_20261209.json)

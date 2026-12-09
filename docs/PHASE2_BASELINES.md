@@ -54,3 +54,21 @@ run still has zero VAL predictions. Google's published Gemini 3.8 Flash
 Batch pricing places batch inference outside the free tier.
 [Run verification](../results/phase03_verification_20261205.json) ·
 [Gemini pricing](https://aistudio.google.com/docs/pricing#gemini-3.8-flash)
+
+## 9 December 2026 IST recheck
+
+AI Studio confirmed the configured project was on the Free tier with no
+billing account. The active Gemini 3.8 Flash limit was 20 requests per day.
+The first frozen VAL request, `bird:00854`, and one identical retry both
+returned HTTP 503 `UNAVAILABLE`. Both checks used the existing private
+Colab notebook on a free CPU runtime and cost USD 0.
+
+The offline preflight verified the archived zero-shot prompts and matched
+all 2,304 question IDs in order to the frozen VAL manifest. The compact JSON
+fingerprint of the first prompt matched the request in both attempts. The
+hosted baseline remains at zero predictions, so no hosted accuracy or
+inference cost per 1,000 queries is available. At the verified quota, full
+generation would need at least 116 quota periods if every request succeeded.
+Gemini 3.8 Flash Batch inference requires paid access.
+
+[Attempt and prompt preflight receipt](../results/phase2_gemini_val_recheck_20261209.json)
