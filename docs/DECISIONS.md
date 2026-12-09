@@ -376,3 +376,13 @@ pending metrics for the hosted comparator.
 - The GRPO follow-up runner keeps the reference hardware class and frozen data.
   The reward ablation leaves the hard output limit and the timeout penalty in
   place. The KL ablation changes only beta. See [GRPO follow-up runs](GRPO_FOLLOWUPS.md).
+
+## Phase 5 follow-up runtime on 9 December 2026
+
+Use a free Colab Tesla T4 for seed 43. Fetch the pinned model and prefetch public
+TRAIN databases while the verified private inputs transfer. Reuse prefetched
+databases through the runner's work directory and check every digest again.
+Keep the Phase 5 reward, sampling procedure and checkpoint selection rule.
+Changing the run seed changes sampled questions and their rollout draws.
+
+[Input recovery receipt](../results/phase5_colab_input_recovery_20261209.json)

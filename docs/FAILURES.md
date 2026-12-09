@@ -306,3 +306,16 @@ on the full source database. The stricter counterfactual entry point
 withheld execution credit in all eight cases. The false positives came
 from audit controls, with the trained models outside this check.
 [Paired reward audit](../results/phase4_train_counterfactuals_20261209.json)
+
+## Phase 5 Colab input recovery on 9 December 2026
+
+The first free Colab session expired before training. In the replacement
+session, the approved input archive reached private Drive. The first read-only
+mount returned `mount failed` and the retry returned `credential propagation
+was unsuccessful`. A direct upload to the replacement session completed.
+Two launch attempts stopped during setup. The first used a mistyped expected
+manifest digest. The second assumed an `origin` remote was configured. The
+recovery read the digest from the saved Phase 5 receipt, verified all eight
+archive files, and fetched the exact runner commit by repository URL.
+
+[Input recovery receipt](../results/phase5_colab_input_recovery_20261209.json)
