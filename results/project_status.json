@@ -4,7 +4,9 @@
     1,
     2,
     3,
-    4
+    4,
+    5,
+    6
   ],
   "project": "Execution-rewarded text-to-SQL with GRPO",
   "model": {
@@ -89,6 +91,55 @@
     }
   },
   "data_audit": "results/data_audit.json",
+  "verified_through_phase": 6,
+  "phase5_validation": {
+    "accuracy": 0.6723090277777778,
+    "selected_checkpoint_step": 300,
+    "full_run_evidence": "results/phase5_grpo_full_verified_20261207.json",
+    "correct": 1549,
+    "validation_predictions": 2304,
+    "ci95": [
+      0.6130617908841941,
+      0.7351504531135694
+    ],
+    "training_gpu_hours": 1.9352415002655556,
+    "generation_gpu_hours": 2.280803507132778,
+    "cost_usd": 0,
+    "paired_comparison_evidence": "results/phase5_grpo_full_paired_by_checkpoint_20261208.json"
+  },
+  "phase6": {
+    "phase": 6,
+    "status": "validation_verified",
+    "provider_status_checked_at": "2026-12-08T23:59:25+05:30",
+    "provider_status": "COMPLETE",
+    "provider": "Kaggle",
+    "accelerator": "Tesla T4",
+    "training_notebook": "jillvekariya/sqlrl-phase-6-grpo-base-train",
+    "training_notebook_version": 2,
+    "training_timeout_seconds": 10800,
+    "run_source_commit": "8a9ccb7d56f9083837d150be116e9ed413b449a7",
+    "seed": 42,
+    "planned_optimizer_steps": 300,
+    "validation_questions": 2304,
+    "accuracy": 0.6493055555555556,
+    "cost_usd": 0,
+    "cash_budget_usd": 0,
+    "evidence_pr": "https://github.com/Jill-Vekariya/sql-execution-grpo/pull/1",
+    "completed_optimizer_steps": 300,
+    "validation_notebook": "jillvekariya/sqlrl-phase-6-grpo-base-val",
+    "validation_notebook_version": 1,
+    "selected_checkpoint_step": 300,
+    "correct": 1496,
+    "ci95": [
+      0.5941641642547033,
+      0.7050995932023878
+    ],
+    "adapter_sha256": "79ed3cc5f98c3d55d51aaefc84ec4d84a3c4aeefdbb01f0eec1f2e1c422fa2bb",
+    "training_gpu_hours": 2.033584175183889,
+    "generation_gpu_hours": 2.3315958283444447,
+    "total_gpu_hours": 4.365180003528334,
+    "evaluation_evidence": "results/phase6_base_grpo_verified_20261208.json"
+  },
   "gold_audit": "results/gold_audit/summary.json",
   "test_evidence": "results/tests-phase03-20261205.xml",
   "final_test_accessed": false,
@@ -5262,11 +5313,11 @@
       "reason": "No NVIDIA CUDA runtime detected; Qwen SFT was not started and no adapter exists"
     }
   },
-  "updated_on": "2026-12-07",
+  "updated_on": "2026-12-09",
   "scope_complete": false,
   "phase3_complete": true,
   "cash_budget_usd": 0,
-  "latest_progress_evidence": "results/phase5_grpo_full_verified_20261207.json",
+  "latest_progress_evidence": "results/phase6_base_grpo_verified_20261208.json",
   "baseline_import_evidence": "results/colab_import_20261118/import_manifest.json",
   "baseline_replay_evidence": "results/saved_baseline_check_with_data_20261119.json",
   "schema_integrity_evidence": "results/validation_schema_investigation_20261118.json",
@@ -5286,5 +5337,6 @@
     "train_reference_questions": 192,
     "train_databases": 24,
     "train_reference_execution_credit": 192
-  }
+  },
+  "phase6_complete": true
 }

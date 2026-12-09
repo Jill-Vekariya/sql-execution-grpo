@@ -2,7 +2,7 @@
 
 Study whether execution rewards improve a small Qwen model beyond prompting and LoRA SFT, with auditable costs and reward exploits.
 
-**Work in progress. The Qwen prompting and SFT baselines are verified on VAL. The full GRPO run is verified and its checkpoint is selected on VAL.** [SFT validation receipt](results/phase3_kaggle_val_verified.json) · [GRPO smoke receipt](results/phase5_kaggle_smoke_verified_20261207.json)
+**The Qwen prompting baselines, LoRA SFT, Phase 5 GRPO, and the Phase 6 matched ablation are verified on frozen VAL. The hosted comparison is pending.** [Saved status](results/project_status.json)
 
 | System | Validation execution accuracy / 95% CI | Measured cost | Status |
 |---|---|---|---|
@@ -11,10 +11,17 @@ Study whether execution rewards improve a small Qwen model beyond prompting and 
 | Hosted Gemini 3.8 Flash | Not measured | Unknown | Generation timed out during the latest free-tier check |
 | SFT | **67.01% [60.56%, 73.74%]** | USD 0 training and generation | Verified. [Validation receipt](results/phase3_kaggle_val_verified.json) |
 | GRPO | **67.23% [61.31%, 73.52%]** | USD 0 training and generation | Step 300. [Verified receipt](results/phase5_grpo_full_verified_20261207.json) |
+| GRPO from base, Phase 6 | **64.93% [59.42%, 70.51%]** | USD 0 training and generation | Step 300. [Verified receipt](results/phase6_base_grpo_verified_20261208.json) |
 
 [Validation results, paired comparison, and difficulty breakdown](docs/PHASE2_BASELINES.md) · [SFT closeout](docs/PHASE3_CLOSEOUT.md) · [Kaggle GPU preflight](results/phase3_kaggle_preflight_20261205.json)
 
 Both prompting runs use pinned Qwen3-4B-Instruct-2507, NF4/FP16, seed 42, and generation batch size 8. Zero-shot answers **1,492 of 2,304** project VAL questions correctly across **31 held-out databases**. The interval uses **2,000 database-cluster bootstrap samples**. [Raw outputs, config and environment](results/free_runs_batch8_v2/base_zero) · [Evaluation](results/free_runs_batch8_v2/base_zero_evaluation/summary.json) · [Recomputed evidence](results/saved_baseline_check_20261118.json)
+
+The Phase 5 step-150 checkpoint scored **1,547/2,304 (67.14% [61.27%, 73.44%])**. Step 300 was selected by execution-correct count. Compared with zero-shot Qwen, the selected checkpoint gained **+2.47 points (paired 95% CI +0.89 to +4.52)**. Compared with SFT, the difference was **+0.22 points (paired 95% CI -0.58 to +1.06)**. [Paired comparisons for both checkpoints](results/phase5_grpo_full_paired_by_checkpoint_20261208.json)
+
+SFT recorded **16.7800 GPU-hours** (15.5422 for training and 1.2378 for VAL generation). Phase 5 recorded **4.2160 GPU-hours** (1.9352 for training and 2.2808 for both VAL checkpoints). Both used free GPU allocations. The final test set is sealed for Phase 9.
+
+Phase 6 scored **1,493 / 2,304 (64.80% [59.26%, 70.25%])** at step 150 and selected step 300 with **1,496 / 2,304**. The selected base-initialized checkpoint scored **-2.30 pp (paired 95% CI -4.39 to -0.44)** relative to Phase 5's selected SFT-initialized checkpoint. Phase 6 recorded **4.3652 GPU-hours** (2.0336 TRAIN and 2.3316 VAL) on free Kaggle Tesla T4. [Matched-step and selected-checkpoint evidence](docs/PHASE6_BASE_GRPO.md)
 
 Zero-shot led few-shot by **1.48 percentage points**. The paired database-bootstrap 95% interval **[−0.23, 3.21]** includes zero. All **26** gold-query errors remain in each denominator. The supplemental difficulty breakdown applies the official Spider hardness rules. BIRD difficulty is unknown. Recorded generation latency measures batch wall time. Cost per accuracy point is pending. [Comparison data](results/phase2_val_aggregates_20261129.json)
 
