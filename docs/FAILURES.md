@@ -280,3 +280,12 @@ benchmark predictions. At one request per question, the 2,304-question
 VAL split requires at least 116 daily quota periods at this limit.
 
 [Live recheck receipt](../results/phase0_8_live_recheck_20261209.json)
+
+## Gold-query diagnostic replay on 9 December 2026
+
+The desktop replay lacked checksum-matched snapshots for 318 saved failures
+across 20 BIRD TRAIN databases. It reproduced all 352 saved SQLite error
+messages. Raising the limits for diagnostics allowed 27 of 50 available
+resource cases to execute. The near-100% execution target remains unmet on the
+frozen audit.
+[Paired replay receipt](../results/phase1_gold_diagnostic_closeout_20261209.json)

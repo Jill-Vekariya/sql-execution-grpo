@@ -264,6 +264,12 @@ annotation review and would change the comparison with the existing baseline.
 The [replay evidence](../results/gold_recheck_20261129.json) records coverage and the checksums
 used for the replays.
 
+The 9 December replay uses the original limits on every available case and
+applies the pre-existing, bounded diagnostic limits to cases originally flagged
+for resource use. Both outcomes enter the replay receipt. The primary audit
+continues to use the original query outcomes and frozen denominator.
+[Paired replay receipt](../results/phase1_gold_diagnostic_closeout_20261209.json)
+
 ## Phase 2 validation reporting (2026-11-29)
 
 Record paired database-bootstrap comparisons on the frozen VAL questions.

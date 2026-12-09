@@ -15,6 +15,9 @@ from sqlrl.executor import Limits, execute
 from summarize_gold_failures import classify, summarize
 
 
+RESOURCE_FAILURES = {"memory_limit", "result_limit", "row_limit", "timeout"}
+
+
 def read_json(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
@@ -34,11 +37,32 @@ def snapshot_columns(db_path):
         }
 
 
+def replay_case(original, db_path, limits, diagnostic_limits=None):
+    result = execute(db_path, original["gold_sql"], limits)
+    record = {
+        "id": original["id"],
+        "database": f"{original['dataset']}:{original['db_id']}",
+        "split": original["split"],
+        "original_mechanism": classify(original),
+        "original_status": original["status"],
+        "status": result.status,
+        "error": result.error,
+        "same_error": result.error == original.get("error"),
+        "rows": len(result.rows),
+    }
+    if diagnostic_limits is not None and original["status"] in RESOURCE_FAILURES:
+        probe = execute(db_path, original["gold_sql"], diagnostic_limits)
+        record["resource_probe"] = {"status": probe.status, "error": probe.error, "rows": len(probe.rows)}
+    return record
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-root", type=Path, required=True, help="Checkout with original TRAIN data")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--workers", type=int, default=4)
+    parser.add_argument("--probe-resource-limits", action="store_true",
+                        help="Replay original resource failures again using the saved diagnostic limits")
     args = parser.parse_args()
     if sys.platform != "linux":
         parser.error("Use Linux or WSL to enforce subprocess limits")
@@ -97,21 +121,11 @@ def main():
             skipped[state] += 1
 
     limits = Limits()
+    diagnostic_limits = Limits(**diagnostics["diagnostic_limits"]) if args.probe_resource_limits else None
 
     def replay(item):
         original, db_path = item
-        result = execute(db_path, original["gold_sql"], limits)
-        return {
-            "id": original["id"],
-            "database": f"{original['dataset']}:{original['db_id']}",
-            "split": original["split"],
-            "original_mechanism": classify(original),
-            "original_status": original["status"],
-            "status": result.status,
-            "error": result.error,
-            "same_error": result.error == original.get("error"),
-            "rows": len(result.rows),
-        }
+        return replay_case(original, db_path, limits, diagnostic_limits)
 
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
         replayed = list(pool.map(replay, ready))
@@ -165,6 +179,16 @@ def main():
         "sources": {key: {"path": str(path), "sha256": sha256(path)} for key, path in paths.items()},
         "final_test_accessed": False,
     }
+    if diagnostic_limits is not None:
+        probes = [row for row in replayed if "resource_probe" in row]
+        report["resource_probes"] = {
+            "limits": asdict(diagnostic_limits),
+            "original_resource_failures": sum(row["status"] in RESOURCE_FAILURES for row in diagnostics["cases"]),
+            "replayed": len(probes),
+            "paired_status_transitions": dict(sorted(Counter(
+                f"{row['status']} -> {row['resource_probe']['status']}" for row in probes
+            ).items())),
+        }
     write_json(args.output, report)
     print(json.dumps({key: report[key] for key in ("primary_audit", "replayed_by_dataset", "skipped", "replay_status_transitions")}))
 

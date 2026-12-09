@@ -1,0 +1,139 @@
+{
+  "phase": 1,
+  "observed_date_ist": "2026-12-09",
+  "source_commit": "8124fbef66848ee1dd7213bbad1297b705d6c42c",
+  "replay_script_sha256": "ca0dba238050adec5c6828ff474c1719f65ce240c30a65315426d2625f69499b",
+  "frozen_audit": {
+    "total": 16371,
+    "executed": 15651,
+    "failed": 720,
+    "execution_rate": 0.9560197910940077,
+    "original_resource_failures": 368,
+    "original_sql_errors": 352
+  },
+  "desktop_replay": {
+    "sha256": "fbcf137b8fb71106659e178f12c7f0fcc7f2dcdbbc3b4c04cfdf8c72df8d1b3d",
+    "scope": "Diagnostic replay of saved failures on available TRAIN SQLite snapshots",
+    "python_version": "3.12.3",
+    "sqlite_version": "3.45.1",
+    "workers": 4,
+    "execution_limits": {
+      "timeout_s": 3,
+      "max_rows": 10000,
+      "memory_mb": 256,
+      "max_sql_chars": 20000,
+      "max_result_bytes": 2000000
+    },
+    "replayed": 402,
+    "replayed_by_dataset": {
+      "bird": 393,
+      "spider": 9
+    },
+    "skipped": {
+      "missing": 318
+    },
+    "replay_status_transitions": {
+      "memory_limit -> memory_limit": 2,
+      "memory_limit -> timeout": 5,
+      "row_limit -> row_limit": 32,
+      "row_limit -> timeout": 3,
+      "sql_error -> sql_error": 352,
+      "timeout -> timeout": 8
+    },
+    "resource_probes": {
+      "limits": {
+        "timeout_s": 15,
+        "max_rows": 100000,
+        "memory_mb": 512,
+        "max_sql_chars": 20000,
+        "max_result_bytes": 16000000
+      },
+      "original_resource_failures": 368,
+      "replayed": 50,
+      "paired_status_transitions": {
+        "memory_limit -> memory_limit": 2,
+        "row_limit -> ok": 25,
+        "row_limit -> row_limit": 6,
+        "row_limit -> timeout": 1,
+        "timeout -> ok": 2,
+        "timeout -> timeout": 14
+      }
+    },
+    "sqlite_error_messages_reproduced": 352,
+    "probes_by_split": {
+      "train": 26,
+      "val": 24
+    },
+    "missing_database_count": 20,
+    "sources": {
+      "audit": {
+        "path": "results/gold_audit/summary.json",
+        "sha256": "ff4d21c5c65471c5f130f2b57ec35f1cb0ececfded7debeb79ab265508e900d8"
+      },
+      "queries": {
+        "path": "results/gold_audit/queries.jsonl",
+        "sha256": "2d5bfe7ec3ab5b58513d8d8b7bd63d761615c8a40e2b02b3349f6bdc7a791ea4"
+      },
+      "diagnostics": {
+        "path": "results/gold_investigation.json",
+        "sha256": "b3f59a6af5bef4a2a14fc429d41a9ed2467a36eccfe7b0c277b825a86abef34a"
+      },
+      "data_audit": {
+        "path": "results/data_audit.json",
+        "sha256": "2762f1ff831521a6363f04d754d83f9a20c0434f974d84f59f3cdd566a5a5030"
+      },
+      "bird_source": {
+        "path": "results/sources/bird.json",
+        "sha256": "1a71435aa63f2e5df6556d010cf9a529e2506eebd60d8d540533e109e2bbc294"
+      }
+    },
+    "final_test_accessed": false,
+    "resource_probes_recovered": 27,
+    "resource_probes_unresolved": 23
+  },
+  "independent_spider_replay": {
+    "sha256": "d761ac6b3aad297907181dfce1cc7fe126d441deefdaf2b417fd45fce7127db7",
+    "databases_verified": 4,
+    "replayed": 9,
+    "primary_row_limits": 6,
+    "sql_error_messages_reproduced": 3,
+    "resource_probes_recovered": 6,
+    "train_val_manifest_questions_matched": 16371,
+    "overlaps_desktop_replay": true
+  },
+  "additional_bird_replay": {
+    "replay_sha256": "0f9575f19afeeaf04f6c82faedd5272e6ec8524e2674e71ac2d2792c5e683329",
+    "python_version": "3.12.16",
+    "sqlite_version": "3.53.1",
+    "replayed_in_run": 359,
+    "new_cases_beyond_desktop": 5,
+    "new_cases_recovered": 5,
+    "new_cases_by_database_status_transition": {
+      "bird:airline": {
+        "row_limit -> ok": 1
+      },
+      "bird:chicago_crime": {
+        "row_limit -> ok": 4
+      }
+    },
+    "distinct_cases_replayed_across_runtimes": 407,
+    "unreplayed_original_resource_failures": 313
+  },
+  "sensitivity": {
+    "assumption": "All 368 original resource failures recover and all 352 original SQL errors persist",
+    "would_execute": 16019,
+    "frozen_total": 16371,
+    "hypothetical_execution_rate": 0.9784985645348482
+  },
+  "verification": {
+    "test_command": "uv run --no-sync pytest",
+    "tests_passed": 143,
+    "failed": 0,
+    "requirements_lock": "uv.lock",
+    "uv_version": "0.13.7"
+  },
+  "target_met": false,
+  "benchmark_score_changed": false,
+  "labels_or_snapshots_changed": false,
+  "final_test_accessed": false
+}
