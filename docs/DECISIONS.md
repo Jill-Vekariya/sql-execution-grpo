@@ -330,6 +330,16 @@ weights fixed.
 
 [Reward hardening receipt](../results/phase4_reward_hardening_20261207.json)
 
+## Phase 4 TRAIN-derived alternate snapshots
+
+Use checksum-verified project TRAIN sources and deterministic row subsets
+with identical SQLite schemas. A cardinality change can leave a finite cap
+inactive on every supplied subset. The scorer for new counterfactual checks
+requires matching effective outer caps and recognizes documented no-op
+integer literals. The existing scorer stays pinned for the completed GRPO
+experiments and their matched follow-ups.
+[Paired reward audit](../results/phase4_train_counterfactuals_20261209.json)
+
 ## Phase 5 free-tier budget and selection
 
 Use one seed and 300 optimizer steps so training and two full VAL runs

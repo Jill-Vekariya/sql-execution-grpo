@@ -2,6 +2,7 @@ import sqlite3
 
 import pytest
 from sqlrl.reward import score
+from sqlrl.reward.counterfactual import score_with_counterfactuals
 
 
 def test_execution_dominates_format(db):
@@ -94,6 +95,45 @@ def test_removed_reference_row_cap_requires_a_cardinality_witness(db):
     assert reward.raw_execution == 1
     assert reward.execution == 0
     assert reward.flags == ["row_cap_unverified"]
+
+
+@pytest.mark.parametrize("cap_on_reference", [False, True])
+def test_smaller_alternate_does_not_validate_a_different_finite_cap(db, tmp_path, cap_on_reference):
+    alternate = tmp_path / "smaller.sqlite"
+    with sqlite3.connect(alternate) as connection:
+        connection.execute("CREATE TABLE people (id INTEGER)")
+        connection.execute("INSERT INTO people VALUES (1)")
+    ordered = "SELECT id FROM people ORDER BY id"
+    gold, candidate = ordered, ordered + " LIMIT 3"
+    if cap_on_reference:
+        gold, candidate = candidate, gold
+    answer = f"```sql\n{candidate}\n```"
+    frozen = score(db, gold, answer, counterfactual_databases=(alternate,))
+    checked = score_with_counterfactuals(db, gold, answer, counterfactual_databases=(alternate,))
+    assert frozen.execution == 1
+    assert checked.raw_execution == 1
+    assert checked.execution == 0
+    assert checked.flags == ["row_cap_unverified"]
+    assert checked.total == pytest.approx(0.03)
+
+
+@pytest.mark.parametrize(("gold_limit", "candidate_limit"), [
+    ("", " LIMIT -1"),
+    ("", " LIMIT -2 OFFSET -6"),
+    (" LIMIT 3", " LIMIT 03 OFFSET 0"),
+])
+def test_equivalent_row_caps_can_use_a_cardinality_witness(db, tmp_path, gold_limit, candidate_limit):
+    alternate = tmp_path / "more_rows.sqlite"
+    with sqlite3.connect(alternate) as connection:
+        connection.execute("CREATE TABLE people (id INTEGER)")
+        connection.executemany("INSERT INTO people VALUES (?)", [(1,), (2,)])
+    ordered = "SELECT id FROM people ORDER BY id"
+    candidate = f"```sql\n{ordered}{candidate_limit}\n```"
+    checked = score_with_counterfactuals(
+        db, ordered + gold_limit, candidate, counterfactual_databases=(alternate,),
+    )
+    assert checked.raw_execution == checked.execution == 1
+    assert checked.total == pytest.approx(1.03)
 
 
 def test_counterfactual_comparison_limit_withholds_credit(tmp_path):

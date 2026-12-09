@@ -297,3 +297,12 @@ in 0.72 seconds. The identical retry returned the same status in 0.55
 seconds. The Free project still has a 20-request daily limit and the hosted
 run still has zero predictions.
 [Hosted recheck receipt](../results/phase2_gemini_val_recheck_20261209.json)
+
+## Counterfactual row caps on 9 December 2026
+
+The frozen reward awarded execution credit in eight designed cases where
+added or removed finite row caps agreed on small snapshots but disagreed
+on the full source database. The stricter counterfactual entry point
+withheld execution credit in all eight cases. The false positives came
+from audit controls, with the trained models outside this check.
+[Paired reward audit](../results/phase4_train_counterfactuals_20261209.json)

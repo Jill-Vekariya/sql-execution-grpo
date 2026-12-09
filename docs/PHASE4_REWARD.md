@@ -74,6 +74,32 @@ logging belong to Phase 5. The final test set remains sealed.
 
 [Validation receipt](../results/phase4_reward_validation_20261207.json) · [Reward hardening receipt](../results/phase4_reward_hardening_20261207.json)
 
+## Alternate snapshots from real TRAIN data
+
+The 9 December 2026 audit used four checksum-verified TRAIN databases,
+two from Spider and two from BIRD. For each audit table, SQLite created
+three temporary copies that retained zero, two, or six original rows in
+ascending rowid order. Every copy passed SQLite's `quick_check` and
+`foreign_key_check` and retained the released schema. The full published
+TRAIN snapshot provided a separate result for each purpose-built query pair.
+
+The frozen reward agreed with the expected decision in **28 of 36**
+checks. Its eight incorrect decisions involved adding or removing a
+finite row cap where the smaller alternate also fit under that cap.
+The full source tables exposed different results in all eight cases.
+The stricter counterfactual scorer agreed in **36 of 36** checks.
+It withheld the execution point in those eight cases while preserving the
+valid SQL and format bonuses.
+
+The new `score_with_counterfactuals` entry point reuses the original
+scorer and requires matching effective outer row caps. It recognizes
+SQLite's no-op negative literal LIMIT and nonpositive literal OFFSET
+forms. The finite-snapshot checks cover the designed query pairs. The
+archived GRPO trials keep their original reward source and scores.
+[SQLite LIMIT semantics](https://sqlite.org/lang_select.html#the_limit_clause)
+
+[Audit cases, hashes, and paired scores](../results/phase4_train_counterfactuals_20261209.json)
+
 ## Reproduce
 
 ```bash
@@ -84,3 +110,8 @@ PYTHONPATH=src uv run --no-sync python scripts/validate_phase4_reward.py
 
 Add `--train-data PATH --database-root PATH` to replay the seed-42 TRAIN
 sample against the frozen `train_eligible.jsonl` and TRAIN SQLite snapshots.
+
+```bash
+PYTHONPATH=src uv run --no-sync python scripts/validate_phase4_counterfactuals.py \
+  --database-root /path/to/train/databases --output /tmp/phase4_train_counterfactuals.json
+```
