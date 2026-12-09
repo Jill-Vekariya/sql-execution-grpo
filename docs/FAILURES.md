@@ -269,3 +269,14 @@ evaluations. The existing hosted generation timeout still leaves
 Gemini cost and accuracy pending.
 
 [Phase 8 report](PHASE8_COST_EFFICIENCY.md)
+
+## Gemini free-tier generation recheck, 9 December 2026
+
+Google AI Studio showed Free tier, no linked billing account and a
+20-request daily limit for Gemini 3.8 Flash. The existing Colab secret
+authenticated the model metadata request. A synthetic generation request
+timed out after 25.03 seconds. The recheck cost USD 0 and added zero
+benchmark predictions. At one request per question, the 2,304-question
+VAL split requires at least 116 daily quota periods at this limit.
+
+[Live recheck receipt](../results/phase0_8_live_recheck_20261209.json)

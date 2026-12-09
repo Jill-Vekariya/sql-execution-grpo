@@ -1,0 +1,35 @@
+{
+  "date_ist": "2026-12-09",
+  "final_test_accessed": false,
+  "budget_usd": 0,
+  "hosted": {
+    "provider": "Gemini Developer API",
+    "model": "gemini-3.8-flash",
+    "ai_studio_free_tier": true,
+    "billing_account_linked": false,
+    "requests_per_day": 20,
+    "request_days_lower_bound_for_val": 116,
+    "frozen_val_questions": 2304,
+    "notebook_secret_available": true,
+    "api_key_logged": false,
+    "model_get": {
+      "http_status": 200,
+      "elapsed_s": 0.28
+    },
+    "synthetic_generate": {
+      "http_status": null,
+      "error": "TimeoutError",
+      "elapsed_s": 25.03,
+      "has_prediction": false
+    },
+    "benchmark_predictions": 0,
+    "cash_cost_usd": 0
+  },
+  "resources": {
+    "kaggle_free_gpu_available_minutes": 51,
+    "kaggle_gpu_weekly_quota_minutes": 1800,
+    "colab_compute_units_available": 0,
+    "colab_free_t4_connected": true,
+    "colab_initial_runtime_estimate_minutes": 270
+  }
+}
