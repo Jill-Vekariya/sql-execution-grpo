@@ -67,7 +67,7 @@ def kaggle_environment(work):
     return run, python, name
 
 
-def train(config, inputs, work, output, receipt, phase5_run=None):
+def train(config, inputs, work, output, receipt, phase5_run=None, *, config_path=CONFIG, match_sft=False):
     train_data = inputs / "processed/train_eligible.jsonl"
     rows = full_run_candidates(config, train_data)
     receipt["stage"] = "training_database_verification"
@@ -77,15 +77,16 @@ def train(config, inputs, work, output, receipt, phase5_run=None):
     receipt["stage"] = "environment_setup"
     run, python, receipt["gpu"] = kaggle_environment(work)
     receipt["stage"] = "training"
-    run(python, "-m", "sqlrl.train_grpo.run", "--config", str(CONFIG),
+    reference_option = "--matched-sft-run" if match_sft else "--phase5-run"
+    run(python, "-m", "sqlrl.train_grpo.run", "--config", str(config_path),
         "--train-data", str(train_data), "--starting-adapter", str(inputs / "run/sft/adapter"),
         "--database-root", str(databases), "--output", str(output / "run"),
-        *(["--phase5-run", str(phase5_run)] if phase5_run is not None else []))
+        *([reference_option, str(phase5_run)] if phase5_run is not None else []))
     return read_json(output / "run/status.json")
 
 
-def training_artifact(config, expected_commit, *, phase=5):
-    manifests = list(Path("/kaggle/input").rglob(f"phase{phase}_full_training_manifest.json"))
+def training_artifact(config, expected_commit, *, phase=5, input_root=Path("/kaggle/input")):
+    manifests = list(input_root.rglob(f"phase{phase}_full_training_manifest.json"))
     if len(manifests) != 1:
         raise ValueError(f"Attach exactly one successful private Phase {phase} training version")
     manifest_path, = manifests
@@ -102,6 +103,14 @@ def training_artifact(config, expected_commit, *, phase=5):
                        or status["starting_adapter_sha256"] == config["initial_adapter_sha256"]
                        or status["starting_adapter_sha256"] != manifest["files"]["run/initial_adapter/adapter_model.safetensors"]):
         raise ValueError("Unexpected Phase 6 base initialization")
+    verify_checkpoint_files(config, manifest_path)
+    return source, manifest_path, status
+
+
+def verify_checkpoint_files(config, manifest_path):
+    manifest = read_json(manifest_path)
+    source = manifest_path.parent
+    status = manifest["result"]
     for step in config["checkpoint_steps"]:
         prefix = f"run/checkpoints/checkpoint-{step}"
         adapter_file = f"{prefix}/adapter_model.safetensors"
@@ -110,12 +119,13 @@ def training_artifact(config, expected_commit, *, phase=5):
         for relative in (adapter_file, f"{prefix}/adapter_config.json"):
             if sha256(source / relative) != manifest["files"][relative]:
                 raise ValueError(f"Checkpoint bytes changed: {relative}")
-    return source, manifest_path, status
 
 
-def select_checkpoint(config, inputs, work, output, receipt, training_commit):
+def select_checkpoint(config, inputs, work, output, receipt, training_commit, *, verified_training=None):
     receipt["stage"] = "training_artifact_verification"
-    trained, manifest, status = training_artifact(config, training_commit, phase=receipt["phase"])
+    trained, manifest, status = verified_training or training_artifact(
+        config, training_commit, phase=receipt["phase"]
+    )
     receipt["stage"] = "validation_database_verification"
     val_data = inputs / "processed/val.jsonl"
     if sha256(val_data) != config["val_sha256"]:
@@ -169,14 +179,20 @@ def select_checkpoint(config, inputs, work, output, receipt, training_commit):
             "training_manifest_sha256": sha256(manifest), "checkpoint_results": results}
 
 
-def verified_phase5_run(config):
+def verified_phase5_run(config, input_root=Path("/kaggle/input")):
     verified = read_json(Path("results/phase5_grpo_full_verified_20261207.json"))
     if not verified["phase5_complete"] or verified["final_test_accessed"] or verified["cash_cost_usd"] != 0:
         raise ValueError("Phase 5 must be verified before Phase 6")
-    root, manifest_path, _ = training_artifact(config, verified["run_source_commit"])
-    if sha256(manifest_path) != verified["training_manifest_sha256"]:
+    manifests = list(input_root.rglob("phase5_full_training_manifest.json"))
+    if len(manifests) != 1 or sha256(manifests[0]) != verified["training_manifest_sha256"]:
         raise ValueError("Phase 5 TRAIN receipt differs from the published evidence")
+    manifest_path, = manifests
+    root = manifest_path.parent
     manifest = read_json(manifest_path)
+    if (manifest["run_source_commit"] != verified["run_source_commit"]
+            or manifest["config_sha256"] != sha256(CONFIG)
+            or manifest["result"]["optimizer_steps"] != config["max_steps"]):
+        raise ValueError("Unexpected Phase 5 schedule source")
     for relative in ("run/cohort.json", "run/rewards.jsonl"):
         if sha256(root / relative) != manifest["files"][relative]:
             raise ValueError(f"Phase 5 TRAIN schedule input differs: {relative}")

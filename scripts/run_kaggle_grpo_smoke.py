@@ -13,8 +13,8 @@ from sqlrl.common import sha256, write_json
 SFT_MANIFEST_SHA256 = "05f7d76c5f2b2b2802836fed26a39fda0a0be583a64c86de7ad88a572844747f"
 
 
-def starting_inputs(config):
-    candidates = [p for p in Path("/kaggle/input").rglob("phase3_output_manifest.json")
+def starting_inputs(config, input_root=Path("/kaggle/input")):
+    candidates = [p for p in input_root.rglob("phase3_output_manifest.json")
                   if sha256(p) == SFT_MANIFEST_SHA256]
     if len(candidates) != 1:
         raise ValueError("Attach the private version 4 SFT output")

@@ -1,7 +1,7 @@
 """Run Phase 5 GRPO on frozen TRAIN examples."""
 import argparse
 from collections import defaultdict
-from dataclasses import asdict
+from dataclasses import asdict, replace
 import json
 import math
 from pathlib import Path
@@ -19,6 +19,7 @@ from sqlrl.train_grpo import full_run_candidates
 
 
 REWARD_FIELDS = ("raw_execution", "execution", "valid", "format", "penalty", "total")
+REWARD_PROFILES = ("phase4_robust", "without_valid_and_length")
 
 
 def full_run_rows(config, train_data, database_root, tokenizer, *, frozen_cohort=None):
@@ -114,7 +115,10 @@ def phase5_schedule(path, steps, group_size):
     return schedule[::group_size]
 
 
-def make_reward(output, expected_schedule=None):
+def make_reward(output, expected_schedule=None, *, profile="phase4_robust"):
+    if profile not in REWARD_PROFILES:
+        raise ValueError(f"Unknown GRPO reward profile: {profile}")
+
     def sql_reward(completions, question_id, gold_sql, database_path, completion_ids,
                    trainer_state, log_metric, **_):
         if expected_schedule is not None:
@@ -137,11 +141,16 @@ def make_reward(output, expected_schedule=None):
         # that prompt zero advantage rather than rewarding better timing luck.
         scores = [Reward(flags=["gold_unavailable"]) if query_id in unavailable else value
                   for query_id, value in zip(question_id, scores, strict=True)]
-        for field in REWARD_FIELDS:
-            log_metric("sql/" + field, fmean(getattr(value, field) for value in scores))
         log_metric("sql/invalid_fraction", fmean(
             value.valid == 0 and "gold_unavailable" not in value.flags for value in scores
         ))
+        if profile == "without_valid_and_length":
+            # Change the training signal while keeping the executor limits and timeout penalty.
+            scores = [replace(value, valid=0.0,
+                              penalty=0.0 if "output_length_limit" in value.flags else value.penalty)
+                      for value in scores]
+        for field in REWARD_FIELDS:
+            log_metric("sql/" + field, fmean(getattr(value, field) for value in scores))
         log_metric("sql/gold_unavailable_fraction", fmean(query_id in unavailable for query_id in question_id))
         for query_id, answer, tokens, value in zip(question_id, answers, completion_ids, scores, strict=True):
             append_record(output / "rewards.jsonl", {
@@ -185,7 +194,9 @@ def create_trainer(model, tokenizer, rows, output, config, *, cpu=False, expecte
     )
     trainer = GRPOTrainer(
         model=model, args=args, train_dataset=Dataset.from_list(rows), processing_class=tokenizer,
-        reward_funcs=make_reward(output, expected_schedule), callbacks=[StepMetrics()],
+        reward_funcs=make_reward(output, expected_schedule,
+                                 profile=config.get("reward_profile", "phase4_robust")),
+        callbacks=[StepMetrics()],
     )
     if trainer.optimizer is not None:
         raise ValueError("Expected to validate adapter precision before optimizer construction")
@@ -236,7 +247,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("config", "train-data", "database-root", "starting-adapter", "output"):
         parser.add_argument("--" + name, type=Path, required=True)
-    parser.add_argument("--phase5-run", type=Path, help="Verified Phase 5 TRAIN artifacts for base initialization")
+    reference = parser.add_mutually_exclusive_group()
+    reference.add_argument("--phase5-run", type=Path,
+                           help="Match Phase 5 TRAIN with a fresh LoRA adapter")
+    reference.add_argument("--matched-sft-run", type=Path,
+                           help="Match Phase 5 TRAIN with its verified SFT adapter")
     args = parser.parse_args()
     config = json.loads(args.config.read_bytes())
     config["phase4_reward_sha256"] = sha256("configs/phase4_reward.json")
@@ -252,13 +267,14 @@ def main():
         seed_everything(config["seed"])
         tokenizer = AutoTokenizer.from_pretrained(config["model"], revision=config["revision"])
         expected_schedule = None
-        if args.phase5_run is None:
+        matched_run = args.phase5_run or args.matched_sft_run
+        if matched_run is None:
             rows, cohort = training_rows(config, args.train_data, args.database_root, tokenizer)
         else:
-            frozen_cohort = json.loads((args.phase5_run / "cohort.json").read_bytes())
+            frozen_cohort = json.loads((matched_run / "cohort.json").read_bytes())
             rows, cohort = full_run_rows(config, args.train_data, args.database_root, tokenizer,
                                          frozen_cohort=frozen_cohort)
-            expected_schedule = phase5_schedule(args.phase5_run / "rewards.jsonl",
+            expected_schedule = phase5_schedule(matched_run / "rewards.jsonl",
                                                 config["max_steps"], config["num_generations"])
         write_json(directory / "cohort.json", cohort)
         base = AutoModelForCausalLM.from_pretrained(
@@ -312,7 +328,7 @@ def main():
                        initialization=initialization, starting_adapter_sha256=starting_digest,
                        checkpoint_adapter_sha256=adapters[str(trainer.state.global_step)],
                        checkpoint_adapter_sha256_by_step=adapters, checkpoint_step=trainer.state.global_step,
-                       reward_profile="phase4_robust", benchmark_result=False)
+                       reward_profile=config.get("reward_profile", "phase4_robust"), benchmark_result=False)
         write_json(directory / "status.json", summary)
         print(json.dumps(summary), flush=True)
     except Exception as error:

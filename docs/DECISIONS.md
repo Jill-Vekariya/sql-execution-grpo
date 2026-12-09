@@ -349,3 +349,7 @@ counted once. Preserve unknown cash fields for the prompting runs and
 pending metrics for the hosted comparator.
 
 [Phase 8 report](PHASE8_COST_EFFICIENCY.md)
+
+- The GRPO follow-up runner keeps the reference hardware class and frozen data.
+  The reward ablation leaves the hard output limit and the timeout penalty in
+  place. The KL ablation changes only beta. See [GRPO follow-up runs](GRPO_FOLLOWUPS.md).
