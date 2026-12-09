@@ -337,3 +337,15 @@ evidence of withheld credit. Interpret the individual Spider cases
 against their frozen reference SQL and saved verifier outcomes.
 
 [Phase 7 analysis](WHAT_THE_MODEL_LEARNED_TO_CHEAT.md)
+
+## Phase 8 cost scope
+
+Use observed cash in USD and measured GPU-hours from the verified
+receipts. Expose the prerequisite SFT TRAIN hours in the Phase 5 pipeline
+cost and count shared GRPO training once in the run totals. Divide
+recorded inference cash by the VAL workload for the per-1,000 figure.
+Derive amortized generation time from checksum-verified batches, each
+counted once. Preserve unknown cash fields for the prompting runs and
+pending metrics for the hosted comparator.
+
+[Phase 8 report](PHASE8_COST_EFFICIENCY.md)

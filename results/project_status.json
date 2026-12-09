@@ -7,7 +7,8 @@
     4,
     5,
     6,
-    7
+    7,
+    8
   ],
   "project": "Execution-rewarded text-to-SQL with GRPO",
   "model": {
@@ -92,7 +93,7 @@
     }
   },
   "data_audit": "results/data_audit.json",
-  "verified_through_phase": 7,
+  "verified_through_phase": 8,
   "phase5_validation": {
     "accuracy": 0.6723090277777778,
     "selected_checkpoint_step": 300,
@@ -5318,7 +5319,7 @@
   "scope_complete": false,
   "phase3_complete": true,
   "cash_budget_usd": 0,
-  "latest_progress_evidence": "results/phase7_reward_failure_audit_20261209.json",
+  "latest_progress_evidence": "results/phase8_cost_efficiency_20261209.json",
   "baseline_import_evidence": "results/colab_import_20261118/import_manifest.json",
   "baseline_replay_evidence": "results/saved_baseline_check_with_data_20261119.json",
   "schema_integrity_evidence": "results/validation_schema_investigation_20261118.json",
@@ -5354,6 +5355,23 @@
       "test_dependencies_matched_lockfile": true,
       "audit_replay_matches": true,
       "audit_sha256": "5a9ec0f2a1db6dabe90e7f1401962fe224c236b6c359a9689802b6c445de1a43"
+    }
+  },
+  "phase8_complete": true,
+  "phase8": {
+    "status": "verified_report_with_hosted_comparator_pending",
+    "verified_configuration_count": 7,
+    "val_questions_per_configuration": 2304,
+    "frontier_status": "pending",
+    "analysis_cash_cost_usd": 0,
+    "report": "docs/PHASE8_COST_EFFICIENCY.md",
+    "evidence": "results/phase8_cost_efficiency_20261209.json",
+    "checks": {
+      "linux_tests_passed": 140,
+      "linux_test_failures": 0,
+      "test_dependencies_matched_lockfile": true,
+      "cost_report_replay_matches": true,
+      "evidence_sha256": "b10a2e5c04db14896073ad8c7dbc74f50dde07f9bd14f28c1341787ad5dfe588"
     }
   }
 }

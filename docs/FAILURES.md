@@ -259,3 +259,13 @@ The initial native-Windows test run hit platform-dependent SQLite
 resource controls and filesystem assumptions. The Ubuntu-24.04 WSL
 rerun passed all 140 tests with the locked test dependencies. Phase 7
 evidence replay also reproduced the saved audit byte for byte.
+
+## Phase 8 missing cost evidence
+
+The working few-shot JSONL was an intermediate 600-row snapshot. The
+checksum-matched complete archive supplied timing and tokens for all
+2,304 questions. Prompting cash costs were unmeasured in the saved
+evaluations. The existing hosted generation timeout still leaves
+Gemini cost and accuracy pending.
+
+[Phase 8 report](PHASE8_COST_EFFICIENCY.md)
