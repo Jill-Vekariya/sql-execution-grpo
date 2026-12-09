@@ -23,6 +23,31 @@ split. The earlier step wins ties on execution-correct count. Compare the
 same question IDs against Phase 5 at matched steps and at the selected
 checkpoint. Report measured GPU-hours, cash cost and the provider.
 
+## Recover an interrupted additional seed
+
+Keep the step 150 archive private with its recorded SHA-256. It contains the
+LoRA adapter, optimizer, scheduler, FP16 scaler, random state, frozen TRAIN
+cohort and the first 150 steps of logs. Point the follow-up runner at a
+fresh output directory on a free T4.
+
+```sh
+PYTHONPATH=src python scripts/run_colab_grpo_followup.py training seed-43 \
+  --inputs /path/to/verified-inputs --output /path/to/new-training-output \
+  --resume-archive /path/to/checkpoint150.zip \
+  --resume-archive-sha256 "$CHECKPOINT_SHA256" --free-runtime-confirmed
+```
+
+Recovery verifies the archived configuration, source files and log prefix,
+then passes step 150 to the pinned Transformers Trainer resume API. The
+original initialization is loaded again to reconstruct the frozen KL reference
+adapter. The reported GPU-hours combine a lower bound through step 150 with
+measured wall time inside the resumed Trainer loop. Any work after the saved
+checkpoint that was lost to a disconnect is accounted for separately when
+measurable. A restored GPU run still needs its own training receipt and full
+VAL evaluation.
+
+[Checkpoint recovery test receipt](../results/phase5_checkpoint_recovery_tests_20261209.json)
+
 On 9 December 2026, Kaggle showed 51 minutes of GPU quota. The Colab
 account showed zero compute units and connected to a free T4. Colab
 displayed an estimated runtime of up to 4 hours 30 minutes. This estimate

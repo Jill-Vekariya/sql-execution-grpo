@@ -386,3 +386,12 @@ Keep the Phase 5 reward, sampling procedure and checkpoint selection rule.
 Changing the run seed changes sampled questions and their rollout draws.
 
 [Input recovery receipt](../results/phase5_colab_input_recovery_20261209.json)
+
+## Phase 5 generation backend for additional seeds
+
+Keep Transformers rollout generation for the matched seed comparisons.
+The vLLM 0.32.0 documentation lists T4 support and requires a separate
+plugin for BitsAndBytes. A Qwen NF4 LoRA smoke run is still needed to
+establish whether the vLLM stack fits and runs on the free T4.
+
+[Backend documentation check](../results/phase5_vllm_documentation_check_20261209.json)

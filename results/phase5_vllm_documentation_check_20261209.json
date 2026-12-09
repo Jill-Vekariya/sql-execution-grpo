@@ -1,0 +1,35 @@
+{
+  "phase": 5,
+  "kind": "vllm_documentation_check",
+  "date_ist": "2026-12-09",
+  "project_vllm_version": "0.32.0",
+  "frozen_grpo_generation_backend": "transformers",
+  "frozen_free_t4_cuda_wheel_index": "https://download.pytorch.org/whl/cu126",
+  "gpu_smoke_executed": false,
+  "final_test_accessed": false,
+  "findings": [
+    {
+      "observation": "The vLLM 0.32.0 Linux GPU installation guide lists T4 and compute capability 7.5. Its example PyTorch CUDA wheel index is cu129.",
+      "source": "https://docs.vllm.ai/en/v0.32.0/getting_started/installation/gpu/"
+    },
+    {
+      "observation": "vLLM 0.32.0 delegates BitsAndBytes support to the separate vllm-bnb-plugin. That plugin is absent from the project's frozen free-run lockfile.",
+      "source": "https://docs.vllm.ai/en/v0.32.0/features/quantization/bnb/"
+    },
+    {
+      "observation": "The plugin release 0.0.3 is listed on PyPI. The vLLM LoRA example also requires that plugin for its BitsAndBytes branch.",
+      "sources": [
+        "https://pypi.org/project/vllm-bnb-plugin/0.0.3/",
+        "https://docs.vllm.ai/en/v0.32.0/examples/features/lora/"
+      ]
+    },
+    {
+      "observation": "The published TRL integration guide describes shared GPU memory in colocate mode and dedicated GPU resources in server mode. The version-specific TRL 1.17.1 integration page could not be retrieved in this check.",
+      "sources": [
+        "https://huggingface.co/docs/trl/v1.15.0/en/vllm_integration",
+        "https://huggingface.co/docs/trl/v1.17.1/en/vllm_integration"
+      ]
+    }
+  ],
+  "decision": "Keep Transformers generation for matched seed comparisons. A vLLM run requires a separate pinned environment and a measured Qwen NF4 LoRA integration smoke on the available T4."
+}

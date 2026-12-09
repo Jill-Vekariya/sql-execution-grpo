@@ -1,0 +1,24 @@
+{
+  "phase": 5,
+  "kind": "checkpoint_recovery_verification",
+  "date_ist": "2026-12-09",
+  "checkpoint_step": 150,
+  "local_tests_passed": 150,
+  "local_tests_failed": 0,
+  "new_gpu_resume_executed": false,
+  "final_test_accessed": false,
+  "verified_upstream": [
+    {
+      "source": "https://github.com/huggingface/transformers/blob/v5.19.0/src/transformers/trainer.py",
+      "observation": "The pinned trainer accepts resume_from_checkpoint and restores optimizer, scheduler, AMP scaler and random state from saved state files."
+    },
+    {
+      "source": "https://github.com/huggingface/trl/blob/v1.17.1/trl/trainer/grpo_trainer.py",
+      "observation": "The pinned GRPO implementation caches slices of a generation group. Recovery is restricted to an optimizer boundary with one generation group per optimizer step."
+    }
+  ],
+  "unit_test_evidence": [
+    "Checksum-matched fixture restores the complete step 150 checkpoint and original log prefix.",
+    "A receipt with a valid file hash and one missing optimizer log record is rejected before creating output."
+  ]
+}

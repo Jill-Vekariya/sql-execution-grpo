@@ -16,6 +16,7 @@ from sqlrl.executor import execute
 from sqlrl.model_loading import model_kwargs
 from sqlrl.reward import Reward, score
 from sqlrl.train_grpo import full_run_candidates
+from sqlrl.train_grpo.recovery import restore_resume_archive
 
 
 REWARD_FIELDS = ("raw_execution", "execution", "valid", "format", "penalty", "total")
@@ -252,7 +253,13 @@ def main():
                            help="Match Phase 5 TRAIN with a fresh LoRA adapter")
     reference.add_argument("--matched-sft-run", type=Path,
                            help="Match Phase 5 TRAIN with its verified SFT adapter")
+    parser.add_argument("--resume-archive", type=Path, help="Verified private step 150 backup")
+    parser.add_argument("--resume-archive-sha256")
     args = parser.parse_args()
+    if bool(args.resume_archive) != bool(args.resume_archive_sha256):
+        parser.error("--resume-archive and --resume-archive-sha256 are required together")
+    if args.resume_archive and (args.phase5_run or args.matched_sft_run):
+        parser.error("Resume uses the archived cohort from the same SFT-initialized seed")
     config = json.loads(args.config.read_bytes())
     config["phase4_reward_sha256"] = sha256("configs/phase4_reward.json")
     config["phase4_reward_source_sha256"] = sha256("src/sqlrl/reward/__init__.py")
@@ -262,13 +269,25 @@ def main():
     if torch.cuda.device_count() != 1 or "T4" not in torch.cuda.get_device_name(0):
         raise RuntimeError("Expected one visible Tesla T4")
 
-    directory = start_run(args.output, config)
+    checkpoint = None
+    previous_seconds = 0.0
+    if args.resume_archive:
+        directory = args.output
+        checkpoint, previous_seconds = restore_resume_archive(
+            args.resume_archive, args.resume_archive_sha256, directory, args.config, config,
+        )
+    else:
+        directory = start_run(args.output, config)
     try:
         seed_everything(config["seed"])
         tokenizer = AutoTokenizer.from_pretrained(config["model"], revision=config["revision"])
         expected_schedule = None
         matched_run = args.phase5_run or args.matched_sft_run
-        if matched_run is None:
+        if checkpoint:
+            frozen_cohort = json.loads((directory / "cohort.json").read_bytes())
+            rows, cohort = full_run_rows(config, args.train_data, args.database_root, tokenizer,
+                                         frozen_cohort=frozen_cohort)
+        elif matched_run is None:
             rows, cohort = training_rows(config, args.train_data, args.database_root, tokenizer)
         else:
             frozen_cohort = json.loads((matched_run / "cohort.json").read_bytes())
@@ -304,9 +323,16 @@ def main():
             initialization = "base"
         trainer, starting_policy = create_trainer(model, tokenizer, rows, directory, config,
                                                   expected_schedule=expected_schedule)
+        if checkpoint and (trainer.num_iterations != 1
+                           or trainer.args.steps_per_generation != config["accumulation_steps"]):
+            raise ValueError("Resume requires a checkpoint on a complete rollout group")
         started = time.monotonic()
-        result = trainer.train()
-        gpu_hours = (time.monotonic() - started) / 3600
+        if checkpoint:
+            result = trainer.train(resume_from_checkpoint=str(checkpoint))
+        else:
+            result = trainer.train()
+        session_seconds = time.monotonic() - started
+        gpu_hours = (previous_seconds + session_seconds) / 3600
         if trainer.state.global_step != config["max_steps"] or not math.isfinite(result.training_loss):
             raise ValueError("Incomplete training or nonfinite training loss")
         if not any(not torch.equal(model.get_parameter(name).detach().cpu(), before)
@@ -329,6 +355,10 @@ def main():
                        checkpoint_adapter_sha256=adapters[str(trainer.state.global_step)],
                        checkpoint_adapter_sha256_by_step=adapters, checkpoint_step=trainer.state.global_step,
                        reward_profile=config.get("reward_profile", "phase4_robust"), benchmark_result=False)
+        if checkpoint:
+            summary.update(resumed_from_optimizer_step=150, resumed_trainer_seconds=session_seconds,
+                           previous_trainer_seconds_lower_bound=previous_seconds,
+                           gpu_hours_scope="first-session lower bound through checkpoint plus resumed trainer wall time")
         write_json(directory / "status.json", summary)
         print(json.dumps(summary), flush=True)
     except Exception as error:

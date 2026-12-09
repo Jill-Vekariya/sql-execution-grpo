@@ -45,6 +45,8 @@ def main():
     parser.add_argument("--work-dir", type=Path,
                         help="Reuse cached TRAIN or VAL databases after checksum verification")
     parser.add_argument("--training-manifest", type=Path)
+    parser.add_argument("--resume-archive", type=Path, help="Private step 150 trainer-state archive")
+    parser.add_argument("--resume-archive-sha256")
     parser.add_argument("--free-runtime-confirmed", action="store_true",
                         help="Confirm the Colab session shows zero compute units and a free T4")
     args = parser.parse_args()
@@ -52,6 +54,13 @@ def main():
         parser.error("Verify the free Colab T4 allocation before running")
     if args.stage == "validation" and args.training_manifest is None:
         parser.error("--training-manifest is required for validation")
+    if bool(args.resume_archive) != bool(args.resume_archive_sha256):
+        parser.error("--resume-archive and --resume-archive-sha256 are required together")
+    resume = None
+    if args.resume_archive:
+        if args.stage != "training" or not args.trial.startswith("seed-"):
+            parser.error("Checkpoint recovery is available for the additional seed training runs")
+        resume = (args.resume_archive.resolve(), args.resume_archive_sha256)
 
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=False)
@@ -84,7 +93,7 @@ def main():
                     base_config, input_root=args.inputs
                 )
             result = train(config, inputs, work, output, receipt, phase5_run,
-                           config_path=config_path, match_sft=True)
+                           config_path=config_path, match_sft=True, resume=resume)
         else:
             verified = training_inputs(config, args.training_manifest, args.trial,
                                        receipt["config_sha256"], source_commit)

@@ -67,7 +67,8 @@ def kaggle_environment(work):
     return run, python, name
 
 
-def train(config, inputs, work, output, receipt, phase5_run=None, *, config_path=CONFIG, match_sft=False):
+def train(config, inputs, work, output, receipt, phase5_run=None, *, config_path=CONFIG, match_sft=False,
+          resume=None):
     train_data = inputs / "processed/train_eligible.jsonl"
     rows = full_run_candidates(config, train_data)
     receipt["stage"] = "training_database_verification"
@@ -78,10 +79,11 @@ def train(config, inputs, work, output, receipt, phase5_run=None, *, config_path
     run, python, receipt["gpu"] = kaggle_environment(work)
     receipt["stage"] = "training"
     reference_option = "--matched-sft-run" if match_sft else "--phase5-run"
+    resume_options = ["--resume-archive", str(resume[0]), "--resume-archive-sha256", resume[1]] if resume else []
     run(python, "-m", "sqlrl.train_grpo.run", "--config", str(config_path),
         "--train-data", str(train_data), "--starting-adapter", str(inputs / "run/sft/adapter"),
         "--database-root", str(databases), "--output", str(output / "run"),
-        *([reference_option, str(phase5_run)] if phase5_run is not None else []))
+        *([reference_option, str(phase5_run)] if phase5_run is not None else []), *resume_options)
     return read_json(output / "run/status.json")
 
 
