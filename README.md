@@ -52,7 +52,7 @@ uv run --no-sync python scripts/verify_saved_baseline.py --output results/reprod
 
 The third command checks imported hashes and recomputes metrics and intervals from saved execution records. The experiment uses a zero cash budget and the configured Flash model as its hosted comparison. [Full reproduction](docs/REPRODUCE.md) · [Free GPU notebook](notebooks/Free_Phase03_Colab_Batch8_Resume.ipynb)
 
-The failure log records environment, export, and data-schema problems. The decision log explains evaluation choices. The current cheating analysis catalogs anticipated failure modes for future experiments. [Failures](docs/FAILURES.md) · [Decisions](docs/DECISIONS.md) · [Cheating analysis](docs/WHAT_THE_MODEL_LEARNED_TO_CHEAT.md)
+The failure log records environment, export, and data-schema problems. The decision log explains evaluation choices. The Phase 7 analysis audits saved TRAIN reward decisions and categorizes paired VAL gains and losses. [Failures](docs/FAILURES.md) · [Decisions](docs/DECISIONS.md) · [Cheating analysis](docs/WHAT_THE_MODEL_LEARNED_TO_CHEAT.md)
 
 Limitations include pending RL and hosted runs, possible benchmark contamination, SQLite-only execution, and a resource-limited comparator. The official dev data is reserved for the one-time final evaluation and its checksum and overlap checks. [Project status](results/project_status.json)
 

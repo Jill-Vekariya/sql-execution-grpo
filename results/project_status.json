@@ -6,7 +6,8 @@
     3,
     4,
     5,
-    6
+    6,
+    7
   ],
   "project": "Execution-rewarded text-to-SQL with GRPO",
   "model": {
@@ -91,7 +92,7 @@
     }
   },
   "data_audit": "results/data_audit.json",
-  "verified_through_phase": 6,
+  "verified_through_phase": 7,
   "phase5_validation": {
     "accuracy": 0.6723090277777778,
     "selected_checkpoint_step": 300,
@@ -5317,7 +5318,7 @@
   "scope_complete": false,
   "phase3_complete": true,
   "cash_budget_usd": 0,
-  "latest_progress_evidence": "results/phase6_base_grpo_verified_20261208.json",
+  "latest_progress_evidence": "results/phase7_reward_failure_audit_20261209.json",
   "baseline_import_evidence": "results/colab_import_20261118/import_manifest.json",
   "baseline_replay_evidence": "results/saved_baseline_check_with_data_20261119.json",
   "schema_integrity_evidence": "results/validation_schema_investigation_20261118.json",
@@ -5338,5 +5339,21 @@
     "train_databases": 24,
     "train_reference_execution_credit": 192
   },
-  "phase6_complete": true
+  "phase6_complete": true,
+  "phase7_complete": true,
+  "phase7": {
+    "status": "verified_saved_evidence_audit",
+    "train_rollouts": 2400,
+    "validation_questions_per_system": 2304,
+    "cash_cost_usd": 0,
+    "report": "docs/WHAT_THE_MODEL_LEARNED_TO_CHEAT.md",
+    "evidence": "results/phase7_reward_failure_audit_20261209.json",
+    "checks": {
+      "linux_tests_passed": 140,
+      "linux_test_failures": 0,
+      "test_dependencies_matched_lockfile": true,
+      "audit_replay_matches": true,
+      "audit_sha256": "5a9ec0f2a1db6dabe90e7f1401962fe224c236b6c359a9689802b6c445de1a43"
+    }
+  }
 }

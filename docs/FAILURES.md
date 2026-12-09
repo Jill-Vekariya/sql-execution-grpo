@@ -244,3 +244,18 @@ Selecting SQLite members by basename found duplicate names in the pinned
 Spider and BIRD archives. The preflight stopped before GPU submission.
 The full-run restore now requires the exact TRAIN-directory suffix and
 checks every restored file against the frozen audit.
+
+## Phase 7 diagnostic coverage
+
+The three saved VAL runs recorded a SQL error status without detailed
+SQLite diagnostic messages. Examples can be reviewed from the saved
+SQL strings, while the aggregate taxonomy keeps SQL errors together.
+Gold-execution availability varies between runs, so the report shows
+both the full paired result and the shared-gold sensitivity analysis.
+
+[Phase 7 analysis](WHAT_THE_MODEL_LEARNED_TO_CHEAT.md)
+
+The initial native-Windows test run hit platform-dependent SQLite
+resource controls and filesystem assumptions. The Ubuntu-24.04 WSL
+rerun passed all 140 tests with the locked test dependencies. Phase 7
+evidence replay also reproduced the saved audit byte for byte.

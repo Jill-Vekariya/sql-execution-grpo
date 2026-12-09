@@ -326,3 +326,14 @@ counts on VAL to choose between steps 150 and 300. Prefer the earlier
 checkpoint on a tie.
 
 [Phase 5 protocol](PHASE5_GRPO_FULL.md)
+
+## Phase 7 reward and error analysis
+
+Compare the selected Phase 5 checkpoint with SFT on matched frozen VAL
+IDs. Use Phase 6 versus Phase 5 to check the initialization ablation.
+Use all frozen examples for the primary comparison and report the
+shared-gold-success analysis separately. Treat recorded guard flags as
+evidence of withheld credit. Interpret the individual Spider cases
+against their frozen reference SQL and saved verifier outcomes.
+
+[Phase 7 analysis](WHAT_THE_MODEL_LEARNED_TO_CHEAT.md)
