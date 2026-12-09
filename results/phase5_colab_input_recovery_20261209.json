@@ -55,13 +55,27 @@
     "duplicate_prefetch": "Stopped after the complete alternate copy of the public TRAIN donor snapshot passed its frozen checksum",
     "status": "verifying_cached_snapshots_in_training_runner"
   },
+  "training_launch": {
+    "observed_at_utc_minute": "2026-12-09T18:07Z",
+    "status": "running_at_observation",
+    "candidate_train_questions": 480,
+    "accepted_train_questions": 447,
+    "excluded_train_questions": {"gold_timeout": 13, "prompt_token_budget": 20},
+    "logged_optimizer_steps": 4,
+    "planned_optimizer_steps": 300,
+    "scheduled_checkpoint_steps": [150, 300],
+    "first_logged_group_reward": 1.0299999713897705,
+    "first_logged_group_raw_execution": 1.0,
+    "new_grpo_checkpoints": 0,
+    "new_val_predictions": 0
+  },
   "tests": {
     "local_passed": 148,
     "local_failed": 0,
     "github_actions_run": "https://github.com/Jill-Vekariya/sql-execution-grpo/actions/runs/48359157726",
     "github_actions_conclusion": "success"
   },
-  "training_status": "queued_at_observation",
+  "preflight_training_status": "queued_at_initial_observation",
   "new_grpo_checkpoints": 0,
   "new_val_predictions": 0
 }

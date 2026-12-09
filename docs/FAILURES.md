@@ -317,5 +317,7 @@ Two launch attempts stopped during setup. The first used a mistyped expected
 manifest digest. The second assumed an `origin` remote was configured. The
 recovery read the digest from the saved Phase 5 receipt, verified all eight
 archive files, and fetched the exact runner commit by repository URL.
+The runner later verified the full cache and logged seed 43 optimizer steps
+under the frozen configuration. The setup failures stopped before training.
 
 [Input recovery receipt](../results/phase5_colab_input_recovery_20261209.json)
