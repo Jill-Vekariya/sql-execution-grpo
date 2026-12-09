@@ -42,6 +42,8 @@ def main():
     parser.add_argument("trial", choices=TRIALS)
     parser.add_argument("--inputs", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--work-dir", type=Path,
+                        help="Reuse cached TRAIN or VAL databases after checksum verification")
     parser.add_argument("--training-manifest", type=Path)
     parser.add_argument("--free-runtime-confirmed", action="store_true",
                         help="Confirm the Colab session shows zero compute units and a free T4")
@@ -53,7 +55,11 @@ def main():
 
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=False)
-    work = Path(tempfile.mkdtemp(prefix=f"sqlrl-{args.trial}-{args.stage}-"))
+    if args.work_dir is None:
+        work = Path(tempfile.mkdtemp(prefix=f"sqlrl-{args.trial}-{args.stage}-"))
+    else:
+        work = args.work_dir.resolve()
+        work.mkdir(parents=True, exist_ok=True)
     base_config = read_json(CONFIG)
     config = {**base_config, **TRIALS[args.trial],
               "profile": f"colab_free_t4_grpo_{args.trial}"}
