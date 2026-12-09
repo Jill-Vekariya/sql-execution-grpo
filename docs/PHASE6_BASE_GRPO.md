@@ -16,3 +16,17 @@ also use the two matched checkpoints to show results at equal step budgets.
 
 The experiment uses one visible Kaggle free-tier Tesla T4 per job. Cash
 cost is USD 0. The final test set remains sealed for Phase 9.
+
+## Verified results
+
+Base-initialized GRPO selected step 300. SFT-initialized GRPO selected step 300. The paired intervals use a 95% database-cluster bootstrap.
+
+| Comparison on 2,304 VAL questions | SFT initialization correct | Base initialization correct | Base minus SFT, pp [95% CI] | Base wins / losses / ties |
+| --- | ---: | ---: | ---: | ---: |
+| Step 150 | 1,547 | 1,493 | -2.34 [-4.24, -0.77] | 180 / 234 / 1890 |
+| Step 300 | 1,549 | 1,496 | -2.30 [-4.39, -0.44] | 181 / 234 / 1889 |
+| Selected checkpoints | 1,549 | 1,496 | -2.30 [-4.39, -0.44] | 181 / 234 / 1889 |
+
+Phase 6 recorded 2.0336 training GPU-hours and 2.3316 VAL generation GPU-hours. Cash cost was USD 0. The final test set remains sealed.
+
+[Verified receipt](../results\phase6_base_grpo_verified_20261208.json) · [Per-step metrics](../results\phase6_base_grpo_steps_20261208.jsonl)
