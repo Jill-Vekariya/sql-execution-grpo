@@ -67,3 +67,16 @@ def test_mismatched_source_snapshot_fails_closed(downloader):
     module.STATE.write_text('{"etag":"changed","size":1024}')
     with pytest.raises(IOError,match="changed"):
         module.main()
+
+
+def test_buffered_archive_range_reads_keep_exact_byte_offsets(downloader):
+    _, data = downloader
+    spec = importlib.util.spec_from_file_location("range_fixture", MODULE_PATH.with_name("fetch_train.py"))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    with io.BufferedReader(module.RangeReader("https://example.test/train.zip"), buffer_size=64) as reader:
+        assert reader.read(15) == data[:15]
+        assert reader.seek(50) == 50
+        assert reader.read(40) == data[50:90]
+        assert reader.seek(-7, io.SEEK_END) == len(data) - 7
+        assert reader.read() == data[-7:]

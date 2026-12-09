@@ -46,6 +46,10 @@ checkpoint that was lost to a disconnect is accounted for separately when
 measurable. A restored GPU run still needs its own training receipt and full
 VAL evaluation.
 
+The runner uses buffered HTTP byte ranges for the pinned BIRD official-TRAIN
+database archive to reduce requests for large members. It verifies each
+restored SQLite file against the original data audit checksum.
+
 [Checkpoint recovery test receipt](../results/phase5_checkpoint_recovery_tests_20261209.json)
 
 On 9 December 2026, Kaggle showed 51 minutes of GPU quota. The Colab

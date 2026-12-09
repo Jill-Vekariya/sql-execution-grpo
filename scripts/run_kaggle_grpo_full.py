@@ -1,5 +1,6 @@
 """Run the frozen Phase 5 TRAIN job or the separate full-VAL checkpoint selection."""
 import argparse
+import io
 import json
 import os
 from pathlib import Path
@@ -38,7 +39,11 @@ def restore_databases(config, rows, root):
             raise ValueError(f"Cohort has no {dataset} databases")
         targets = {name: root / dataset / name / (name + ".sqlite") for name in ids}
         hashes = {name: audit[dataset]["database_sha256"][name] for name in ids}
-        with zipfile.ZipFile(RangeReader(config[f"{dataset}_archive_url"])) as archive:
+        source = RangeReader(config[f"{dataset}_archive_url"])
+        # The pinned BIRD ZIP contains only official TRAIN databases. Buffer
+        # that archive to reduce HTTP requests while inflating large members.
+        stream = io.BufferedReader(source, buffer_size=32 * 1024**2) if dataset == "bird" else source
+        with stream, zipfile.ZipFile(stream) as archive:
             extract(archive, targets, hashes,
                     member_matches=lambda member, name: training_archive_member(dataset, member, name))
         verified[dataset] = hashes

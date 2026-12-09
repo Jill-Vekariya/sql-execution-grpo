@@ -38,5 +38,20 @@
   "unit_test_evidence": [
     "Checksum-matched fixture restores the complete step 150 checkpoint and original log prefix.",
     "A receipt with a valid file hash and one missing optimizer log record is rejected before creating output."
-  ]
+  ],
+  "buffered_bird_restore_followup": {
+    "local_tests_passed": 151,
+    "local_tests_failed": 0,
+    "buffer_bytes": 33554432,
+    "unit_test_evidence": "A mocked HTTP range source returns the exact requested data across forward and end-relative seeks under buffering",
+    "live_prefetch_check": "The checksum-verified BIRD donor snapshot was restored using the same buffer size from the pinned official-TRAIN mirror in the active Colab session"
+  },
+  "training_health_observation": {
+    "trial": "seed-43",
+    "logged_optimizer_steps": 57,
+    "sequential_steps_verified": true,
+    "rows_with_missing_or_nonfinite_required_metrics": 0,
+    "checkpoint_packager_running": true,
+    "drive_mount_active": false
+  }
 }

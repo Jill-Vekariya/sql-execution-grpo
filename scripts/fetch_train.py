@@ -57,6 +57,11 @@ class RangeReader(io.RawIOBase):
         self.position += len(value)
         return value
 
+    def readinto(self, buffer):
+        data = self.read(len(buffer))
+        buffer[:len(data)] = data
+        return len(data)
+
 
 def fetch(dataset, database_budget_mb):
     root = Path("data/raw") / dataset
