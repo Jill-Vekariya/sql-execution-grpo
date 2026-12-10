@@ -1,0 +1,71 @@
+{
+  "phase": 9,
+  "freeze_tag": "phase9-three-system-freeze-20261210",
+  "cash_budget_usd": 0,
+  "generation": {
+    "model": "Qwen/Qwen3-4B-Instruct-2507",
+    "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+    "backend": "transformers",
+    "seed": 42,
+    "max_prompt_tokens": 4096,
+    "max_new_tokens": 512,
+    "few_shot": 0,
+    "gpu_price_usd_per_hour": 0,
+    "profile_id": "student_free_nf4_fp16_batch8_v2",
+    "precision": "fp16",
+    "quantization": "nf4",
+    "generation_batch_size": 8
+  },
+  "systems": {
+    "base": null,
+    "sft": {
+      "manifest": "phase3_output_manifest.json",
+      "manifest_sha256": "05f7d76c5f2b2b2802836fed26a39fda0a0be583a64c86de7ad88a572844747f",
+      "directory": "run/sft/adapter",
+      "weights_sha256": "49ce8740f4ce5490edaffeec4b517c361497fafcd0ae0c9e9d722bdfccbdff72",
+      "config_sha256": "24672bfe83a6f8c21eeb0e5214f884ec57d2d8d9c7a88411cc540b9264d6f8b6",
+      "step": 807
+    },
+    "grpo": {
+      "manifest": "phase5_full_training_manifest.json",
+      "manifest_sha256": "6a91a9eb9528e37cc6ab951f77accd28945d657fc301c40d38feb44d22fdabaf",
+      "directory": "run/checkpoints/checkpoint-300",
+      "weights_sha256": "a79a290ddcca1dd42eea81d7963a76ae17ba0d596475ac43836e9f6187c8140b",
+      "config_sha256": "60a98224ba8ca1532f8762373519a6d3a4136d701bc232a1eeca30a040fed892",
+      "step": 300,
+      "training_seed": 42,
+      "val_correct": 1549,
+      "val_n": 2304
+    }
+  },
+  "sources": {
+    "spider": {
+      "url": "https://drive.usercontent.google.com/download?id=1403EGqzIDoHMdQF4c9Bkyl7dZLZ5Wt6J&export=download&confirm=t",
+      "questions": 1034,
+      "databases": 20,
+      "archive_bytes": 205800266
+    },
+    "bird": {
+      "url": "https://bird-bench.oss-cn-beijing.aliyuncs.com/dev.zip",
+      "questions": 1534,
+      "databases": 11,
+      "archive_bytes": 346207293,
+      "etag": "\"04B4AF221C9186361F09B16ABFD917EC\""
+    }
+  },
+  "bootstrap": {
+    "seed": 42,
+    "samples": 2000
+  },
+  "executor": {
+    "timeout_s": 3,
+    "max_rows": 10000,
+    "memory_mb": 256,
+    "max_sql_chars": 20000,
+    "max_result_bytes": 2000000
+  },
+  "frontier": "out_of_scope_by_user_approval",
+  "reference_run_selection": "Highest full VAL correct count among completed GRPO checkpoints at freeze. Earlier checkpoint wins ties.",
+  "duplicate_policy": "Remove only FINAL questions whose normalized question hash occurs in frozen TRAIN or VAL. Report the removed IDs.",
+  "gold_failure_policy": "Count gold execution failures as incorrect for all systems in the primary metric. Report a shared executable-gold sensitivity."
+}

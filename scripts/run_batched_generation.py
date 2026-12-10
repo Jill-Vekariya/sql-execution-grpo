@@ -30,14 +30,6 @@ def trim_eos(tokens, eos_ids):
 
 
 def generate(config, directory, *, resume=False):
-    if config.get("backend") != "transformers" or not shutil.which("nvidia-smi"):
-        raise RuntimeError("This batched profile requires a confirmed local NVIDIA GPU")
-    import torch
-    from transformers import AutoModelForCausalLM, AutoTokenizer
-    from sqlrl.model_loading import model_kwargs
-    if not torch.cuda.is_available() or not config.get("revision"):
-        raise RuntimeError("A CUDA GPU and pinned model revision are required")
-    batch_size = batch_size_from_config(config)
     rows = load_records(config["data"], expected_split="val")
     if len(rows) != 2304 or any(not r.get("schema") for r in rows):
         raise RuntimeError("The full frozen validation set and schemas are required")
@@ -49,6 +41,19 @@ def generate(config, directory, *, resume=False):
         if {(r["dataset"],r["db_id"]) for r in rows} & {(r["dataset"],r["db_id"]) for r in train}:
             raise ValueError("Few-shot training databases overlap validation")
         examples = select_examples(train,config["few_shot"],config["seed"])
+    generate_rows(config, directory, rows, examples, resume=resume)
+
+
+def generate_rows(config, directory, rows, examples=(), *, resume=False):
+    """Generate on rows prevalidated by the calling entry point."""
+    if config.get("backend") != "transformers" or not shutil.which("nvidia-smi"):
+        raise RuntimeError("This batched profile requires a confirmed local NVIDIA GPU")
+    import torch
+    from transformers import AutoModelForCausalLM, AutoTokenizer
+    from sqlrl.model_loading import model_kwargs
+    if not torch.cuda.is_available() or not config.get("revision"):
+        raise RuntimeError("A CUDA GPU and pinned model revision are required")
+    batch_size = batch_size_from_config(config)
     write_json(directory/"few_shot_ids.json",[r["id"] for r in examples])
     outputs = []
     if resume and (directory/"predictions.jsonl").exists():

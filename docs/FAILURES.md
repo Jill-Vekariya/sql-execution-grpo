@@ -404,3 +404,10 @@ original limits within the same 24-case sample. The frozen benchmark
 score and hosted prediction count are recorded in the readiness receipt.
 
 [Readiness review](PHASE0_8_READINESS.md)
+
+## Phase 9 free GPU preflight on 10 December 2026
+
+Colab declined the T4 connection due to usage limits. Kaggle showed
+52 minutes available. This falls below the estimated generation time for
+the three-system comparison. No final data was opened and the GPU run
+has not started. [Preflight receipt](../results/phase9_preflight_20261210.json)

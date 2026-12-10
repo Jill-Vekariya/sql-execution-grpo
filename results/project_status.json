@@ -5379,6 +5379,11 @@
   },
   "phase9_readiness": {
     "ready": false,
-    "evidence": "results/phase0_8_readiness_20261210.json"
+    "evidence": "results/phase0_8_readiness_20261210.json",
+    "three_system_scope_approved": true,
+    "freeze_tag": "phase9-three-system-freeze-20261210",
+    "preflight": "results/phase9_preflight_20261210.json",
+    "final_test_accessed": false,
+    "remaining_blocker": "Free T4 quota for the three-system run"
   }
 }

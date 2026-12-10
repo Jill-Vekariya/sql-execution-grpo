@@ -1,0 +1,53 @@
+{
+  "phase": 9,
+  "date_ist": "2026-12-10",
+  "status": "preflight_complete_gpu_unavailable",
+  "approved_systems": [
+    "base",
+    "sft",
+    "grpo"
+  ],
+  "final_test_accessed": false,
+  "final_generation_started": false,
+  "cash_cost_usd": 0,
+  "freeze_tag": "phase9-three-system-freeze-20261210",
+  "config_sha256": "610746b8926f1e19e4808ed916219958ed7bd9d1c34b2edc1cafa445939f0d9a",
+  "lock_sha256": "c2b422f599d3355e2821d06a5984f10b64acda59a2c206636200f9ae320878ce",
+  "adapter_config_and_weights_verified_on_desktop": true,
+  "desktop_cuda_available": false,
+  "cpu_tests": {
+    "passed": 159,
+    "python": "3.12.16",
+    "sqlite": "3.53.1",
+    "new_synthetic_cases": 6,
+    "train_val_manifest_rows": 16371,
+    "verified_train_val_databases": 209
+  },
+  "colab_free_t4": {
+    "allocated": false,
+    "provider_message": "You cannot currently connect to a GPU due to usage limits in Colab."
+  },
+  "kaggle_free_t4": {
+    "used_minutes": 1748,
+    "total_minutes": 1800,
+    "remaining_minutes": 52,
+    "displayed_reset_at_ist": "2026-12-12T05:30:00+05:30"
+  },
+  "generation_capacity_estimate": {
+    "val_questions_per_system": 2304,
+    "upstream_final_questions": 2568,
+    "val_generation_wall_hours": {
+      "base": 0.9466,
+      "sft": 1.237849851086667,
+      "grpo": 1.122639353685278
+    },
+    "combined_extrapolated_t4_hours": 3.6860265094853966,
+    "excludes": [
+      "runtime setup",
+      "SQL verification",
+      "official archive intake"
+    ],
+    "estimate_only": true
+  },
+  "official_archive_public_head_metadata_checked": true
+}

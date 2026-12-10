@@ -460,3 +460,12 @@ approval before final intake. Treat the Saturday GPU follow-ups as a
 separate work item as requested.
 
 [Readiness review](PHASE0_8_READINESS.md)
+
+## Phase 9 freeze on 10 December 2026
+
+The approved scope is the base model, the verified step-807 SFT adapter,
+and Phase 5 seed 42 at its preselected step 300. All three share the same
+generation profile and final split. The source revision, checkpoint
+digests, evaluation rules, and bootstrap are frozen before final intake.
+A shared gold execution gives all three systems the same gold-failure
+denominator. [Phase 9 protocol](PHASE9_FINAL.md)
