@@ -1,0 +1,57 @@
+{
+  "phase": 5,
+  "kind": "checkpoint_recovery_verification",
+  "date_ist": "2026-12-09",
+  "checkpoint_step": 150,
+  "local_tests_passed": 150,
+  "local_tests_failed": 0,
+  "github_actions": {
+    "source_commit": "7fc43a8aa35d6d192ff4c17ae8a19286ed193031",
+    "url": "https://github.com/Jill-Vekariya/sql-execution-grpo/actions/runs/48372489126",
+    "conclusion": "success"
+  },
+  "artifact_transfer_preflight": {
+    "file_scope": "Published experiment config only",
+    "file_context_menu": "no_download_event",
+    "standard_colab_files_download": "no_download_event",
+    "authenticated_colab_kernel_proxy": "blank_frame",
+    "private_drive_checkpoint_backup": {
+      "authorized_scope": "Save the step 150 checkpoint and its checksum to the owner's private My Drive",
+      "status": "automatic_review_rejected_google_consent",
+      "reason": "The Google Drive for desktop consent screen requested additional access to Photos, contacts, messages, and other Google account data outside the approved Drive scope",
+      "authorization_dialog_cancelled": true,
+      "checkpoint_uploaded": false
+    }
+  },
+  "new_gpu_resume_executed": false,
+  "final_test_accessed": false,
+  "verified_upstream": [
+    {
+      "source": "https://github.com/huggingface/transformers/blob/v5.19.0/src/transformers/trainer.py",
+      "observation": "The pinned trainer accepts resume_from_checkpoint and restores optimizer, scheduler, AMP scaler and random state from saved state files."
+    },
+    {
+      "source": "https://github.com/huggingface/trl/blob/v1.17.1/trl/trainer/grpo_trainer.py",
+      "observation": "The pinned GRPO implementation caches slices of a generation group. Recovery is restricted to an optimizer boundary with one generation group per optimizer step."
+    }
+  ],
+  "unit_test_evidence": [
+    "Checksum-matched fixture restores the complete step 150 checkpoint and original log prefix.",
+    "A receipt with a valid file hash and one missing optimizer log record is rejected before creating output."
+  ],
+  "buffered_bird_restore_followup": {
+    "local_tests_passed": 151,
+    "local_tests_failed": 0,
+    "buffer_bytes": 33554432,
+    "unit_test_evidence": "A mocked HTTP range source returns the exact requested data across forward and end-relative seeks under buffering",
+    "live_prefetch_check": "The checksum-verified BIRD donor snapshot was restored using the same buffer size from the pinned official-TRAIN mirror in the active Colab session"
+  },
+  "training_health_observation": {
+    "trial": "seed-43",
+    "logged_optimizer_steps": 57,
+    "sequential_steps_verified": true,
+    "rows_with_missing_or_nonfinite_required_metrics": 0,
+    "checkpoint_packager_running": true,
+    "drive_mount_active": false
+  }
+}

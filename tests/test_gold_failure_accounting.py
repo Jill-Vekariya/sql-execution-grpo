@@ -5,6 +5,7 @@ from pathlib import Path
 import runpy
 
 import pytest
+from sqlrl.executor import Limits
 
 ROOT = Path(__file__).resolve().parents[1]
 summarize = runpy.run_path(str(ROOT / "scripts/summarize_gold_failures.py"))["summarize"]
@@ -41,3 +42,29 @@ def test_relabelled_failure_is_rejected(saved_evidence):
     changed["cases"][0]["status"] = "ok"
     with pytest.raises(ValueError, match="differs from primary"):
         summarize(audit, queries, changed)
+
+
+def test_resource_replay_retains_primary_status(db, monkeypatch):
+    monkeypatch.syspath_prepend(str(ROOT / "scripts"))
+    from recheck_gold_failures import replay_case
+
+    case = {
+        "id": "synthetic:0", "dataset": "synthetic", "db_id": "people", "split": "train",
+        "status": "row_limit", "gold_sql": "SELECT name FROM people",
+    }
+    result = replay_case(case, db, Limits(max_rows=1), Limits(max_rows=10))
+    assert result["status"] == "row_limit"
+    assert result["resource_probe"] == {"status": "ok", "error": None, "rows": 3}
+
+
+def test_resource_replay_skips_sql_errors(db, monkeypatch):
+    monkeypatch.syspath_prepend(str(ROOT / "scripts"))
+    from recheck_gold_failures import replay_case
+
+    case = {
+        "id": "synthetic:1", "dataset": "synthetic", "db_id": "people", "split": "train",
+        "status": "sql_error", "gold_sql": "SELECT missing_column FROM people",
+    }
+    result = replay_case(case, db, Limits(), Limits(max_rows=100_000))
+    assert result["status"] == "sql_error"
+    assert "resource_probe" not in result

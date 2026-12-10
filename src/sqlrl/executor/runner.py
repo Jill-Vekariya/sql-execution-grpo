@@ -26,6 +26,7 @@ class QueryResult:
     columns: int = 0
     elapsed_s: float = 0.0
     error: str | None = None
+    reads_table: bool = False
 
 
 def parse_query(sql):

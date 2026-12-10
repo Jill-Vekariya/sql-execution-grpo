@@ -1,4 +1,4 @@
-# Reproduce Phases 0–3
+# Reproduce the experiments
 
 Run under Linux with Python 3.12 and uv 0.13.7. WSL2 works for CPU verifier tests.
 The core/test/data extras do not install the large training/generation stack.
@@ -46,7 +46,7 @@ unset model and zero budget.
 
 vLLM 0.32.0 is locked as an optional generation extra. A separately hosted vLLM
 endpoint can be used with the HTTP generator after explicitly configuring it.
-Colocated vLLM/GRPO GPU operation is deferred to Phase 5 and is not claimed tested.
+The verified Phase 5 reference uses Transformers generation on a Tesla T4.
 
 The independent CPU API integration uses a random tiny Qwen3 fixture, two LoRA
 optimizer steps and adapter saving. It produces no benchmark accuracy:
@@ -60,7 +60,23 @@ uv pip sync --python /tmp/sqlrl-cpu-smoke/bin/python requirements-cpu-smoke.lock
 The CPU-specific Torch build has its own hash-pinned lockfile; it does not replace
 the GPU experiment environment. Existing smoke-result directories are preserved.
 
-Gold-audit errors are not silently corrected. Preserve original labels and
-record proposed corrections separately. No final-set command exists in this
-phase's code. Phase 9 requires a frozen checkpoint, immutable manifest, tag and
-a dedicated single-use evaluation implementation.
+Preserve original gold labels and record proposed corrections in the failure
+log. Official dev access follows the tagged, single-use [Phase 9 protocol](PHASE9_FINAL.md).
+
+## Verify saved Phase 9 results on CPU
+
+Once the private one-time GPU job has finished, download its completed
+run directory through the existing Kaggle notebook. From the repository
+root, verify the saved bundle and build the report:
+
+```bash
+uv run --no-sync python scripts/verify_saved_final.py --run /path/to/sqlrl_phase9_final --output results/phase9_verified.json
+uv run --no-sync python scripts/build_report.py
+```
+
+The first command checks the frozen commit, manifest, prediction and score
+checksums and replays aggregation and paired bootstrap from saved rows. It
+uses no GPU, model endpoint, database connection, or source split download.
+Keep raw outputs private. The new receipt contains aggregate metrics and
+links them to the saved run by digest. If the final job fails, preserve
+the partial output and receipt from that attempt. See the [Phase 9 protocol](PHASE9_FINAL.md).

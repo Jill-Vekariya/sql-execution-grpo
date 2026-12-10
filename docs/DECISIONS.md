@@ -264,6 +264,12 @@ annotation review and would change the comparison with the existing baseline.
 The [replay evidence](../results/gold_recheck_20261129.json) records coverage and the checksums
 used for the replays.
 
+The 9 December replay uses the original limits on every available case and
+applies the pre-existing, bounded diagnostic limits to cases originally flagged
+for resource use. Both outcomes enter the replay receipt. The primary audit
+continues to use the original query outcomes and frozen denominator.
+[Paired replay receipt](../results/phase1_gold_diagnostic_closeout_20261209.json)
+
 ## Phase 2 validation reporting (2026-11-29)
 
 Record paired database-bootstrap comparisons on the frozen VAL questions.
@@ -271,6 +277,13 @@ The Spider difficulty breakdown uses the pinned official hardness rules on
 the original parsed SQL. BIRD VAL difficulty stays unknown because the
 original BIRD TRAIN annotations lack difficulty labels. Publish aggregate
 metrics and retain the full evidence separately. [Aggregate results](../results/phase2_val_aggregates_20261129.json)
+
+The 9 December hosted recheck uses the same Gemini alias, system message,
+VAL prompt and generation settings. It sends the first request and one retry
+on the confirmed Free project. An offline check verifies ordered prompt
+fingerprints against the archived Qwen zero-shot messages. The hosted VAL
+score requires all 2,304 predictions.
+[Hosted recheck receipt](../results/phase2_gemini_val_recheck_20261209.json)
 
 ## Phase 3 Tesla T4 precision (2026-11-29)
 
@@ -289,3 +302,179 @@ newest checksum-verified external trainer state. Publish metrics, checksums,
 and recovery instructions. Store raw recovery weights and optimizer state
 with the desktop recovery bundle.
 [Run verification](../results/phase03_verification_20261205.json)
+
+## Phase 3 validation recovery (2026-12-06 IST)
+
+Use the verified final-epoch adapter from the private Kaggle version 4 output
+for validation. GPU generation reads only the frozen prompts and the adapter.
+SQLite execution uses the 31 local checksum-pinned validation databases.
+Record the same prompt, model revision, NF4/FP16 inference, batch size and seed
+as the preregistered profile. Keep the output predictions and adapter private.
+
+[Verified training receipt](../results/phase3_kaggle_v4_training_verified.json)
+
+## Phase 4 frozen reward
+
+The robust execution reward distinguishes raw result agreement from adjusted credit. Exact reference queries keep credit on empty results. Other empty matches and altered outer row caps require an alternate with the relevant evidence. The Phase 5 smoke run will log every reward component.
+
+[Phase 4 design](PHASE4_REWARD.md) · [Validation receipt](../results/phase4_reward_validation_20261207.json)
+
+## Phase 4 reward hardening
+
+Use SQLite's authorizer to record table reads while retaining the existing
+authorization rules. Withhold robust execution credit from table-free
+or constant-projection answers that match table-backed references on one
+snapshot. Apply the same counterfactual witness requirement to removed,
+added and changed outer row caps. Keep execution accuracy and all reward
+weights fixed.
+
+[Reward hardening receipt](../results/phase4_reward_hardening_20261207.json)
+
+## Phase 4 TRAIN-derived alternate snapshots
+
+Use checksum-verified project TRAIN sources and deterministic row subsets
+with identical SQLite schemas. A cardinality change can leave a finite cap
+inactive on every supplied subset. The scorer for new counterfactual checks
+requires matching effective outer caps and recognizes documented no-op
+integer literals. The existing scorer stays pinned for the completed GRPO
+experiments and their matched follow-ups.
+[Paired reward audit](../results/phase4_train_counterfactuals_20261209.json)
+
+## Phase 5 free-tier budget and selection
+
+Use one seed and 300 optimizer steps so training and two full VAL runs
+fit the free-tier compute plan. Sample across the frozen TRAIN corpus used
+by SFT and publish any prompt or executor exclusions. Use exact execution
+counts on VAL to choose between steps 150 and 300. Prefer the earlier
+checkpoint on a tie.
+
+[Phase 5 protocol](PHASE5_GRPO_FULL.md)
+
+## Phase 7 reward and error analysis
+
+Compare the selected Phase 5 checkpoint with SFT on matched frozen VAL
+IDs. Use Phase 6 versus Phase 5 to check the initialization ablation.
+Use all frozen examples for the primary comparison and report the
+shared-gold-success analysis separately. Treat recorded guard flags as
+evidence of withheld credit. Interpret the individual Spider cases
+against their frozen reference SQL and saved verifier outcomes.
+
+[Phase 7 analysis](WHAT_THE_MODEL_LEARNED_TO_CHEAT.md)
+
+## Phase 8 cost scope
+
+Use observed cash in USD and measured GPU-hours from the verified
+receipts. Expose the prerequisite SFT TRAIN hours in the Phase 5 pipeline
+cost and count shared GRPO training once in the run totals. Divide
+recorded inference cash by the VAL workload for the per-1,000 figure.
+Derive amortized generation time from checksum-verified batches, each
+counted once. Preserve unknown cash fields for the prompting runs and
+pending metrics for the hosted comparator.
+
+[Phase 8 report](PHASE8_COST_EFFICIENCY.md)
+
+- The GRPO follow-up runner keeps the reference hardware class and frozen data.
+  The reward ablation leaves the hard output limit and the timeout penalty in
+  place. The KL ablation changes only beta. See [GRPO follow-up runs](GRPO_FOLLOWUPS.md).
+
+## Phase 5 follow-up runtime on 9 December 2026
+
+Use a free Colab Tesla T4 for seed 43. Fetch the pinned model and prefetch public
+TRAIN databases while the verified private inputs transfer. Reuse prefetched
+databases through the runner's work directory and check every digest again.
+Keep the Phase 5 reward, sampling procedure and checkpoint selection rule.
+Changing the run seed changes sampled questions and their rollout draws.
+
+[Input recovery receipt](../results/phase5_colab_input_recovery_20261209.json)
+
+## Phase 5 generation backend for additional seeds
+
+Keep Transformers rollout generation for the matched seed comparisons.
+The vLLM 0.32.0 documentation lists T4 support and requires a separate
+plugin for BitsAndBytes. A Qwen NF4 LoRA smoke run is still needed to
+establish whether the vLLM stack fits and runs on the free T4.
+
+[Backend documentation check](../results/phase5_vllm_documentation_check_20261209.json)
+
+## Phase 5 evidence after the seed 43 interruption
+
+Use seed 42 as the only completed GRPO seed with VAL evidence. Track the
+seed 43 run as interrupted and keep its experiment outputs out of the
+checkpoint comparison. The last verified checkpoint was kept in Colab
+at the user's request and is unavailable for resume. A new seed 43 run
+requires a free GPU allocation and the same verified TRAIN and VAL inputs.
+
+[Free GPU interruption receipt](../results/phase5_seed43_colab_quota_20261210.json)
+
+## Phase 6 ablations under the free GPU budget
+
+Use the matched base-initialization run as the completed Phase 6 ablation.
+Compare the full frozen VAL split at both checkpoints and record the
+shared gold-success subset as a sensitivity check. The reference and
+candidate use equal optimizer-step and rollout budgets. Report measured
+GPU-hours for each run. Defer the reward and KL trials until free capacity
+can support the same protocol, starting with the reward trial.
+
+[Phase 6 report](PHASE6_BASE_GRPO.md) · [Closeout receipt](../results/phase6_ablations_closeout_20261210.json)
+
+## Phase 7 duplicate-row counterfactual
+
+Screen all saved maximum-reward TRAIN rollouts for statement-level
+`DISTINCT`, outer ordering and effective row-cap changes. Treat the counts
+as a description of SQL structure. For the reviewed carrier query, add
+one device with a new primary key and an existing carrier to a temporary
+copy of the checksum-verified TRAIN snapshot. This isolates repeated
+carrier values under the released schema. Report the alternate score
+alongside the historical reward and keep the paired VAL verdicts tied to
+their original receipts.
+
+[Phase 7 analysis](WHAT_THE_MODEL_LEARNED_TO_CHEAT.md) · [TRAIN evidence](../results/phase7_train_shortcuts_20261210.json)
+
+## Free GPU allocation for the remaining ablations
+
+Use the existing Kaggle free T4 allowance for the next matched ablation.
+The 10 December quota check showed 52 minutes available and a scheduled
+reset on 12 December at 05:30 IST. The reference training stage used
+1.94 GPU-hours. Start the reward ablation after a sufficient allocation is
+visible and keep the existing matched TRAIN and VAL protocol.
+
+[Quota receipt](../results/grpo_followup_free_gpu_quota_20261210.json) · [Kaggle follow-up workflow](GRPO_FOLLOWUPS.md)
+
+## Phase 8 incremental cost and hosted price scenarios
+
+Report additional GRPO TRAIN GPU-hours against the paired VAL gain over
+SFT and retain the interval for that gain. Count the interrupted seed 43
+log span as a separate lower bound. For Gemini, use the published
+Standard rates and observed Qwen token counts on matching prompts to
+illustrate cost sensitivity to output length. Preserve unmeasured Gemini
+fields for accuracy, latency and inference cash.
+
+[Phase 8 report](PHASE8_COST_EFFICIENCY.md) · [Closeout results](../results/phase8_closeout_20261210.json)
+
+## Phase 9 readiness after the Phases 0–8 review
+
+Use the original four-system comparison and frozen gold results as the
+readiness criteria. The gold-execution target and hosted VAL comparison
+remain open under the USD 0 budget. Any change to those criteria requires
+approval before final intake. Treat the Saturday GPU follow-ups as a
+separate work item as requested.
+
+[Readiness review](PHASE0_8_READINESS.md)
+
+## Phase 9 freeze on 10 December 2026
+
+The approved scope is the base model, the verified step-807 SFT adapter,
+and Phase 5 seed 42 at its preselected step 300. All three share the same
+generation profile and final split. The source revision, checkpoint
+digests, evaluation rules, and bootstrap are frozen before final intake.
+A shared gold execution gives all three systems the same gold-failure
+denominator. [Phase 9 protocol](PHASE9_FINAL.md)
+
+## CPU-only packaging on 10 December 2026
+
+The README is generated from archived results. Final scores appear when
+the one-time final bundle passes the CPU verifier. The verifier reads
+saved scores and prediction logs, then recomputes the aggregates and
+paired intervals. Generation and SQL evaluation use the tagged protocol.
+The model card identifies the exact private artifact and the
+available VAL evidence while publication is pending.

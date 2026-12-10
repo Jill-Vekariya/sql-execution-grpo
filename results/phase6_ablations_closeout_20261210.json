@@ -1,0 +1,63 @@
+{
+  "phase": 6,
+  "date_ist": "2026-12-10",
+  "status": "budget_limited_closeout",
+  "cash_budget_usd": 0,
+  "additional_cash_cost_usd": 0,
+  "new_gpu_runs_started": 0,
+  "final_test_accessed": false,
+  "verification": {
+    "verifier": "scripts/verify_phase6_base_grpo.py",
+    "reference_receipt": "results/phase6_base_grpo_verified_20261208.json",
+    "receipt_reproduced_after_newline_normalization": true,
+    "receipt_sha256_normalized_lf": "29bb9e4913070acb1385482918cfaf61284611701140388e67ca3951b70f62e5",
+    "train_and_val_artifacts_verified": true,
+    "optimizer_step_log_rows_verified": 300,
+    "planned_ablation_config_diffs_verified": true,
+    "pytest_passed": 151
+  },
+  "gpu_availability": {
+    "colab_reconnect_receipt": "results/phase5_seed43_colab_quota_20261210.json",
+    "colab_free_gpu_allocated": false,
+    "kaggle_last_numeric_quota_date_ist": "2026-12-09",
+    "kaggle_last_numeric_quota_minutes": 51,
+    "kaggle_low_quota_warning_observed": true,
+    "kaggle_quota_source": "docs/GRPO_FOLLOWUPS.md",
+    "desktop_gpu": "Intel Iris Xe Graphics",
+    "matched_reference_run_receipt": "results/phase5_grpo_full_verified_20261207.json",
+    "matched_reference_training_gpu_hours": 1.9352415002655556,
+    "matched_reference_val_generation_gpu_hours": 2.280803507132778
+  },
+  "trials": [
+    {
+      "priority": 1,
+      "trial": "base_vs_sft_initialization",
+      "status": "verified",
+      "seed": 42,
+      "optimizer_steps": 300,
+      "generations_per_step": 4,
+      "selected_step_both_models": 300,
+      "val_questions": 2304,
+      "base_correct": 1496,
+      "sft_correct": 1549,
+      "base_minus_sft_paired_delta": -0.023003472222222224,
+      "base_minus_sft_paired_ci95": [-0.04385680499725488, -0.004355094729690891],
+      "base_wins_losses_ties": [181, 234, 1889]
+    },
+    {
+      "priority": 2,
+      "trial": "without-valid-and-length",
+      "status": "setup_observed_training_unverified",
+      "setup_receipt": "results/grpo_followup_colab_launch_20261209.json",
+      "validated_checkpoint": null,
+      "val_accuracy": null
+    },
+    {
+      "priority": 3,
+      "trial": "lower-kl",
+      "status": "deferred_for_free_gpu_capacity",
+      "validated_checkpoint": null,
+      "val_accuracy": null
+    }
+  ]
+}

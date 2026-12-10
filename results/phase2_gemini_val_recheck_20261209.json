@@ -1,0 +1,79 @@
+{
+  "phase": 2,
+  "observed_date_ist": "2026-12-09",
+  "model": "gemini-3.8-flash",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",
+  "runtime": "existing private Colab notebook, free CPU",
+  "configured_budget_usd": 0,
+  "cash_spent_usd": 0,
+  "billing_account_linked": false,
+  "tier": "Free",
+  "quota": {
+    "requests_per_minute": 5,
+    "input_tokens_per_minute": 250000,
+    "requests_per_day": 20,
+    "requests_per_example": 1,
+    "minimum_quota_periods_to_generate_all": 116,
+    "batch_available_at_free_tier": false
+  },
+  "launch_approved_by_user": true,
+  "validation_question_id": "bird:00854",
+  "canonical_request_sha256": "39de4d9a30c2d4ab62450d1b8211616214b67f9d8ffa248b2020fc5fa9c0bf76",
+  "attempts": [
+    {
+      "attempt": 1,
+      "http_status": 503,
+      "provider_status": "UNAVAILABLE",
+      "elapsed_s": 0.72,
+      "saved_predictions": 0
+    },
+    {
+      "attempt": 2,
+      "http_status": 503,
+      "provider_status": "UNAVAILABLE",
+      "elapsed_s": 0.55,
+      "saved_predictions": 0
+    }
+  ],
+  "hosted_val": {
+    "status": "blocked_by_provider_generation_errors",
+    "expected_predictions": 2304,
+    "saved_predictions": 0,
+    "execution_accuracy": null,
+    "measured_generation_cost_per_1000": null,
+    "token_usage": null
+  },
+  "prompt_preflight": {
+    "ordered_requests": 2304,
+    "distinct_databases": 31,
+    "val_manifest_file": "data/manifests/val.jsonl",
+    "val_manifest_sha256": "7a9bd16649b60245d1dd1d2bdeeccee298889dbefc24b40bbad6ff1aa3fc389c",
+    "archived_prompt_file": "results/free_runs_batch8_v2/base_zero/predictions.jsonl",
+    "archived_prompt_file_sha256": "eefe993b296ffc2ea207189ba44cf38777368f6a39979b648cb4f0e68b68741e",
+    "frozen_gemini_config": "configs/free_batch8_v2/gemini.json",
+    "frozen_gemini_config_sha256": "8688894c605abc2c2f8416252fb41cfa7179a8ec304f68b6e821d485c879347e",
+    "canonical_request_encoding": "compact JSON with ASCII escaping",
+    "ordered_request_hashes_sha256": "1a1c0b7e5825dea40e1f21d6a1812c1923200e2fe2b753381d617e1fd08c64cd",
+    "first_request": {
+      "id": "bird:00854",
+      "request_sha256": "39de4d9a30c2d4ab62450d1b8211616214b67f9d8ffa248b2020fc5fa9c0bf76"
+    },
+    "model_calls": 0,
+    "final_test_accessed": false
+  },
+  "verification": {
+    "test_command": "uv run --no-sync pytest -q",
+    "tests_passed": 143,
+    "failed": 0,
+    "uv_version": "0.13.7"
+  },
+  "provider_docs": [
+    "https://aistudio.google.com/docs/rate-limits",
+    "https://aistudio.google.com/docs/pricing#gemini-3.8-flash",
+    "https://aistudio.google.com/api-reference/generate-content"
+  ],
+  "free_quota_source": "Authenticated AI Studio project dashboard, 2026-12-09 IST",
+  "credential_source": "Existing Colab secret",
+  "credential_logged": false,
+  "final_test_accessed": false
+}

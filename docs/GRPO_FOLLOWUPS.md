@@ -1,0 +1,90 @@
+# GRPO follow-up runs
+
+The completed Phase 5 and first Phase 6 runs are the reference. The
+follow-up runs use the original TRAIN and VAL manifests, the verified SFT
+adapter, and the Phase 5 model revision, precision, generation settings,
+checkpoint steps and validation procedure.
+
+| Trial | Change from Phase 5 |
+| --- | --- |
+| without-valid-and-length | Remove the validity bonus and output-length penalty from the reward total. Retain the output limit, timeout penalty, format term and hardened execution credit. |
+| lower-kl | Change the KL coefficient from 0.04 to 0.02. Keep the rollout group at four. |
+| seed-43 | Set the training and data seed to 43. |
+| seed-44 | Set the training and data seed to 44. |
+
+The two ablations use seed 42 and verify the accepted cohort and every
+optimizer-step question ID against the published Phase 5 training receipt.
+The additional seeds use the same eligibility rules and sampling procedure
+with a different seed. Their candidate order and rollout draws can differ.
+
+Training and validation are separate stages. Validation checks both
+checkpoint adapters before generating on the frozen 2,304-question VAL
+split. The earlier step wins ties on execution-correct count. Compare the
+same question IDs against Phase 5 at matched steps and at the selected
+checkpoint. Report measured GPU-hours, cash cost and the provider.
+
+## Recover an interrupted additional seed
+
+Keep the step 150 archive private with its recorded SHA-256. It contains the
+LoRA adapter, optimizer, scheduler, FP16 scaler, random state, frozen TRAIN
+cohort and the first 150 steps of logs. Point the follow-up runner at a
+fresh output directory on a free T4.
+
+```sh
+PYTHONPATH=src python scripts/run_colab_grpo_followup.py training seed-43 \
+  --inputs /path/to/verified-inputs --output /path/to/new-training-output \
+  --resume-archive /path/to/checkpoint150.zip \
+  --resume-archive-sha256 "$CHECKPOINT_SHA256" --free-runtime-confirmed
+```
+
+Recovery verifies the archived configuration, source files and log prefix,
+then passes step 150 to the pinned Transformers Trainer resume API. The
+original initialization is loaded again to reconstruct the frozen KL reference
+adapter. The reported GPU-hours combine a lower bound through step 150 with
+measured wall time inside the resumed Trainer loop. Any work after the saved
+checkpoint that was lost to a disconnect is accounted for separately when
+measurable. A restored GPU run still needs its own training receipt and full
+VAL evaluation.
+
+The runner uses buffered HTTP byte ranges for the pinned BIRD official-TRAIN
+database archive to reduce requests for large members. It verifies each
+restored SQLite file against the original data audit checksum.
+
+[Checkpoint recovery test receipt](../results/phase5_checkpoint_recovery_tests_20261209.json)
+
+On 9 December 2026, Kaggle showed 51 minutes of GPU quota. The Colab
+account showed zero compute units and connected to a free T4. Colab
+displayed an estimated runtime of up to 4 hours 30 minutes. This estimate
+can change. Use a verified free allocation for each stage.
+
+The final test set stays sealed until Phase 9.
+
+## Run the reward ablation on Kaggle's free quota
+
+On 10 December 2026, the Kaggle editor showed 29 hours 8 minutes used out
+of 30 hours. It showed the next reset on 12 December 2026 at 05:30 IST.
+The matched reference used 1.94 training GPU-hours and 2.28 GPU-hours
+for both VAL generations. Check the available free quota and T4
+allocation before each stage. Run the reward ablation first.
+
+Attach the verified private SFT output and Phase 5 TRAIN output as Kaggle
+inputs. Use the same source commit for TRAIN and VAL. Save the completed
+TRAIN notebook output as a private version and attach it to the VAL job.
+
+```sh
+PYTHONPATH=src python scripts/run_colab_grpo_followup.py training without-valid-and-length \
+  --provider kaggle --inputs /kaggle/input --output /kaggle/working/reward_ablation_train \
+  --work-dir /kaggle/temp/reward_ablation_train --free-runtime-confirmed
+
+PYTHONPATH=src python scripts/run_colab_grpo_followup.py validation without-valid-and-length \
+  --provider kaggle --inputs /kaggle/input --output /kaggle/working/reward_ablation_val \
+  --work-dir /kaggle/temp/reward_ablation_val --training-manifest "$TRAINING_MANIFEST" \
+  --free-runtime-confirmed
+```
+
+Set `TRAINING_MANIFEST` to the mounted `colab_grpo_manifest.json` from
+the completed TRAIN notebook output. The follow-up runner verifies the
+required input hashes and the original question schedule. Repeat with `lower-kl`
+and separate output directories when the free quota can cover both stages.
+
+[Observed Kaggle quota](../results/grpo_followup_free_gpu_quota_20261210.json)

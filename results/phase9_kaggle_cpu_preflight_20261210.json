@@ -1,0 +1,23 @@
+{
+  "phase": 9,
+  "date_ist": "2026-12-10",
+  "status": "cpu_preflight_complete",
+  "freeze_tag": "phase9-three-system-freeze-20261210",
+  "freeze_commit": "cd54b16a37e2327a7b98bbb333b48fc9ab8f436e",
+  "kaggle_notebook": "jillvekariya/sqlrl-phase-9-final",
+  "kaggle_notebook_version": 1,
+  "kaggle_run_status": "COMPLETE",
+  "private": true,
+  "gpu_enabled": false,
+  "start_final_test": false,
+  "verified_mounted_adapters": [
+    "sft",
+    "grpo"
+  ],
+  "train_val_manifest_check_passed": true,
+  "kaggle_run_log_sha256": "5401b9c61655cfa786bc7853b8768324ec2aaef64f5bd3864099d5044ab6784b",
+  "cash_cost_usd": 0,
+  "final_test_accessed": false,
+  "final_generation_started": false,
+  "gpu_run_pending": true
+}

@@ -1,0 +1,31 @@
+{
+    "phase":  5,
+    "provider":  "Kaggle",
+    "notebook_version":  1,
+    "launch_observed_on_ist":  "2026-12-07",
+    "run_source_commit":  "e54ce072a485f6e58e350a2e1fe7e495100815f3",
+    "observed_training_status":  "queued_after_private_submission",
+    "validation_launch_rule":  "Submit only after successful training receipt and checkpoint verification",
+    "provider_accelerator":  "NvidiaTeslaT4",
+    "visible_gpus":  1,
+    "seed":  42,
+    "candidate_pool_size":  480,
+    "candidate_pool_by_dataset":  {
+                                      "spider":  215,
+                                      "bird":  265
+                                  },
+    "candidate_databases":  {
+                                "spider":  86,
+                                "bird":  56
+                            },
+    "val_questions":  2304,
+    "val_databases":  31,
+    "scheduled_optimizer_steps":  300,
+    "checkpoints":  [
+                        150,
+                        300
+                    ],
+    "cash_budget_usd":  0,
+    "private":  true,
+    "final_test_accessed":  false
+}

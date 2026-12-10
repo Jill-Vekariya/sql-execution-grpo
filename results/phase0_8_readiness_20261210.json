@@ -1,0 +1,129 @@
+{
+  "date_ist": "2026-12-10",
+  "reviewed_phases": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "scope": "non-GPU readiness for the requested four-system final evaluation",
+  "cash_cost_usd": 0,
+  "scheduled_kaggle_followups_counted_as_blockers": false,
+  "phase9_ready": false,
+  "phase9_started": false,
+  "final_test_accessed": false,
+  "train_val_integrity": {
+    "manifests": {
+      "train": {
+        "rows": 14067,
+        "sha256": "87a08cc5faba8aca42bff16358ce23af1602dfd223f0e215b1b33feaee81e24f"
+      },
+      "val": {
+        "rows": 2304,
+        "sha256": "7a9bd16649b60245d1dd1d2bdeeccee298889dbefc24b40bbad6ff1aa3fc389c"
+      },
+      "train_eligible": {
+        "rows": 12908,
+        "sha256": "60d16615a69d97c2b3d30104f3186e1126428d999bd255fdf8b006e4c07367c3"
+      }
+    },
+    "train_databases": 178,
+    "val_databases": 31,
+    "database_id_overlap": 0,
+    "database_hash_overlap": 0,
+    "normalized_question_hash_overlap": 0,
+    "duplicates_removed": 57,
+    "cross_final_checks_due_in_phase": 9
+  },
+  "tests": {
+    "tests": 153,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "new_distinct_regression_cases": 2,
+    "python": "3.12.16",
+    "sqlite": "3.53.1",
+    "pytest": "9.2.0",
+    "sqlglot": "30.30.0",
+    "locks": {
+      "uv.lock": "e97c581c079a284e8d3ea8b27b397fbc3f973bb480b14ba3ceacf7ccceaca456",
+      "requirements-free.lock": "c2b422f599d3355e2821d06a5984f10b64acda59a2c206636200f9ae320878ce"
+    }
+  },
+  "phase_status": {
+    "0": "verified_train_val_integrity",
+    "1": "executor_tests_passed_gold_target_unmet",
+    "2": "local_baselines_complete_hosted_generation_blocked",
+    "3": "verified_sft_validation",
+    "4": "verified_reward_tests_including_duplicate_witness",
+    "5": "verified_reference_train_and_validation",
+    "6": "verified_initialization_ablation",
+    "7": "verified_reward_and_failure_audit",
+    "8": "verified_report_with_unmeasured_cost_fields"
+  },
+  "remaining_non_gpu_evidence_gaps": {
+    "gold_execution_target": {
+      "queries": 16371,
+      "gold_executable": 15651,
+      "gold_execution_rate": 0.9560197910940077,
+      "failures": 720,
+      "target_met": false
+    },
+    "frontier_validation": {
+      "model": "gemini-3.8-flash",
+      "completed": 0,
+      "required": 2304,
+      "latest_http_status": 503,
+      "free_requests_per_day": 20,
+      "minimum_quota_days_if_every_request_succeeds": 116
+    },
+    "measured_inference_cash_per_1000_queries": {
+      "base_zero_shot": null,
+      "base_few_shot": null,
+      "frontier": null
+    }
+  },
+  "evidence": {
+    "phase0": {
+      "path": "results/phase0_reverification_20261129.json",
+      "sha256": "129464253f0385ee9426c6a179d5b4be4ae6a82ed761193964d1803fcbcd1756"
+    },
+    "phase1": {
+      "path": "results/phase1_targeted_gold_replay_20261210.json",
+      "sha256": "728046969ee918823fe3347a1c67087eba611f2cea9184e9afa3074fb1b6132d"
+    },
+    "phase2": {
+      "path": "results/phase2_gemini_val_recheck_20261210.json",
+      "sha256": "e4b2db9f78314f13704d9948431bd3b29eb505bf526f17a938d46535fcbaa4c9"
+    },
+    "phase3": {
+      "path": "results/phase3_kaggle_val_verified.json",
+      "sha256": "de08602f0063e44e617b799e1114806f5b4fc87741060a84a2d63a566f7680f8"
+    },
+    "phase4": {
+      "path": "results/phase4_train_counterfactuals_20261209.json",
+      "sha256": "a7a1dc2645d52e40406aa258d9d1293a7609e86c95241c94a8c7cb39db53543d"
+    },
+    "phase5": {
+      "path": "results/phase5_grpo_full_verified_20261207.json",
+      "sha256": "c8dc3ae61d97c8427dd0362bb082a01ecbe99579fce50926679bfd9ccc9d4428"
+    },
+    "phase6": {
+      "path": "results/phase6_ablations_closeout_20261210.json",
+      "sha256": "7ed56612cacbfd36f33152b35cab7eed37bb037f4777a5da24cad5e4e1368648"
+    },
+    "phase7": {
+      "path": "results/phase7_train_shortcuts_20261210.json",
+      "sha256": "175e624bacf710091704201a53867b823f2ea4c14a2185f084b4f918431ac30f"
+    },
+    "phase8": {
+      "path": "results/phase8_closeout_20261210.json",
+      "sha256": "4a3c9c9f70e46731c0870b2f8c9249990fc64bc0538115803102ab8a0674078c"
+    }
+  }
+}

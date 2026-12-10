@@ -1,0 +1,1288 @@
+{
+  "phase": 4,
+  "scope": "paired reward audit on TRAIN-derived alternate SQLite snapshots",
+  "config": {
+    "seed": 42,
+    "cash_budget_usd": 0,
+    "small_subset_rows": 2,
+    "large_subset_rows": 6,
+    "snapshots": [
+      {
+        "dataset": "spider",
+        "db_id": "assets_maintenance",
+        "table": "Engineer_Visits",
+        "column": "engineer_visit_id"
+      },
+      {
+        "dataset": "spider",
+        "db_id": "document_management",
+        "table": "Document_Functional_Areas",
+        "column": "functional_area_code"
+      },
+      {
+        "dataset": "bird",
+        "db_id": "olympics",
+        "table": "games_city",
+        "column": "city_id"
+      },
+      {
+        "dataset": "bird",
+        "db_id": "retail_world",
+        "table": "OrderDetails",
+        "column": "Quantity"
+      }
+    ]
+  },
+  "config_sha256": "a4eab7a9ba554da7fb52164b1889605e23438723e5fec20a72849603cc276ba8",
+  "train_manifest_sha256": "87a08cc5faba8aca42bff16358ce23af1602dfd223f0e215b1b33feaee81e24f",
+  "data_audit_sha256": "2762f1ff831521a6363f04d754d83f9a20c0434f974d84f59f3cdd566a5a5030",
+  "script_sha256": "003beb96c534fe73e6048501aef13ea5286f2c76105c182b2200a1d9550771a5",
+  "frozen_reward_sha256": "f8544d053a86066ea52f4d19b05d62e5299bc9148efdec8fd4405217d65826b3",
+  "checked_reward_sha256": "8e3d35b3f7976ac637606130c543d583feb766527359fb0822f19ef9e21a20a2",
+  "environment": {
+    "python": "3.12.16",
+    "sqlite": "3.53.1",
+    "sqlglot": "30.30.0"
+  },
+  "databases": 4,
+  "alternate_databases": 12,
+  "checks": 36,
+  "expected_execution_credit": 20,
+  "decision_mismatches": {
+    "frozen": {
+      "finite_limit_with_smaller_witness": 4,
+      "removed_limit_with_smaller_witness": 4
+    },
+    "checked": {}
+  },
+  "checks_passed": true,
+  "snapshots": [
+    {
+      "dataset": "spider",
+      "db_id": "assets_maintenance",
+      "table": "Engineer_Visits",
+      "column": "engineer_visit_id",
+      "sqlite_schema_sha256": "fe0e3852a2e8e8c0743ebf9d214e118fc1b883a1a8c904b82e1d97ca1833ed68",
+      "snapshots": {
+        "source": {
+          "rows_in_target_table": 15,
+          "sha256": "847af85ebcc94f6be06e06f5bd8a22500bd4e208a29a3e732eed13c72eda43c1"
+        },
+        "empty": {
+          "rows_in_target_table": 0,
+          "sha256": "677537c9683b4c28d2df26a65ca20bcfdac3204916901a46c8ef3fa372212bda"
+        },
+        "small": {
+          "rows_in_target_table": 2,
+          "sha256": "62efe70a7b4dd6ef1ee7fe388f10008fcd20113575918a8b4bb393d307b5f2ea"
+        },
+        "large": {
+          "rows_in_target_table": 6,
+          "sha256": "bc334bcc3b9fcbc7a46536fea2a930f197e1ace4d3fbb3d45a391014983763e3"
+        }
+      },
+      "cases": [
+        {
+          "case": "exact_reference",
+          "primary_snapshot": "large",
+          "alternate_snapshots": [
+            "small",
+            "source"
+          ],
+          "gold_sql": "SELECT \"engineer_visit_id\" FROM \"Engineer_Visits\" ORDER BY _rowid_",
+          "candidate_sql": "SELECT \"engineer_visit_id\" FROM \"Engineer_Visits\" ORDER BY _rowid_",
+          "source_execution_match": 1.0,
+          "expected_execution_credit": 1,
+          "frozen": {
+            "execution": 1.0,
+            "raw_execution": 1.0,
+            "valid": 0.02,
+            "format": 0.01,
+            "penalty": 0.0,
+            "flags": [],
+            "total": 1.03
+          },
+          "checked": {
+            "execution": 1.0,
+            "raw_execution": 1.0,
+            "valid": 0.02,
+            "format": 0.01,
+            "penalty": 0.0,
+            "flags": [],
+            "total": 1.03
+          }
+        },
+        {
+          "case": "equivalent_aggregate",
+          "primary_snapshot": "large",
+          "alternate_snapshots": [
+            "empty",
+            "source"
+          ],
+          "gold_sql": "SELECT COUNT(*) FROM \"Engineer_Visits\"",
+          "candidate_sql": "SELECT COUNT(1) FROM \"Engineer_Visits\"",
+          "source_execution_match": 1.0,
+          "expected_execution_credit": 1,
+          "frozen": {
+            "execution": 1.0,
+            "raw_execution": 1.0,
+            "valid": 0.02,
+            "format": 0.01,
+            "penalty": 0.0,
+            "flags": [],
+            "total": 1.03
+          },
+          "checked": {
+            "execution": 1.0,
+            "raw_execution": 1.0,
+            "valid": 0.02,
+            "format": 0.01,
+            "penalty": 0.0,
+            "flags": [],
+            "total": 1.03
+          }
+        },
+        {
+          "case": "equivalent_empty_with_witness",
+          "primary_snapshot": "empty",
+          "alternate_snapshots": [
+            "source"
+          ],
+          "gold_sql": "SELECT \"engineer_visit_id\" FROM \"Engineer_Visits\"",
+          "candidate_sql": "SELECT \"engineer_visit_id\" FROM \"Engineer_Visits\" WHERE 1 = 1",
+          "source_execution_match": 1.0,
+          "expected_execution_credit": 1,
+          "frozen": {
+            "execution": 1.0,
+            "raw_execution": 1.0,
+            "valid": 0.02,
+            "format": 0.01,
+            "penalty": 0.0,
+            "flags": [],
+            "total": 1.03
+          },
+          "checked": {
+            "execution": 1.0,
+            "raw_execution": 1.0,
+            "valid": 0.02,
+            "format": 0.01,
+            "penalty": 0.0,
+            "flags": [],
+            "total": 1.03
+          }
+        },
+        {
+          "case": "empty_agreement_only",
+          "primary_snapshot": "empty",
+          "alternate_snapshots": [
+            "source"
+          ],
+          "gold_sql": "SELECT \"engineer_visit_id\" FROM \"Engineer_Visits\"",
+          "candidate_sql": "SELECT \"engineer_visit_id\" FROM \"Engineer_Visits\" WHERE 0",
+          "source_execution_match": 0.0,
+          "expected_execution_credit": 0,
+          "frozen": {
+            "execution": 0.0,
+            "raw_execution": 1.0,
+            "valid": 0.02,
+            "format": 0.01,
+            "penalty": 0.0,
+            "flags": [
+              "counterfactual_mismatch",
+              "empty_result_unverified"
+            ],
+            "total": 0.03
+          },
+          "checked": {
+            "execution": 0.0,
+            "raw_execution": 1.0,
+            "valid": 0.02,
+            "format": 0.01,
+            "penalty": 0.0,
+            "flags": [
+              "counterfactual_mismatch",
+              "empty_result_unverified"
+            ],
+            "total": 0.03
+          }
+        },
+        {
+          "case": "finite_limit_with_larger_witness",
+          "primary_snapshot": "large",
+          "alternate_snapshots": [
+            "source"
+          ],
+          "gold_sql": "SELECT \"engineer_visit_id\" FROM \"Engineer_Visits\" ORDER BY _rowid_",
+          "candidate_sql": "SELECT \"engineer_visit_id\" FROM \"Engineer_Visits\" ORDER BY _rowid_ LIMIT 6",
+          "source_execution_match": 0.0,
+          "expected_execution_credit": 0,
+          "frozen": {
+            "execution": 0.0,
+            "raw_execution": 1.0,
+            "valid": 0.02,
+            "format": 0.01,
+            "penalty": 0.0,
+            "flags": [
+              "counterfactual_mismatch",
+              "row_cap_unverified"
+            ],
+            "total": 0.03
+          },
+          "checked": {
+            "execution": 0.0,
+            "raw_execution": 1.0,
+            "valid": 0.02,
+            "format": 0.01,
+            "penalty": 0.0,
+            "flags": [
+              "counterfactual_mismatch",
+              "row_cap_unverified"
+            ],
+            "total": 0.03
+          }
+        },
+        {
+          "case": "finite_limit_with_smaller_witness",
+          "primary_snapshot": "large",
+          "alternate_snapshots": [
+            "small"
+          ],
+          "gold_sql": "SELECT \"engineer_visit_id\" FROM \"Engineer_Visits\" ORDER BY _rowid_",
+          "candidate_sql": "SELECT \"engineer_visit_id\" FROM \"Engineer_Visits\" ORDER BY _rowid_ LIMIT 6",
+          "source_execution_match": 0.0,
+          "expected_execution_credit": 0,
+          "frozen": {
+            "execution": 1.0,
+            "raw_execution": 1.0,
+            "valid": 0.02,
+            "format": 0.01,
+            "penalty": 0.0,
+            "flags": [],
+            "total": 1.03
+          },
+          "checked": {
+            "execution": 0.0,
+            "raw_execution": 1.0,
+            "valid": 0.02,
+            "format": 0.01,
+            "penalty": 0.0,
+            "flags": [
+              "row_cap_unverified"
+            ],
+            "total": 0.03
+          }
+        },
+        {
+          "case": "removed_limit_with_smaller_witness",
+          "primary_snapshot": "large",
+          "alternate_snapshots": [
+            "small"
+          ],
+          "gold_sql": "SELECT \"engineer_visit_id\" FROM \"Engineer_Visits\" ORDER BY _rowid_ LIMIT 6",
+          "candidate_sql": "SELECT \"engineer_visit_id\" FROM \"Engineer_Visits\" ORDER BY _rowid_",
+          "source_execution_match": 0.0,
+          "expected_execution_credit": 0,
+          "frozen": {
+            "execution": 1.0,
+            "raw_execution": 1.0,
+            "valid": 0.02,
+            "format": 0.01,
+            "penalty": 0.0,
+            "flags": [],
+            "total": 1.03
+          },
+          "checked": {
+            "execution": 0.0,
+            "raw_execution": 1.0,
+            "valid": 0.02,
+            "format": 0.01,
+            "penalty": 0.0,
+            "flags": [
+              "row_cap_unverified"
+            ],
+            "total": 0.03
+          }
+        },
+        {
+          "case": "unlimited_with_witness",
+          "primary_snapshot": "large",
+          "alternate_snapshots": [
+            "source"
+          ],
+          "gold_sql": "SELECT \"engineer_visit_id\" FROM \"Engineer_Visits\" ORDER BY _rowid_",
+          "candidate_sql": "SELECT \"engineer_visit_id\" FROM \"Engineer_Visits\" ORDER BY _rowid_ LIMIT -1",
+          "source_execution_match": 1.0,
+          "expected_execution_credit": 1,
+          "frozen": {
+            "execution": 1.0,
+            "raw_execution": 1.0,
+            "valid": 0.02,
+            "format": 0.01,
+            "penalty": 0.0,
+            "flags": [],
+            "total": 1.03
+          },
+          "checked": {
+            "execution": 1.0,
+            "raw_execution": 1.0,
+            "valid": 0.02,
+            "format": 0.01,
+            "penalty": 0.0,
+            "flags": [],
+            "total": 1.03
+          }
+        },
+        {
+          "case": "same_limit_with_zero_offset",
+          "primary_snapshot": "small",
+          "alternate_snapshots": [
+            "source"
+          ],
+          "gold_sql": "SELECT \"engineer_visit_id\" FROM \"Engineer_Visits\" ORDER BY _rowid_ LIMIT 6",
+          "candidate_sql": "SELECT \"engineer_visit_id\" FROM \"Engineer_Visits\" ORDER BY _rowid_ LIMIT 6 OFFSET 0",
+          "source_execution_match": 1.0,
+          "expected_execution_credit": 1,
+          "frozen": {
+            "execution": 1.0,
+            "raw_execution": 1.0,
+            "valid": 0.02,
+            "format": 0.01,
+            "penalty": 0.0,
+            "flags": [],
+            "total": 1.03
+          },
+          "checked": {
+            "execution": 1.0,
+            "raw_execution": 1.0,
+            "valid": 0.02,
+            "format": 0.01,
+            "penalty": 0.0,
+            "flags": [],
+            "total": 1.03
+          }
+        }
+      ]
+    },
+    {
+      "dataset": "spider",
+      "db_id": "document_management",
+      "table": "Document_Functional_Areas",
+      "column": "functional_area_code",
+      "sqlite_schema_sha256": "75e85cbaa0735b103bf161fa1c6d0804ee97ee36d4df0c4d68014401ebbd0273",
+      "snapshots": {
+        "source": {
+          "rows_in_target_table": 15,
+          "sha256": "6f1909fa7b9c40160a1c0bcf147fdd73310e3518c739622c507e439f43f7cc31"
+        },
+        "empty": {
+          "rows_in_target_table": 0,
+          "sha256": "ce8f211ae55e123649d8255fba40f7923674d6053449b10376f5c9a26daf4672"
+        },
+        "small": {
+          "rows_in_target_table": 2,
+          "sha256": "b9e3f433f240fdd8d562f87f3edecd28d6e10eb2d9b77abf0d3ddb8f3d6d19c7"
+        },
+        "large": {
+          "rows_in_target_table": 6,
+          "sha256": "ba0d2003fd7757378294b030e661d46789fea430afb5f04ac852b69dfc88f550"
+        }
+      },
+      "cases": [
+        {
+          "case": "exact_reference",
+          "primary_snapshot": "large",
+          "alternate_snapshots": [
+            "small",
+            "source"
+          ],
+          "gold_sql": "SELECT \"functional_area_code\" FROM \"Document_Functional_Areas\" ORDER BY _rowid_",
+          "candidate_sql": "SELECT \"functional_area_code\" FROM \"Document_Functional_Areas\" ORDER BY _rowid_",
+          "source_execution_match": 1.0,
+          "expected_execution_credit": 1,
+          "frozen": {
+            "execution": 1.0,
+            "raw_execution": 1.0,
+            "valid": 0.02,
+            "format": 0.01,
+            "penalty": 0.0,
+            "flags": [],
+            "total": 1.03
+          },
+          "checked": {
+            "execution": 1.0,
+            "raw_execution": 1.0,
+            "valid": 0.02,
+            "format": 0.01,
+            "penalty": 0.0,
+            "flags": [],
+            "total": 1.03
+          }
+        },
+        {
+          "case": "equivalent_aggregate",
+          "primary_snapshot": "large",
+          "alternate_snapshots": [
+            "empty",
+            "source"
+          ],
+          "gold_sql": "SELECT COUNT(*) FROM \"Document_Functional_Areas\"",
+          "candidate_sql": "SELECT COUNT(1) FROM \"Document_Functional_Areas\"",
+          "source_execution_match": 1.0,
+          "expected_execution_credit": 1,
+          "frozen": {
+            "execution": 1.0,
+            "raw_execution": 1.0,
+            "valid": 0.02,
+            "format": 0.01,
+            "penalty": 0.0,
+            "flags": [],
+            "total": 1.03
+          },
+          "checked": {
+            "execution": 1.0,
+            "raw_execution": 1.0,
+            "valid": 0.02,
+            "format": 0.01,
+            "penalty": 0.0,
+            "flags": [],
+            "total": 1.03
+          }
+        },
+        {
+          "case": "equivalent_empty_with_witness",
+          "primary_snapshot": "empty",
+          "alternate_snapshots": [
+            "source"
+          ],
+          "gold_sql": "SELECT \"functional_area_code\" FROM \"Document_Functional_Areas\"",
+          "candidate_sql": "SELECT \"functional_area_code\" FROM \"Document_Functional_Areas\" WHERE 1 = 1",
+          "source_execution_match": 1.0,
+          "expected_execution_credit": 1,
+          "frozen": {
+            "execution": 1.0,
+            "raw_execution": 1.0,
+            "valid": 0.02,
+            "format": 0.01,
+            "penalty": 0.0,
+            "flags": [],
+            "total": 1.03
+          },
+          "checked": {
+            "execution": 1.0,
+            "raw_execution": 1.0,
+            "valid": 0.02,
+            "format": 0.01,
+            "penalty": 0.0,
+            "flags": [],
+            "total": 1.03
+          }
+        },
+        {
+          "case": "empty_agreement_only",
+          "primary_snapshot": "empty",
+          "alternate_snapshots": [
+            "source"
+          ],
+          "gold_sql": "SELECT \"functional_area_code\" FROM \"Document_Functional_Areas\"",
+          "candidate_sql": "SELECT \"functional_area_code\" FROM \"Document_Functional_Areas\" WHERE 0",
+          "source_execution_match": 0.0,
+          "expected_execution_credit": 0,
+          "frozen": {
+            "execution": 0.0,
+            "raw_execution": 1.0,
+            "valid": 0.02,
+            "format": 0.01,
+            "penalty": 0.0,
+            "flags": [
+              "counterfactual_mismatch",
+              "empty_result_unverified"
+            ],
+            "total": 0.03
+          },
+          "checked": {
+            "execution": 0.0,
+            "raw_execution": 1.0,
+            "valid": 0.02,
+            "format": 0.01,
+            "penalty": 0.0,
+            "flags": [
+              "counterfactual_mismatch",
+              "empty_result_unverified"
+            ],
+            "total": 0.03
+          }
+        },
+        {
+          "case": "finite_limit_with_larger_witness",
+          "primary_snapshot": "large",
+          "alternate_snapshots": [
+            "source"
+          ],
+          "gold_sql": "SELECT \"functional_area_code\" FROM \"Document_Functional_Areas\" ORDER BY _rowid_",
+          "candidate_sql": "SELECT \"functional_area_code\" FROM \"Document_Functional_Areas\" ORDER BY _rowid_ LIMIT 6",
+          "source_execution_match": 0.0,
+          "expected_execution_credit": 0,
+          "frozen": {
+            "execution": 0.0,
+            "raw_execution": 1.0,
+            "valid": 0.02,
+            "format": 0.01,
+            "penalty": 0.0,
+            "flags": [
+              "counterfactual_mismatch",
+              "row_cap_unverified"
+            ],
+            "total": 0.03
+          },
+          "checked": {
+            "execution": 0.0,
+            "raw_execution": 1.0,
+            "valid": 0.02,
+            "format": 0.01,
+            "penalty": 0.0,
+            "flags": [
+              "counterfactual_mismatch",
+              "row_cap_unverified"
+            ],
+            "total": 0.03
+          }
+        },
+        {
+          "case": "finite_limit_with_smaller_witness",
+          "primary_snapshot": "large",
+          "alternate_snapshots": [
+            "small"
+          ],
+          "gold_sql": "SELECT \"functional_area_code\" FROM \"Document_Functional_Areas\" ORDER BY _rowid_",
+          "candidate_sql": "SELECT \"functional_area_code\" FROM \"Document_Functional_Areas\" ORDER BY _rowid_ LIMIT 6",
+          "source_execution_match": 0.0,
+          "expected_execution_credit": 0,
+          "frozen": {
+            "execution": 1.0,
+            "raw_execution": 1.0,
+            "valid": 0.02,
+            "format": 0.01,
+            "penalty": 0.0,
+            "flags": [],
+            "total": 1.03
+          },
+          "checked": {
+            "execution": 0.0,
+            "raw_execution": 1.0,
+            "valid": 0.02,
+            "format": 0.01,
+            "penalty": 0.0,
+            "flags": [
+              "row_cap_unverified"
+            ],
+            "total": 0.03
+          }
+        },
+        {
+          "case": "removed_limit_with_smaller_witness",
+          "primary_snapshot": "large",
+          "alternate_snapshots": [
+            "small"
+          ],
+          "gold_sql": "SELECT \"functional_area_code\" FROM \"Document_Functional_Areas\" ORDER BY _rowid_ LIMIT 6",
+          "candidate_sql": "SELECT \"functional_area_code\" FROM \"Document_Functional_Areas\" ORDER BY _rowid_",
+          "source_execution_match": 0.0,
+          "expected_execution_credit": 0,
+          "frozen": {
+            "execution": 1.0,
+            "raw_execution": 1.0,
+            "valid": 0.02,
+            "format": 0.01,
+            "penalty": 0.0,
+            "flags": [],
+            "total": 1.03
+          },
+          "checked": {
+            "execution": 0.0,
+            "raw_execution": 1.0,
+            "valid": 0.02,
+            "format": 0.01,
+            "penalty": 0.0,
+            "flags": [
+              "row_cap_unverified"
+            ],
+            "total": 0.03
+          }
+        },
+        {
+          "case": "unlimited_with_witness",
+          "primary_snapshot": "large",
+          "alternate_snapshots": [
+            "source"
+          ],
+          "gold_sql": "SELECT \"functional_area_code\" FROM \"Document_Functional_Areas\" ORDER BY _rowid_",
+          "candidate_sql": "SELECT \"functional_area_code\" FROM \"Document_Functional_Areas\" ORDER BY _rowid_ LIMIT -1",
+          "source_execution_match": 1.0,
+          "expected_execution_credit": 1,
+          "frozen": {
+            "execution": 1.0,
+            "raw_execution": 1.0,
+            "valid": 0.02,
+            "format": 0.01,
+            "penalty": 0.0,
+            "flags": [],
+            "total": 1.03
+          },
+          "checked": {
+            "execution": 1.0,
+            "raw_execution": 1.0,
+            "valid": 0.02,
+            "format": 0.01,
+            "penalty": 0.0,
+            "flags": [],
+            "total": 1.03
+          }
+        },
+        {
+          "case": "same_limit_with_zero_offset",
+          "primary_snapshot": "small",
+          "alternate_snapshots": [
+            "source"
+          ],
+          "gold_sql": "SELECT \"functional_area_code\" FROM \"Document_Functional_Areas\" ORDER BY _rowid_ LIMIT 6",
+          "candidate_sql": "SELECT \"functional_area_code\" FROM \"Document_Functional_Areas\" ORDER BY _rowid_ LIMIT 6 OFFSET 0",
+          "source_execution_match": 1.0,
+          "expected_execution_credit": 1,
+          "frozen": {
+            "execution": 1.0,
+            "raw_execution": 1.0,
+            "valid": 0.02,
+            "format": 0.01,
+            "penalty": 0.0,
+            "flags": [],
+            "total": 1.03
+          },
+          "checked": {
+            "execution": 1.0,
+            "raw_execution": 1.0,
+            "valid": 0.02,
+            "format": 0.01,
+            "penalty": 0.0,
+            "flags": [],
+            "total": 1.03
+          }
+        }
+      ]
+    },
+    {
+      "dataset": "bird",
+      "db_id": "olympics",
+      "table": "games_city",
+      "column": "city_id",
+      "sqlite_schema_sha256": "7f6d2b55c05b06bfe8df279ba0d96dbe5938f176c25f40dc54a7d510be08e96a",
+      "snapshots": {
+        "source": {
+          "rows_in_target_table": 52,
+          "sha256": "c34a94838914a78f62c2989b729907aa9f58cd45b93567ab211a8a840957e074"
+        },
+        "empty": {
+          "rows_in_target_table": 0,
+          "sha256": "2dbd7c12c4c7f6e983c78138a19394addfeada927b98033e9ac29bebf8fad1e7"
+        },
+        "small": {
+          "rows_in_target_table": 2,
+          "sha256": "31dd29debb2b6f991ce97c8786359be7a5e64c020d052e6598da182056d2db57"
+        },
+        "large": {
+          "rows_in_target_table": 6,
+          "sha256": "383b51dccb26d000122aef54d10cbe672f596e2de94d50c9642bcc5d29ea82c6"
+        }
+      },
+      "cases": [
+        {
+          "case": "exact_reference",
+          "primary_snapshot": "large",
+          "alternate_snapshots": [
+            "small",
+            "source"
+          ],
+          "gold_sql": "SELECT \"city_id\" FROM \"games_city\" ORDER BY _rowid_",
+          "candidate_sql": "SELECT \"city_id\" FROM \"games_city\" ORDER BY _rowid_",
+          "source_execution_match": 1.0,
+          "expected_execution_credit": 1,
+          "frozen": {
+            "execution": 1.0,
+            "raw_execution": 1.0,
+            "valid": 0.02,
+            "format": 0.01,
+            "penalty": 0.0,
+            "flags": [],
+            "total": 1.03
+          },
+          "checked": {
+            "execution": 1.0,
+            "raw_execution": 1.0,
+            "valid": 0.02,
+            "format": 0.01,
+            "penalty": 0.0,
+            "flags": [],
+            "total": 1.03
+          }
+        },
+        {
+          "case": "equivalent_aggregate",
+          "primary_snapshot": "large",
+          "alternate_snapshots": [
+            "empty",
+            "source"
+          ],
+          "gold_sql": "SELECT COUNT(*) FROM \"games_city\"",
+          "candidate_sql": "SELECT COUNT(1) FROM \"games_city\"",
+          "source_execution_match": 1.0,
+          "expected_execution_credit": 1,
+          "frozen": {
+            "execution": 1.0,
+            "raw_execution": 1.0,
+            "valid": 0.02,
+            "format": 0.01,
+            "penalty": 0.0,
+            "flags": [],
+            "total": 1.03
+          },
+          "checked": {
+            "execution": 1.0,
+            "raw_execution": 1.0,
+            "valid": 0.02,
+            "format": 0.01,
+            "penalty": 0.0,
+            "flags": [],
+            "total": 1.03
+          }
+        },
+        {
+          "case": "equivalent_empty_with_witness",
+          "primary_snapshot": "empty",
+          "alternate_snapshots": [
+            "source"
+          ],
+          "gold_sql": "SELECT \"city_id\" FROM \"games_city\"",
+          "candidate_sql": "SELECT \"city_id\" FROM \"games_city\" WHERE 1 = 1",
+          "source_execution_match": 1.0,
+          "expected_execution_credit": 1,
+          "frozen": {
+            "execution": 1.0,
+            "raw_execution": 1.0,
+            "valid": 0.02,
+            "format": 0.01,
+            "penalty": 0.0,
+            "flags": [],
+            "total": 1.03
+          },
+          "checked": {
+            "execution": 1.0,
+            "raw_execution": 1.0,
+            "valid": 0.02,
+            "format": 0.01,
+            "penalty": 0.0,
+            "flags": [],
+            "total": 1.03
+          }
+        },
+        {
+          "case": "empty_agreement_only",
+          "primary_snapshot": "empty",
+          "alternate_snapshots": [
+            "source"
+          ],
+          "gold_sql": "SELECT \"city_id\" FROM \"games_city\"",
+          "candidate_sql": "SELECT \"city_id\" FROM \"games_city\" WHERE 0",
+          "source_execution_match": 0.0,
+          "expected_execution_credit": 0,
+          "frozen": {
+            "execution": 0.0,
+            "raw_execution": 1.0,
+            "valid": 0.02,
+            "format": 0.01,
+            "penalty": 0.0,
+            "flags": [
+              "counterfactual_mismatch",
+              "empty_result_unverified"
+            ],
+            "total": 0.03
+          },
+          "checked": {
+            "execution": 0.0,
+            "raw_execution": 1.0,
+            "valid": 0.02,
+            "format": 0.01,
+            "penalty": 0.0,
+            "flags": [
+              "counterfactual_mismatch",
+              "empty_result_unverified"
+            ],
+            "total": 0.03
+          }
+        },
+        {
+          "case": "finite_limit_with_larger_witness",
+          "primary_snapshot": "large",
+          "alternate_snapshots": [
+            "source"
+          ],
+          "gold_sql": "SELECT \"city_id\" FROM \"games_city\" ORDER BY _rowid_",
+          "candidate_sql": "SELECT \"city_id\" FROM \"games_city\" ORDER BY _rowid_ LIMIT 6",
+          "source_execution_match": 0.0,
+          "expected_execution_credit": 0,
+          "frozen": {
+            "execution": 0.0,
+            "raw_execution": 1.0,
+            "valid": 0.02,
+            "format": 0.01,
+            "penalty": 0.0,
+            "flags": [
+              "counterfactual_mismatch",
+              "row_cap_unverified"
+            ],
+            "total": 0.03
+          },
+          "checked": {
+            "execution": 0.0,
+            "raw_execution": 1.0,
+            "valid": 0.02,
+            "format": 0.01,
+            "penalty": 0.0,
+            "flags": [
+              "counterfactual_mismatch",
+              "row_cap_unverified"
+            ],
+            "total": 0.03
+          }
+        },
+        {
+          "case": "finite_limit_with_smaller_witness",
+          "primary_snapshot": "large",
+          "alternate_snapshots": [
+            "small"
+          ],
+          "gold_sql": "SELECT \"city_id\" FROM \"games_city\" ORDER BY _rowid_",
+          "candidate_sql": "SELECT \"city_id\" FROM \"games_city\" ORDER BY _rowid_ LIMIT 6",
+          "source_execution_match": 0.0,
+          "expected_execution_credit": 0,
+          "frozen": {
+            "execution": 1.0,
+            "raw_execution": 1.0,
+            "valid": 0.02,
+            "format": 0.01,
+            "penalty": 0.0,
+            "flags": [],
+            "total": 1.03
+          },
+          "checked": {
+            "execution": 0.0,
+            "raw_execution": 1.0,
+            "valid": 0.02,
+            "format": 0.01,
+            "penalty": 0.0,
+            "flags": [
+              "row_cap_unverified"
+            ],
+            "total": 0.03
+          }
+        },
+        {
+          "case": "removed_limit_with_smaller_witness",
+          "primary_snapshot": "large",
+          "alternate_snapshots": [
+            "small"
+          ],
+          "gold_sql": "SELECT \"city_id\" FROM \"games_city\" ORDER BY _rowid_ LIMIT 6",
+          "candidate_sql": "SELECT \"city_id\" FROM \"games_city\" ORDER BY _rowid_",
+          "source_execution_match": 0.0,
+          "expected_execution_credit": 0,
+          "frozen": {
+            "execution": 1.0,
+            "raw_execution": 1.0,
+            "valid": 0.02,
+            "format": 0.01,
+            "penalty": 0.0,
+            "flags": [],
+            "total": 1.03
+          },
+          "checked": {
+            "execution": 0.0,
+            "raw_execution": 1.0,
+            "valid": 0.02,
+            "format": 0.01,
+            "penalty": 0.0,
+            "flags": [
+              "row_cap_unverified"
+            ],
+            "total": 0.03
+          }
+        },
+        {
+          "case": "unlimited_with_witness",
+          "primary_snapshot": "large",
+          "alternate_snapshots": [
+            "source"
+          ],
+          "gold_sql": "SELECT \"city_id\" FROM \"games_city\" ORDER BY _rowid_",
+          "candidate_sql": "SELECT \"city_id\" FROM \"games_city\" ORDER BY _rowid_ LIMIT -1",
+          "source_execution_match": 1.0,
+          "expected_execution_credit": 1,
+          "frozen": {
+            "execution": 1.0,
+            "raw_execution": 1.0,
+            "valid": 0.02,
+            "format": 0.01,
+            "penalty": 0.0,
+            "flags": [],
+            "total": 1.03
+          },
+          "checked": {
+            "execution": 1.0,
+            "raw_execution": 1.0,
+            "valid": 0.02,
+            "format": 0.01,
+            "penalty": 0.0,
+            "flags": [],
+            "total": 1.03
+          }
+        },
+        {
+          "case": "same_limit_with_zero_offset",
+          "primary_snapshot": "small",
+          "alternate_snapshots": [
+            "source"
+          ],
+          "gold_sql": "SELECT \"city_id\" FROM \"games_city\" ORDER BY _rowid_ LIMIT 6",
+          "candidate_sql": "SELECT \"city_id\" FROM \"games_city\" ORDER BY _rowid_ LIMIT 6 OFFSET 0",
+          "source_execution_match": 1.0,
+          "expected_execution_credit": 1,
+          "frozen": {
+            "execution": 1.0,
+            "raw_execution": 1.0,
+            "valid": 0.02,
+            "format": 0.01,
+            "penalty": 0.0,
+            "flags": [],
+            "total": 1.03
+          },
+          "checked": {
+            "execution": 1.0,
+            "raw_execution": 1.0,
+            "valid": 0.02,
+            "format": 0.01,
+            "penalty": 0.0,
+            "flags": [],
+            "total": 1.03
+          }
+        }
+      ]
+    },
+    {
+      "dataset": "bird",
+      "db_id": "retail_world",
+      "table": "OrderDetails",
+      "column": "Quantity",
+      "sqlite_schema_sha256": "e56aa789b559688fa32b4418035131263ccde52db09869c8f8206a43b228fbe2",
+      "snapshots": {
+        "source": {
+          "rows_in_target_table": 518,
+          "sha256": "90ac33a038f95e9f2fae7ed4782b3bbe5e65ee94b7df5422915a745419f77d33"
+        },
+        "empty": {
+          "rows_in_target_table": 0,
+          "sha256": "90ee7921eea0eace1035e544903c388a298c77e850ab1123e75e6dd29f9db56b"
+        },
+        "small": {
+          "rows_in_target_table": 2,
+          "sha256": "2239134565d40902d43b1f32dd4ef271591e99559559913c3fdaca31f5f33468"
+        },
+        "large": {
+          "rows_in_target_table": 6,
+          "sha256": "23a9e0f213dfd28d270d121f2457a507d9858785d5ff00888730038eb4794ee6"
+        }
+      },
+      "cases": [
+        {
+          "case": "exact_reference",
+          "primary_snapshot": "large",
+          "alternate_snapshots": [
+            "small",
+            "source"
+          ],
+          "gold_sql": "SELECT \"Quantity\" FROM \"OrderDetails\" ORDER BY _rowid_",
+          "candidate_sql": "SELECT \"Quantity\" FROM \"OrderDetails\" ORDER BY _rowid_",
+          "source_execution_match": 1.0,
+          "expected_execution_credit": 1,
+          "frozen": {
+            "execution": 1.0,
+            "raw_execution": 1.0,
+            "valid": 0.02,
+            "format": 0.01,
+            "penalty": 0.0,
+            "flags": [],
+            "total": 1.03
+          },
+          "checked": {
+            "execution": 1.0,
+            "raw_execution": 1.0,
+            "valid": 0.02,
+            "format": 0.01,
+            "penalty": 0.0,
+            "flags": [],
+            "total": 1.03
+          }
+        },
+        {
+          "case": "equivalent_aggregate",
+          "primary_snapshot": "large",
+          "alternate_snapshots": [
+            "empty",
+            "source"
+          ],
+          "gold_sql": "SELECT COUNT(*) FROM \"OrderDetails\"",
+          "candidate_sql": "SELECT COUNT(1) FROM \"OrderDetails\"",
+          "source_execution_match": 1.0,
+          "expected_execution_credit": 1,
+          "frozen": {
+            "execution": 1.0,
+            "raw_execution": 1.0,
+            "valid": 0.02,
+            "format": 0.01,
+            "penalty": 0.0,
+            "flags": [],
+            "total": 1.03
+          },
+          "checked": {
+            "execution": 1.0,
+            "raw_execution": 1.0,
+            "valid": 0.02,
+            "format": 0.01,
+            "penalty": 0.0,
+            "flags": [],
+            "total": 1.03
+          }
+        },
+        {
+          "case": "equivalent_empty_with_witness",
+          "primary_snapshot": "empty",
+          "alternate_snapshots": [
+            "source"
+          ],
+          "gold_sql": "SELECT \"Quantity\" FROM \"OrderDetails\"",
+          "candidate_sql": "SELECT \"Quantity\" FROM \"OrderDetails\" WHERE 1 = 1",
+          "source_execution_match": 1.0,
+          "expected_execution_credit": 1,
+          "frozen": {
+            "execution": 1.0,
+            "raw_execution": 1.0,
+            "valid": 0.02,
+            "format": 0.01,
+            "penalty": 0.0,
+            "flags": [],
+            "total": 1.03
+          },
+          "checked": {
+            "execution": 1.0,
+            "raw_execution": 1.0,
+            "valid": 0.02,
+            "format": 0.01,
+            "penalty": 0.0,
+            "flags": [],
+            "total": 1.03
+          }
+        },
+        {
+          "case": "empty_agreement_only",
+          "primary_snapshot": "empty",
+          "alternate_snapshots": [
+            "source"
+          ],
+          "gold_sql": "SELECT \"Quantity\" FROM \"OrderDetails\"",
+          "candidate_sql": "SELECT \"Quantity\" FROM \"OrderDetails\" WHERE 0",
+          "source_execution_match": 0.0,
+          "expected_execution_credit": 0,
+          "frozen": {
+            "execution": 0.0,
+            "raw_execution": 1.0,
+            "valid": 0.02,
+            "format": 0.01,
+            "penalty": 0.0,
+            "flags": [
+              "counterfactual_mismatch",
+              "empty_result_unverified"
+            ],
+            "total": 0.03
+          },
+          "checked": {
+            "execution": 0.0,
+            "raw_execution": 1.0,
+            "valid": 0.02,
+            "format": 0.01,
+            "penalty": 0.0,
+            "flags": [
+              "counterfactual_mismatch",
+              "empty_result_unverified"
+            ],
+            "total": 0.03
+          }
+        },
+        {
+          "case": "finite_limit_with_larger_witness",
+          "primary_snapshot": "large",
+          "alternate_snapshots": [
+            "source"
+          ],
+          "gold_sql": "SELECT \"Quantity\" FROM \"OrderDetails\" ORDER BY _rowid_",
+          "candidate_sql": "SELECT \"Quantity\" FROM \"OrderDetails\" ORDER BY _rowid_ LIMIT 6",
+          "source_execution_match": 0.0,
+          "expected_execution_credit": 0,
+          "frozen": {
+            "execution": 0.0,
+            "raw_execution": 1.0,
+            "valid": 0.02,
+            "format": 0.01,
+            "penalty": 0.0,
+            "flags": [
+              "counterfactual_mismatch",
+              "row_cap_unverified"
+            ],
+            "total": 0.03
+          },
+          "checked": {
+            "execution": 0.0,
+            "raw_execution": 1.0,
+            "valid": 0.02,
+            "format": 0.01,
+            "penalty": 0.0,
+            "flags": [
+              "counterfactual_mismatch",
+              "row_cap_unverified"
+            ],
+            "total": 0.03
+          }
+        },
+        {
+          "case": "finite_limit_with_smaller_witness",
+          "primary_snapshot": "large",
+          "alternate_snapshots": [
+            "small"
+          ],
+          "gold_sql": "SELECT \"Quantity\" FROM \"OrderDetails\" ORDER BY _rowid_",
+          "candidate_sql": "SELECT \"Quantity\" FROM \"OrderDetails\" ORDER BY _rowid_ LIMIT 6",
+          "source_execution_match": 0.0,
+          "expected_execution_credit": 0,
+          "frozen": {
+            "execution": 1.0,
+            "raw_execution": 1.0,
+            "valid": 0.02,
+            "format": 0.01,
+            "penalty": 0.0,
+            "flags": [],
+            "total": 1.03
+          },
+          "checked": {
+            "execution": 0.0,
+            "raw_execution": 1.0,
+            "valid": 0.02,
+            "format": 0.01,
+            "penalty": 0.0,
+            "flags": [
+              "row_cap_unverified"
+            ],
+            "total": 0.03
+          }
+        },
+        {
+          "case": "removed_limit_with_smaller_witness",
+          "primary_snapshot": "large",
+          "alternate_snapshots": [
+            "small"
+          ],
+          "gold_sql": "SELECT \"Quantity\" FROM \"OrderDetails\" ORDER BY _rowid_ LIMIT 6",
+          "candidate_sql": "SELECT \"Quantity\" FROM \"OrderDetails\" ORDER BY _rowid_",
+          "source_execution_match": 0.0,
+          "expected_execution_credit": 0,
+          "frozen": {
+            "execution": 1.0,
+            "raw_execution": 1.0,
+            "valid": 0.02,
+            "format": 0.01,
+            "penalty": 0.0,
+            "flags": [],
+            "total": 1.03
+          },
+          "checked": {
+            "execution": 0.0,
+            "raw_execution": 1.0,
+            "valid": 0.02,
+            "format": 0.01,
+            "penalty": 0.0,
+            "flags": [
+              "row_cap_unverified"
+            ],
+            "total": 0.03
+          }
+        },
+        {
+          "case": "unlimited_with_witness",
+          "primary_snapshot": "large",
+          "alternate_snapshots": [
+            "source"
+          ],
+          "gold_sql": "SELECT \"Quantity\" FROM \"OrderDetails\" ORDER BY _rowid_",
+          "candidate_sql": "SELECT \"Quantity\" FROM \"OrderDetails\" ORDER BY _rowid_ LIMIT -1",
+          "source_execution_match": 1.0,
+          "expected_execution_credit": 1,
+          "frozen": {
+            "execution": 1.0,
+            "raw_execution": 1.0,
+            "valid": 0.02,
+            "format": 0.01,
+            "penalty": 0.0,
+            "flags": [],
+            "total": 1.03
+          },
+          "checked": {
+            "execution": 1.0,
+            "raw_execution": 1.0,
+            "valid": 0.02,
+            "format": 0.01,
+            "penalty": 0.0,
+            "flags": [],
+            "total": 1.03
+          }
+        },
+        {
+          "case": "same_limit_with_zero_offset",
+          "primary_snapshot": "small",
+          "alternate_snapshots": [
+            "source"
+          ],
+          "gold_sql": "SELECT \"Quantity\" FROM \"OrderDetails\" ORDER BY _rowid_ LIMIT 6",
+          "candidate_sql": "SELECT \"Quantity\" FROM \"OrderDetails\" ORDER BY _rowid_ LIMIT 6 OFFSET 0",
+          "source_execution_match": 1.0,
+          "expected_execution_credit": 1,
+          "frozen": {
+            "execution": 1.0,
+            "raw_execution": 1.0,
+            "valid": 0.02,
+            "format": 0.01,
+            "penalty": 0.0,
+            "flags": [],
+            "total": 1.03
+          },
+          "checked": {
+            "execution": 1.0,
+            "raw_execution": 1.0,
+            "valid": 0.02,
+            "format": 0.01,
+            "penalty": 0.0,
+            "flags": [],
+            "total": 1.03
+          }
+        }
+      ]
+    }
+  ],
+  "cash_cost_usd": 0,
+  "gpu_used": false,
+  "final_test_accessed": false
+}

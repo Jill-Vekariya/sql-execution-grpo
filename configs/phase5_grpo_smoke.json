@@ -1,0 +1,31 @@
+{
+  "profile": "kaggle_t4_grpo_smoke",
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "initial_adapter_sha256": "49ce8740f4ce5490edaffeec4b517c361497fafcd0ae0c9e9d722bdfccbdff72",
+  "train_manifest_sha256": "0af7954617e81a26b5fda24a2923c68477792043ca2c464e00e17f62c319b290",
+  "database_ids": [
+    "icfp_1",
+    "manufactory_1",
+    "voter_2",
+    "club_1",
+    "network_2",
+    "allergy_1"
+  ],
+  "examples_per_database": 16,
+  "max_prompt_tokens": 768,
+  "seed": 42,
+  "max_steps": 50,
+  "save_steps": 10,
+  "precision": "fp16",
+  "quantization": "nf4",
+  "generation_backend": "transformers",
+  "num_generations": 4,
+  "accumulation_steps": 4,
+  "max_completion_length": 96,
+  "temperature": 0.8,
+  "beta": 0.04,
+  "learning_rate": 5e-06,
+  "gpu_price_usd_per_hour": 0,
+  "spider_archive_url": "https://huggingface.co/datasets/HAL-9001/spider-databases/resolve/4a01bbac6520cd35b216db9e1724e5e1ada60aa4/spider_data.zip"
+}

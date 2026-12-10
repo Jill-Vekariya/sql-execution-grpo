@@ -1,4 +1,5 @@
 """Restore only project VAL SQLite snapshots from official TRAIN sources."""
+import argparse
 import json
 import shutil
 import tempfile
@@ -9,12 +10,13 @@ from fetch_train import RangeReader, SOURCES
 from sqlrl.common import sha256
 from sqlrl.data.guard import load_records
 
-def extract(archive, required, hashes):
+def extract(archive, required, hashes, *, member_matches=None):
     selected = {}
     for member in archive.infolist():
         db = Path(member.filename).stem
         if (member.filename.endswith(".sqlite") and db in required
-                and "__MACOSX" not in member.filename):
+                and "__MACOSX" not in member.filename
+                and (member_matches is None or member_matches(member, db))):
             if db in selected:
                 raise ValueError(f"Ambiguous TRAIN database: {db}")
             selected[db] = member
@@ -33,6 +35,9 @@ def extract(archive, required, hashes):
         print(f"{db}: SHA-256 verified", flush=True)
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--local-only", action="store_true", help="Check existing snapshots without downloading")
+    args = parser.parse_args()
     config = json.loads(Path("configs/free_batch8_v2/sft_t4_resume.json").read_bytes())
     if sha256(config["val_data"]) != config["frozen_data_sha256"]["val_data"]:
         raise ValueError("VAL input bytes changed")
@@ -48,6 +53,8 @@ def main():
         hashes = {db: audit["sources"][dataset]["database_sha256"][db] for db in paths}
         needed = {db:p for db,p in paths.items() if not p.is_file() or sha256(p) != hashes[db]}
         if needed:
+            if args.local_only:
+                raise ValueError(f"Missing or changed local {dataset} snapshots: {sorted(needed)}")
             if dataset == "spider":
                 with zipfile.ZipFile(RangeReader(SOURCES[dataset])) as archive:
                     extract(archive, needed, hashes)

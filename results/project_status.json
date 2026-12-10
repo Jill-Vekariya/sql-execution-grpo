@@ -4,7 +4,11 @@
     1,
     2,
     3,
-    4
+    4,
+    5,
+    6,
+    7,
+    8
   ],
   "project": "Execution-rewarded text-to-SQL with GRPO",
   "model": {
@@ -56,7 +60,8 @@
       "predictions": 0,
       "accuracy": null,
       "cost_usd": null,
-      "evidence": "results/phase03_verification_20261205.json"
+      "evidence": "results/phase2_gemini_val_recheck_20261210.json",
+      "latest_http_status": 503
     },
     "SFT": {
       "status": "validation_verified",
@@ -89,7 +94,7 @@
     }
   },
   "data_audit": "results/data_audit.json",
-  "verified_through_phase": 5,
+  "verified_through_phase": 8,
   "phase5_validation": {
     "accuracy": 0.6723090277777778,
     "selected_checkpoint_step": 300,
@@ -107,9 +112,9 @@
   },
   "phase6": {
     "phase": 6,
-    "status": "training_running",
-    "provider_status_checked_at": "2026-12-08T18:25:37+05:30",
-    "provider_status": "RUNNING",
+    "status": "validation_verified",
+    "provider_status_checked_at": "2026-12-08T23:59:25+05:30",
+    "provider_status": "COMPLETE",
     "provider": "Kaggle",
     "accelerator": "Tesla T4",
     "training_notebook": "jillvekariya/sqlrl-phase-6-grpo-base-train",
@@ -119,10 +124,24 @@
     "seed": 42,
     "planned_optimizer_steps": 300,
     "validation_questions": 2304,
-    "accuracy": null,
-    "cost_usd": null,
+    "accuracy": 0.6493055555555556,
+    "cost_usd": 0,
     "cash_budget_usd": 0,
-    "evidence_pr": "https://github.com/Jill-Vekariya/sql-execution-grpo/pull/1"
+    "evidence_pr": "https://github.com/Jill-Vekariya/sql-execution-grpo/pull/1",
+    "completed_optimizer_steps": 300,
+    "validation_notebook": "jillvekariya/sqlrl-phase-6-grpo-base-val",
+    "validation_notebook_version": 1,
+    "selected_checkpoint_step": 300,
+    "correct": 1496,
+    "ci95": [
+      0.5941641642547033,
+      0.7050995932023878
+    ],
+    "adapter_sha256": "79ed3cc5f98c3d55d51aaefc84ec4d84a3c4aeefdbb01f0eec1f2e1c422fa2bb",
+    "training_gpu_hours": 2.033584175183889,
+    "generation_gpu_hours": 2.3315958283444447,
+    "total_gpu_hours": 4.365180003528334,
+    "evaluation_evidence": "results/phase6_base_grpo_verified_20261208.json"
   },
   "gold_audit": "results/gold_audit/summary.json",
   "test_evidence": "results/tests-phase03-20261205.xml",
@@ -5297,11 +5316,11 @@
       "reason": "No NVIDIA CUDA runtime detected; Qwen SFT was not started and no adapter exists"
     }
   },
-  "updated_on": "2026-12-07",
+  "updated_on": "2026-12-10",
   "scope_complete": false,
   "phase3_complete": true,
   "cash_budget_usd": 0,
-  "latest_progress_evidence": "results/phase5_grpo_full_verified_20261207.json",
+  "latest_progress_evidence": "results/phase8_cost_efficiency_20261209.json",
   "baseline_import_evidence": "results/colab_import_20261118/import_manifest.json",
   "baseline_replay_evidence": "results/saved_baseline_check_with_data_20261119.json",
   "schema_integrity_evidence": "results/validation_schema_investigation_20261118.json",
@@ -5310,7 +5329,8 @@
   "latest_resume_evidence": "results/phase3_t4_resume_20261204.json",
   "gold_failure_analysis": "results/gold_failure_analysis_20261119.json",
   "current_blockers": [
-    "The latest synthetic Gemini generation timed out. At the previously observed free quota of 20 requests per day, 2,304 successful VAL requests take at least 116 quota days."
+    "The frozen gold execution audit reached 95.60% and the near-100% target is unmet.",
+    "The latest checksum-matched Gemini request returned HTTP 503. The free project has 20 requests per day and zero completed hosted VAL predictions."
   ],
   "phase4_complete": true,
   "phase4_reward": {
@@ -5321,5 +5341,56 @@
     "train_reference_questions": 192,
     "train_databases": 24,
     "train_reference_execution_credit": 192
+  },
+  "phase6_complete": true,
+  "phase7_complete": true,
+  "phase7": {
+    "status": "verified_saved_evidence_audit",
+    "train_rollouts": 2400,
+    "validation_questions_per_system": 2304,
+    "cash_cost_usd": 0,
+    "report": "docs/WHAT_THE_MODEL_LEARNED_TO_CHEAT.md",
+    "evidence": "results/phase7_reward_failure_audit_20261209.json",
+    "checks": {
+      "linux_tests_passed": 140,
+      "linux_test_failures": 0,
+      "test_dependencies_matched_lockfile": true,
+      "audit_replay_matches": true,
+      "audit_sha256": "5a9ec0f2a1db6dabe90e7f1401962fe224c236b6c359a9689802b6c445de1a43"
+    }
+  },
+  "phase8_complete": true,
+  "phase8": {
+    "status": "verified_report_with_hosted_comparator_pending",
+    "verified_configuration_count": 7,
+    "val_questions_per_configuration": 2304,
+    "frontier_status": "pending",
+    "analysis_cash_cost_usd": 0,
+    "report": "docs/PHASE8_COST_EFFICIENCY.md",
+    "evidence": "results/phase8_cost_efficiency_20261209.json",
+    "checks": {
+      "linux_tests_passed": 140,
+      "linux_test_failures": 0,
+      "test_dependencies_matched_lockfile": true,
+      "cost_report_replay_matches": true,
+      "evidence_sha256": "b10a2e5c04db14896073ad8c7dbc74f50dde07f9bd14f28c1341787ad5dfe588"
+    },
+    "latest_closeout_evidence": "results/phase8_closeout_20261210.json"
+  },
+  "phase9_readiness": {
+    "ready": false,
+    "evidence": "results/phase0_8_readiness_20261210.json",
+    "three_system_scope_approved": true,
+    "freeze_tag": "phase9-three-system-freeze-20261210",
+    "preflight": "results/phase9_preflight_20261210.json",
+    "final_test_accessed": false,
+    "remaining_blocker": "Free T4 quota for the three-system run",
+    "kaggle_cpu_preflight": "results/phase9_kaggle_cpu_preflight_20261210.json"
+  },
+  "phase10_cpu_preparation": {
+    "complete": true,
+    "receipt": "results/phase10_cpu_preparation_20261210.json",
+    "final_results_pending": true,
+    "adapter_publication_pending": true
   }
 }

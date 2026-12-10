@@ -1,0 +1,12 @@
+{
+  "seed": 42,
+  "cash_budget_usd": 0,
+  "small_subset_rows": 2,
+  "large_subset_rows": 6,
+  "snapshots": [
+    {"dataset": "spider", "db_id": "assets_maintenance", "table": "Engineer_Visits", "column": "engineer_visit_id"},
+    {"dataset": "spider", "db_id": "document_management", "table": "Document_Functional_Areas", "column": "functional_area_code"},
+    {"dataset": "bird", "db_id": "olympics", "table": "games_city", "column": "city_id"},
+    {"dataset": "bird", "db_id": "retail_world", "table": "OrderDetails", "column": "Quantity"}
+  ]
+}

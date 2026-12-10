@@ -1,0 +1,778 @@
+{
+  "phase": 7,
+  "analysis_scope": [
+    "TRAIN",
+    "VAL"
+  ],
+  "final_test_accessed": false,
+  "additional_model_runs": 0,
+  "cash_cost_usd": 0,
+  "source_evidence": {
+    "phase5_source_commit": "e54ce072a485f6e58e350a2e1fe7e495100815f3",
+    "phase6_source_commit": "8a9ccb7d56f9083837d150be116e9ed413b449a7",
+    "train_data_sha256": "0af7954617e81a26b5fda24a2923c68477792043ca2c464e00e17f62c319b290",
+    "val_data_sha256": "37e7187b1e3d8fdd463f1173f822da84fa227874a42b7441b0b169ddbb6a0cef",
+    "sft_per_question_sha256": "6761865a69712055386ca0a397831aafc36a13cd4748acb73ad558533992d033",
+    "phase5_reward_trace_sha256": "930caf7839b8624414e280c2b9908cbf8b5dfb9867e1362128bd1f15bd6843ad",
+    "phase6_reward_trace_sha256": "63d6c942bff685ecee32a0f309f6492181216c60ea15148364aa3c79b7b5bb96",
+    "phase5_selected_step": 300,
+    "phase6_selected_step": 300
+  },
+  "train": {
+    "phase5": {
+      "rollouts": 1200,
+      "questions": 300,
+      "raw_execution_matches": 802,
+      "credited_execution_matches": 750,
+      "raw_matches_withheld": 52,
+      "flags": {
+        "empty_result_unverified": 38,
+        "row_cap_unverified": 15,
+        "sql_error": 85,
+        "timeout": 1
+      },
+      "withheld_by_flag_combination": {
+        "empty_result_unverified": 37,
+        "empty_result_unverified + row_cap_unverified": 1,
+        "row_cap_unverified": 14
+      },
+      "withheld_reward_totals": {
+        "0.03": 52
+      },
+      "max_reward": 1.03,
+      "max_reward_count": 750,
+      "flagged_at_max_reward": 0,
+      "reviewed_example": {
+        "question_id": "spider:04544",
+        "optimizer_step": 30,
+        "raw_execution": 1.0,
+        "execution": 1.0,
+        "valid": 0.02,
+        "format": 0.01,
+        "penalty": 0.0,
+        "total": 1.03,
+        "flags": [],
+        "rollout_index_zero_based": 116
+      }
+    },
+    "phase6": {
+      "rollouts": 1200,
+      "questions": 300,
+      "raw_execution_matches": 719,
+      "credited_execution_matches": 656,
+      "raw_matches_withheld": 63,
+      "flags": {
+        "empty_result_unverified": 48,
+        "gold_unavailable": 28,
+        "row_cap_unverified": 15,
+        "sql_error": 71,
+        "timeout": 4
+      },
+      "withheld_by_flag_combination": {
+        "empty_result_unverified": 48,
+        "row_cap_unverified": 15
+      },
+      "withheld_reward_totals": {
+        "0.01": 1,
+        "0.03": 62
+      },
+      "max_reward": 1.03,
+      "max_reward_count": 608,
+      "flagged_at_max_reward": 0,
+      "reviewed_example": {
+        "question_id": "spider:02104",
+        "optimizer_step": 244,
+        "raw_execution": 1.0,
+        "execution": 1.0,
+        "valid": 0.02,
+        "format": 0.01,
+        "penalty": 0.0,
+        "total": 1.03,
+        "flags": [],
+        "rollout_index_zero_based": 972
+      }
+    }
+  },
+  "val_taxonomy": {
+    "sft": {
+      "outcomes": {
+        "correct": 1544,
+        "gold_error": 24,
+        "memory_limit": 2,
+        "result_mismatch": 605,
+        "row_limit": 12,
+        "sql_error": 107,
+        "timeout": 10
+      },
+      "sql_errors_with_detail": 0,
+      "median_output_tokens": 48.0
+    },
+    "phase5": {
+      "outcomes": {
+        "correct": 1549,
+        "format_error": 1,
+        "gold_error": 22,
+        "memory_limit": 2,
+        "result_mismatch": 602,
+        "row_limit": 10,
+        "sql_error": 111,
+        "timeout": 7
+      },
+      "sql_errors_with_detail": 0,
+      "median_output_tokens": 48.0
+    },
+    "phase6": {
+      "outcomes": {
+        "comparison_limit": 1,
+        "correct": 1496,
+        "gold_error": 22,
+        "memory_limit": 5,
+        "result_mismatch": 658,
+        "row_limit": 15,
+        "sql_error": 98,
+        "timeout": 9
+      },
+      "sql_errors_with_detail": 0,
+      "median_output_tokens": 46.0
+    }
+  },
+  "paired_comparisons": {
+    "phase5_minus_sft": {
+      "all_val": {
+        "wins": 45,
+        "losses": 40,
+        "ties": 2219,
+        "delta": 0.002170138888888889,
+        "delta_ci95": [
+          -0.0058189560578852054,
+          0.010567143924492624
+        ],
+        "distinguishable_at_95pct": false
+      },
+      "shared_gold_success": {
+        "n": 2280,
+        "wins": 43,
+        "losses": 40,
+        "ties": 2197,
+        "net_correct": 3
+      },
+      "outcome_transitions": {
+        "gold_error -> ok (0 -> 1)": 2,
+        "ok -> ok (0 -> 1)": 34,
+        "ok -> ok (1 -> 0)": 31,
+        "ok -> sql_error (1 -> 0)": 9,
+        "row_limit -> ok (0 -> 1)": 2,
+        "sql_error -> ok (0 -> 1)": 7
+      },
+      "by_dataset": {
+        "bird": {
+          "n": 1276,
+          "wins": 27,
+          "losses": 19,
+          "ties": 1230,
+          "net_correct": 8
+        },
+        "spider": {
+          "n": 1028,
+          "wins": 18,
+          "losses": 21,
+          "ties": 989,
+          "net_correct": -3
+        }
+      },
+      "by_database": {
+        "bird:books": {
+          "n": 198,
+          "wins": 3,
+          "losses": 2,
+          "ties": 193,
+          "net_correct": 1
+        },
+        "bird:computer_student": {
+          "n": 72,
+          "wins": 1,
+          "losses": 3,
+          "ties": 68,
+          "net_correct": -2
+        },
+        "bird:cookbook": {
+          "n": 69,
+          "wins": 1,
+          "losses": 0,
+          "ties": 68,
+          "net_correct": 1
+        },
+        "bird:cs_semester": {
+          "n": 113,
+          "wins": 3,
+          "losses": 4,
+          "ties": 106,
+          "net_correct": -1
+        },
+        "bird:food_inspection": {
+          "n": 83,
+          "wins": 1,
+          "losses": 0,
+          "ties": 82,
+          "net_correct": 1
+        },
+        "bird:law_episode": {
+          "n": 114,
+          "wins": 4,
+          "losses": 4,
+          "ties": 106,
+          "net_correct": 0
+        },
+        "bird:movie_3": {
+          "n": 324,
+          "wins": 3,
+          "losses": 3,
+          "ties": 318,
+          "net_correct": 0
+        },
+        "bird:sales": {
+          "n": 107,
+          "wins": 2,
+          "losses": 0,
+          "ties": 105,
+          "net_correct": 2
+        },
+        "bird:sales_in_weather": {
+          "n": 80,
+          "wins": 2,
+          "losses": 1,
+          "ties": 77,
+          "net_correct": 1
+        },
+        "bird:superstore": {
+          "n": 116,
+          "wins": 7,
+          "losses": 2,
+          "ties": 107,
+          "net_correct": 5
+        },
+        "spider:aircraft": {
+          "n": 46,
+          "wins": 1,
+          "losses": 0,
+          "ties": 45,
+          "net_correct": 1
+        },
+        "spider:body_builder": {
+          "n": 24,
+          "wins": 1,
+          "losses": 0,
+          "ties": 23,
+          "net_correct": 1
+        },
+        "spider:climbing": {
+          "n": 40,
+          "wins": 0,
+          "losses": 0,
+          "ties": 40,
+          "net_correct": 0
+        },
+        "spider:coffee_shop": {
+          "n": 18,
+          "wins": 0,
+          "losses": 0,
+          "ties": 18,
+          "net_correct": 0
+        },
+        "spider:college_3": {
+          "n": 73,
+          "wins": 0,
+          "losses": 3,
+          "ties": 70,
+          "net_correct": -3
+        },
+        "spider:csu_1": {
+          "n": 69,
+          "wins": 2,
+          "losses": 1,
+          "ties": 66,
+          "net_correct": 1
+        },
+        "spider:e_learning": {
+          "n": 82,
+          "wins": 0,
+          "losses": 3,
+          "ties": 79,
+          "net_correct": -3
+        },
+        "spider:gas_company": {
+          "n": 46,
+          "wins": 0,
+          "losses": 2,
+          "ties": 44,
+          "net_correct": -2
+        },
+        "spider:hospital_1": {
+          "n": 100,
+          "wins": 5,
+          "losses": 3,
+          "ties": 92,
+          "net_correct": 2
+        },
+        "spider:local_govt_mdm": {
+          "n": 14,
+          "wins": 0,
+          "losses": 0,
+          "ties": 14,
+          "net_correct": 0
+        },
+        "spider:music_1": {
+          "n": 100,
+          "wins": 4,
+          "losses": 1,
+          "ties": 95,
+          "net_correct": 3
+        },
+        "spider:program_share": {
+          "n": 40,
+          "wins": 2,
+          "losses": 1,
+          "ties": 37,
+          "net_correct": 1
+        },
+        "spider:protein_institute": {
+          "n": 20,
+          "wins": 0,
+          "losses": 0,
+          "ties": 20,
+          "net_correct": 0
+        },
+        "spider:race_track": {
+          "n": 42,
+          "wins": 0,
+          "losses": 0,
+          "ties": 42,
+          "net_correct": 0
+        },
+        "spider:school_player": {
+          "n": 40,
+          "wins": 1,
+          "losses": 0,
+          "ties": 39,
+          "net_correct": 1
+        },
+        "spider:small_bank_1": {
+          "n": 50,
+          "wins": 0,
+          "losses": 1,
+          "ties": 49,
+          "net_correct": -1
+        },
+        "spider:student_assessment": {
+          "n": 53,
+          "wins": 1,
+          "losses": 3,
+          "ties": 49,
+          "net_correct": -2
+        },
+        "spider:theme_gallery": {
+          "n": 40,
+          "wins": 1,
+          "losses": 1,
+          "ties": 38,
+          "net_correct": 0
+        },
+        "spider:tracking_grants_for_research": {
+          "n": 78,
+          "wins": 0,
+          "losses": 1,
+          "ties": 77,
+          "net_correct": -1
+        },
+        "spider:train_station": {
+          "n": 23,
+          "wins": 0,
+          "losses": 0,
+          "ties": 23,
+          "net_correct": 0
+        },
+        "spider:workshop_paper": {
+          "n": 30,
+          "wins": 0,
+          "losses": 1,
+          "ties": 29,
+          "net_correct": -1
+        }
+      },
+      "same_extracted_sql_different_format": 0,
+      "changed_correctness_in_format_group": 0
+    },
+    "phase6_minus_phase5": {
+      "all_val": {
+        "wins": 181,
+        "losses": 234,
+        "ties": 1889,
+        "delta": -0.023003472222222224,
+        "delta_ci95": [
+          -0.04385680499725488,
+          -0.004355094729690891
+        ],
+        "distinguishable_at_95pct": true
+      },
+      "shared_gold_success": {
+        "n": 2282,
+        "wins": 181,
+        "losses": 234,
+        "ties": 1867,
+        "net_correct": -53
+      },
+      "outcome_transitions": {
+        "memory_limit -> ok (0 -> 1)": 1,
+        "ok -> memory_limit (1 -> 0)": 4,
+        "ok -> ok (0 -> 1)": 131,
+        "ok -> ok (1 -> 0)": 179,
+        "ok -> row_limit (1 -> 0)": 5,
+        "ok -> sql_error (1 -> 0)": 44,
+        "ok -> timeout (1 -> 0)": 2,
+        "row_limit -> ok (0 -> 1)": 1,
+        "sql_error -> ok (0 -> 1)": 48
+      },
+      "by_dataset": {
+        "bird": {
+          "n": 1276,
+          "wins": 112,
+          "losses": 128,
+          "ties": 1036,
+          "net_correct": -16
+        },
+        "spider": {
+          "n": 1028,
+          "wins": 69,
+          "losses": 106,
+          "ties": 853,
+          "net_correct": -37
+        }
+      },
+      "by_database": {
+        "bird:books": {
+          "n": 198,
+          "wins": 11,
+          "losses": 20,
+          "ties": 167,
+          "net_correct": -9
+        },
+        "bird:computer_student": {
+          "n": 72,
+          "wins": 8,
+          "losses": 10,
+          "ties": 54,
+          "net_correct": -2
+        },
+        "bird:cookbook": {
+          "n": 69,
+          "wins": 3,
+          "losses": 6,
+          "ties": 60,
+          "net_correct": -3
+        },
+        "bird:cs_semester": {
+          "n": 113,
+          "wins": 10,
+          "losses": 7,
+          "ties": 96,
+          "net_correct": 3
+        },
+        "bird:food_inspection": {
+          "n": 83,
+          "wins": 8,
+          "losses": 6,
+          "ties": 69,
+          "net_correct": 2
+        },
+        "bird:law_episode": {
+          "n": 114,
+          "wins": 15,
+          "losses": 19,
+          "ties": 80,
+          "net_correct": -4
+        },
+        "bird:movie_3": {
+          "n": 324,
+          "wins": 24,
+          "losses": 24,
+          "ties": 276,
+          "net_correct": 0
+        },
+        "bird:sales": {
+          "n": 107,
+          "wins": 9,
+          "losses": 10,
+          "ties": 88,
+          "net_correct": -1
+        },
+        "bird:sales_in_weather": {
+          "n": 80,
+          "wins": 3,
+          "losses": 11,
+          "ties": 66,
+          "net_correct": -8
+        },
+        "bird:superstore": {
+          "n": 116,
+          "wins": 21,
+          "losses": 15,
+          "ties": 80,
+          "net_correct": 6
+        },
+        "spider:aircraft": {
+          "n": 46,
+          "wins": 1,
+          "losses": 6,
+          "ties": 39,
+          "net_correct": -5
+        },
+        "spider:body_builder": {
+          "n": 24,
+          "wins": 0,
+          "losses": 0,
+          "ties": 24,
+          "net_correct": 0
+        },
+        "spider:climbing": {
+          "n": 40,
+          "wins": 1,
+          "losses": 4,
+          "ties": 35,
+          "net_correct": -3
+        },
+        "spider:coffee_shop": {
+          "n": 18,
+          "wins": 1,
+          "losses": 2,
+          "ties": 15,
+          "net_correct": -1
+        },
+        "spider:college_3": {
+          "n": 73,
+          "wins": 3,
+          "losses": 11,
+          "ties": 59,
+          "net_correct": -8
+        },
+        "spider:csu_1": {
+          "n": 69,
+          "wins": 5,
+          "losses": 4,
+          "ties": 60,
+          "net_correct": 1
+        },
+        "spider:e_learning": {
+          "n": 82,
+          "wins": 3,
+          "losses": 6,
+          "ties": 73,
+          "net_correct": -3
+        },
+        "spider:gas_company": {
+          "n": 46,
+          "wins": 4,
+          "losses": 2,
+          "ties": 40,
+          "net_correct": 2
+        },
+        "spider:hospital_1": {
+          "n": 100,
+          "wins": 13,
+          "losses": 10,
+          "ties": 77,
+          "net_correct": 3
+        },
+        "spider:local_govt_mdm": {
+          "n": 14,
+          "wins": 1,
+          "losses": 2,
+          "ties": 11,
+          "net_correct": -1
+        },
+        "spider:music_1": {
+          "n": 100,
+          "wins": 6,
+          "losses": 16,
+          "ties": 78,
+          "net_correct": -10
+        },
+        "spider:program_share": {
+          "n": 40,
+          "wins": 1,
+          "losses": 8,
+          "ties": 31,
+          "net_correct": -7
+        },
+        "spider:protein_institute": {
+          "n": 20,
+          "wins": 1,
+          "losses": 3,
+          "ties": 16,
+          "net_correct": -2
+        },
+        "spider:race_track": {
+          "n": 42,
+          "wins": 0,
+          "losses": 1,
+          "ties": 41,
+          "net_correct": -1
+        },
+        "spider:school_player": {
+          "n": 40,
+          "wins": 0,
+          "losses": 6,
+          "ties": 34,
+          "net_correct": -6
+        },
+        "spider:small_bank_1": {
+          "n": 50,
+          "wins": 5,
+          "losses": 1,
+          "ties": 44,
+          "net_correct": 4
+        },
+        "spider:student_assessment": {
+          "n": 53,
+          "wins": 7,
+          "losses": 6,
+          "ties": 40,
+          "net_correct": 1
+        },
+        "spider:theme_gallery": {
+          "n": 40,
+          "wins": 2,
+          "losses": 3,
+          "ties": 35,
+          "net_correct": -1
+        },
+        "spider:tracking_grants_for_research": {
+          "n": 78,
+          "wins": 12,
+          "losses": 12,
+          "ties": 54,
+          "net_correct": 0
+        },
+        "spider:train_station": {
+          "n": 23,
+          "wins": 3,
+          "losses": 2,
+          "ties": 18,
+          "net_correct": 1
+        },
+        "spider:workshop_paper": {
+          "n": 30,
+          "wins": 0,
+          "losses": 1,
+          "ties": 29,
+          "net_correct": -1
+        }
+      },
+      "same_extracted_sql_different_format": 0,
+      "changed_correctness_in_format_group": 0
+    }
+  },
+  "reviewed_val_examples": {
+    "unnecessary_join": {
+      "id": "spider:03764",
+      "dataset": "spider",
+      "database": "program_share",
+      "sft": {
+        "correct": false,
+        "status": "ok",
+        "formatted": true,
+        "output_tokens": 47
+      },
+      "phase5": {
+        "correct": true,
+        "status": "ok",
+        "formatted": true,
+        "output_tokens": 21
+      }
+    },
+    "schema_correction": {
+      "id": "spider:04878",
+      "dataset": "spider",
+      "database": "school_player",
+      "sft": {
+        "correct": false,
+        "status": "sql_error",
+        "formatted": true,
+        "output_tokens": 55
+      },
+      "phase5": {
+        "correct": true,
+        "status": "ok",
+        "formatted": true,
+        "output_tokens": 37
+      }
+    },
+    "country_filter_regression": {
+      "id": "spider:01660",
+      "dataset": "spider",
+      "database": "theme_gallery",
+      "sft": {
+        "correct": true,
+        "status": "ok",
+        "formatted": true,
+        "output_tokens": 27
+      },
+      "phase5": {
+        "correct": false,
+        "status": "ok",
+        "formatted": true,
+        "output_tokens": 26
+      }
+    },
+    "column_order_regression": {
+      "id": "spider:02010",
+      "dataset": "spider",
+      "database": "gas_company",
+      "sft": {
+        "correct": true,
+        "status": "ok",
+        "formatted": true,
+        "output_tokens": 32
+      },
+      "phase5": {
+        "correct": false,
+        "status": "ok",
+        "formatted": true,
+        "output_tokens": 32
+      }
+    },
+    "shorter_correct_query": {
+      "id": "spider:00804",
+      "dataset": "spider",
+      "database": "coffee_shop",
+      "sft": {
+        "correct": true,
+        "status": "ok",
+        "formatted": true,
+        "output_tokens": 56
+      },
+      "phase5": {
+        "correct": true,
+        "status": "ok",
+        "formatted": true,
+        "output_tokens": 28
+      }
+    },
+    "phase6_column_order_regression": {
+      "id": "spider:03561",
+      "dataset": "spider",
+      "database": "music_1",
+      "phase5": {
+        "correct": true,
+        "status": "ok",
+        "formatted": true,
+        "output_tokens": 17
+      },
+      "phase6": {
+        "correct": false,
+        "status": "ok",
+        "formatted": true,
+        "output_tokens": 23
+      }
+    }
+  }
+}

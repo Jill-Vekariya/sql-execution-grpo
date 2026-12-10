@@ -1,0 +1,49 @@
+{
+  "phase": 5,
+  "kind": "free_runtime_quota_observation",
+  "trial": "seed-43",
+  "provider": "Google Colab free T4",
+  "observed_at_utc": "2026-12-09T19:20:03+00:00",
+  "cash_cost_usd": 0,
+  "quota_warning_visible": true,
+  "quota_warning": "Your daily free of charge resource allowance has almost run out. Your runtimes will terminate soon.",
+  "logged_optimizer_steps": 171,
+  "planned_optimizer_steps": 300,
+  "steps_log_sha256": "0373d6bb390d41c1e88cbc488f02384666e4237fdcce74fc76e5789c54c041ea",
+  "seconds_first_to_latest_optimizer_log": 4447.19,
+  "training_process_active": true,
+  "checkpoint_step_verified": 150,
+  "checkpoint_150_archive_in_session": true,
+  "checkpoint_sha256": "104deb6f7bfdaa3e629f1892426ab59ff8de168c7909fb3a0f9bf1828c02f51a",
+  "checkpoint_retention_preference": "Colab session only",
+  "verified_copy_outside_colab_session": false,
+  "validation_result_written": false,
+  "final_test_accessed": false,
+  "free_allowance_exhausted_notice": {
+    "observed_at_ist_minute": "2026-12-10T01:15+05:30",
+    "notice": "Your daily free of charge resource allowance has run out. Your runtime may terminate at any time."
+  },
+  "latest_verified_live_observation": {
+    "observed_at_utc": "2026-12-09T19:53:06+00:00",
+    "logged_optimizer_steps": 244,
+    "steps_log_sha256": "29a63bedb5390e73d97fdd6da88429c4cd48cb5c20599ec86c4445b37861bd3d",
+    "seconds_first_to_latest_optimizer_log": 6394.04,
+    "rows_with_missing_or_nonfinite_required_metrics": 0,
+    "checkpoint_150_archive_in_session": true,
+    "training_process_active": true,
+    "validation_queued_after_verified_300_steps": true,
+    "validation_result_written": false
+  },
+  "followup": {
+    "observed_on_ist": "2026-12-10",
+    "notebook_last_saved_ist_minute": "2026-12-10T01:23+05:30",
+    "original_runtime_connected": false,
+    "new_free_gpu_allocated": false,
+    "colab_reconnect_error": "You cannot currently connect to a GPU due to usage limits in Colab.",
+    "checkpoint_accessible_for_resume": false,
+    "final_training_step_verified": false,
+    "validation_result_verified": false,
+    "kaggle_gpu_quota_warning_visible": true,
+    "completed_phase5_seeds_with_validation": [42]
+  }
+}

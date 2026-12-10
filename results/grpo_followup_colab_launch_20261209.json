@@ -1,0 +1,28 @@
+{
+  "observation_date_ist": "2026-12-09",
+  "status": "training_setup_active",
+  "trial": "without-valid-and-length",
+  "provider": "Google Colab free T4",
+  "gpu": "Tesla T4",
+  "gpu_memory_mib": 15360,
+  "free_tier_compute_units_available": 0,
+  "cash_budget_usd": 0,
+  "run_source_commit": "3e8b60c90e98e9d4223806560efea3f96958f825",
+  "seed": 42,
+  "starting_adapter_sha256": "49ce8740f4ce5490edaffeec4b517c361497fafcd0ae0c9e9d722bdfccbdff72",
+  "phase5_training_manifest_sha256": "6a91a9eb9528e37cc6ab951f77accd28945d657fc301c40d38feb44d22fdabaf",
+  "planned_optimizer_steps": 300,
+  "planned_checkpoint_steps": [
+    150,
+    300
+  ],
+  "data_transfer": {
+    "approved_private_kaggle_dataset": "jillvekariya/sqlrl-colab-verified-inputs-20261209",
+    "original_archive_sha256": "c1560cce085271033d46b818dc6859da8f8f7c5250d5afc2639ca47b71bc24be",
+    "kaggle_repacked_archive_sha256": "61aafbe36a135bad0e61a70b0ab1a082b3fa514e06544c4992ad3bd3dc59285f",
+    "verified_original_file_hashes": 8
+  },
+  "final_test_accessed": false,
+  "training_verified": false,
+  "validation_verified": false
+}

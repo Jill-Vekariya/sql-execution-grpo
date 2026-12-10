@@ -1,0 +1,81 @@
+{
+  "phase": 5,
+  "kind": "seed_43_input_recovery_preflight",
+  "observed_at_utc": "2026-12-09T17:20:11+00:00",
+  "trial": "seed-43",
+  "provider": "Google Colab free T4",
+  "gpu": "Tesla T4",
+  "gpu_memory_mib": 15360,
+  "purchased_compute_units": 0,
+  "cash_cost_usd": 0,
+  "final_test_accessed": false,
+  "run_source_commit": "814948f0b6ced3839686cdc1d463a48051b37e21",
+  "phase5_base_config_sha256": "16e613d61ba7cefbc240ffc3b3a7924cd8fbbe42a9b89adf1e69ec2f56b9bb74",
+  "requirements_free_lock_sha256": "c2b422f599d3355e2821d06a5984f10b64acda59a2c206636200f9ae320878ce",
+  "frozen_reward_source_sha256": "f8544d053a86066ea52f4d19b05d62e5299bc9148efdec8fd4405217d65826b3",
+  "pinned_public_model_cache_ready": true,
+  "input_recovery": {
+    "private_drive_staging_confirmed": true,
+    "readonly_mount_attempts": [
+      {"status": "failed", "error": "ValueError: mount failed"},
+      {"status": "failed", "error": "Error: credential propagation was unsuccessful"}
+    ],
+    "fallback": "Direct upload of the approved private Kaggle input archive to Colab session storage",
+    "session_archive_bytes_at_observation": 100663296,
+    "archive_verification": "pending_at_observation",
+    "checksum_verified_train_databases_at_observation": 107,
+    "train_database_transfers_in_progress_at_observation": 4
+  },
+  "verified_recovery": {
+    "observed_at_utc": "2026-12-09T17:23:15+00:00",
+    "archive_bytes": 123943006,
+    "archive_sha256": "61aafbe36a135bad0e61a70b0ab1a082b3fa514e06544c4992ad3bd3dc59285f",
+    "verified_files": 8,
+    "failures_before_training": [
+      {
+        "cause": "Notebook expected a mistyped Phase 5 manifest digest",
+        "observed_error": "AssertionError",
+        "resolution": "Read the pinned training manifest digest from the saved Phase 5 verification result and verify each member"
+      },
+      {
+        "cause": "The initialized Git checkout had no origin remote",
+        "observed_error": "git fetch exited 128",
+        "resolution": "Fetch the exact runner commit from the public repository URL"
+      }
+    ],
+    "runner_checkout_verified": true,
+    "training_status": "waiting_for_train_database_prefetch"
+  },
+  "training_preflight": {
+    "observed_at_utc_minute": "2026-12-09T17:58Z",
+    "checksum_verified_train_databases": 143,
+    "databases_by_dataset": {"spider": 91, "bird": 52},
+    "run_config_path": "results/phase5_colab_seed43_run_config_20261209.json",
+    "run_config_sha256": "8ec87598aa6f50c8acdb8232111d329427cae330a60941465cb69976ff479aca",
+    "duplicate_prefetch": "Stopped after the complete alternate copy of the public TRAIN donor snapshot passed its frozen checksum",
+    "status": "verifying_cached_snapshots_in_training_runner"
+  },
+  "training_launch": {
+    "observed_at_utc_minute": "2026-12-09T18:07Z",
+    "status": "running_at_observation",
+    "candidate_train_questions": 480,
+    "accepted_train_questions": 447,
+    "excluded_train_questions": {"gold_timeout": 13, "prompt_token_budget": 20},
+    "logged_optimizer_steps": 4,
+    "planned_optimizer_steps": 300,
+    "scheduled_checkpoint_steps": [150, 300],
+    "first_logged_group_reward": 1.0299999713897705,
+    "first_logged_group_raw_execution": 1.0,
+    "new_grpo_checkpoints": 0,
+    "new_val_predictions": 0
+  },
+  "tests": {
+    "local_passed": 148,
+    "local_failed": 0,
+    "github_actions_run": "https://github.com/Jill-Vekariya/sql-execution-grpo/actions/runs/48359157726",
+    "github_actions_conclusion": "success"
+  },
+  "preflight_training_status": "queued_at_initial_observation",
+  "new_grpo_checkpoints": 0,
+  "new_val_predictions": 0
+}

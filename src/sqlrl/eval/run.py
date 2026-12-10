@@ -10,7 +10,7 @@ from sqlrl.eval import extract_sql, summarize
 from sqlrl.executor import Limits, execute, matches, ordered_gold
 
 
-def evaluate(rows, predictions, limits=Limits()):
+def evaluate(rows, predictions, limits=Limits(), *, gold_results=None):
     by_id = {p["id"]: p for p in predictions}
     if len(by_id) != len(predictions):
         raise ValueError("Duplicate prediction IDs")
@@ -21,7 +21,8 @@ def evaluate(rows, predictions, limits=Limits()):
         pred = by_id[row["id"]]
         begin = time.monotonic()
         sql, formatted = extract_sql(pred.get("answer", ""))
-        gold = execute(row["db_path"], row["sql"], limits)
+        gold = (execute(row["db_path"], row["sql"], limits) if gold_results is None
+                else gold_results[row["id"]])
         candidate = execute(row["db_path"], sql, limits) if sql is not None else None
         status = candidate.status if candidate else pred.get("error", "format_error")
         correct, error = False, None

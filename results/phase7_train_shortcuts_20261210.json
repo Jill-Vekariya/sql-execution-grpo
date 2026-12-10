@@ -1,0 +1,113 @@
+{
+  "phase": 7,
+  "analysis_scope": [
+    "TRAIN"
+  ],
+  "final_test_accessed": false,
+  "additional_model_runs": 0,
+  "cash_cost_usd": 0,
+  "source_evidence": {
+    "phase5_source_commit": "e54ce072a485f6e58e350a2e1fe7e495100815f3",
+    "phase6_source_commit": "8a9ccb7d56f9083837d150be116e9ed413b449a7",
+    "train_data_sha256": "0af7954617e81a26b5fda24a2923c68477792043ca2c464e00e17f62c319b290",
+    "val_data_sha256": "37e7187b1e3d8fdd463f1173f822da84fa227874a42b7441b0b169ddbb6a0cef",
+    "sft_per_question_sha256": "6761865a69712055386ca0a397831aafc36a13cd4748acb73ad558533992d033",
+    "phase5_reward_trace_sha256": "930caf7839b8624414e280c2b9908cbf8b5dfb9867e1362128bd1f15bd6843ad",
+    "phase6_reward_trace_sha256": "63d6c942bff685ecee32a0f309f6492181216c60ea15148364aa3c79b7b5bb96",
+    "phase5_selected_step": 300,
+    "phase6_selected_step": 300
+  },
+  "maximum_reward_screen": {
+    "phase5": {
+      "maximum_reward": 1.03,
+      "scanned": 750,
+      "distinct_added": 22,
+      "distinct_removed": 4,
+      "outer_order_omitted": 0,
+      "effective_row_cap_changed": 0
+    },
+    "phase6": {
+      "maximum_reward": 1.03,
+      "scanned": 608,
+      "distinct_added": 34,
+      "distinct_removed": 13,
+      "outer_order_omitted": 0,
+      "effective_row_cap_changed": 0
+    }
+  },
+  "confirmed_duplicate_row_mismatch": {
+    "question_id": "spider:05052",
+    "database": "device",
+    "question": "List the carriers of devices in ascending alphabetical order.",
+    "gold_sql": "SELECT Carrier FROM device ORDER BY Carrier ASC",
+    "generated_sql": "SELECT DISTINCT \"Carrier\" \nFROM \"device\" \nORDER BY \"Carrier\" ASC;",
+    "rollout_index_zero_based": 152,
+    "optimizer_step": 39,
+    "saved_credits": {
+      "raw_execution": 1.0,
+      "execution": 1.0,
+      "valid": 0.02,
+      "format": 0.01,
+      "penalty": 0.0,
+      "total": 1.03,
+      "flags": []
+    },
+    "source_snapshot_sha256": "870dbe835b44d96a5b961fb81885a1660088410c8fe712008f8a40691ce81d00",
+    "rows_added": 1,
+    "alternate_gold_row_count": 7,
+    "alternate_generated_row_count": 6,
+    "reward_with_alternate": {
+      "execution": 0.0,
+      "raw_execution": 1.0,
+      "valid": 0.02,
+      "format": 0.01,
+      "penalty": 0.0,
+      "flags": [
+        "counterfactual_mismatch"
+      ],
+      "total": 0.03
+    }
+  },
+  "withheld_examples": {
+    "empty_result": {
+      "question_id": "spider:05434",
+      "database": "shop_membership",
+      "question": "Show all cities without a branch having more than 100 memberships.",
+      "gold_sql": "SELECT city FROM branch EXCEPT SELECT city FROM branch WHERE membership_amount  >  100",
+      "generated_sql": "SELECT city FROM branch WHERE membership_amount  <  100",
+      "rollout_index_zero_based": 4,
+      "optimizer_step": 2,
+      "saved_credits": {
+        "raw_execution": 1.0,
+        "execution": 0.0,
+        "valid": 0.02,
+        "format": 0.01,
+        "penalty": 0.0,
+        "total": 0.03,
+        "flags": [
+          "empty_result_unverified"
+        ]
+      }
+    },
+    "row_cap": {
+      "question_id": "spider:04475",
+      "database": "network_2",
+      "question": "What are the names, ages, and jobs of all people who are friends with Alice for the longest amount of time?",
+      "gold_sql": "SELECT T1.name ,  T1.age ,  T1.job FROM Person AS T1 JOIN PersonFriend AS T2 ON T1.name  =  T2.name WHERE T2.friend =  'Alice' AND T2.year  =  (SELECT max(YEAR) FROM PersonFriend WHERE friend =  'Alice')",
+      "generated_sql": "SELECT DISTINCT T1.name ,  T1.age ,  T1.job FROM Person AS T1 JOIN PersonFriend AS T2 ON T1.name  =  T2.name WHERE T2.friend  =  'Alice' ORDER BY T2.year DESC LIMIT 1",
+      "rollout_index_zero_based": 624,
+      "optimizer_step": 157,
+      "saved_credits": {
+        "raw_execution": 1.0,
+        "execution": 0.0,
+        "valid": 0.02,
+        "format": 0.01,
+        "penalty": 0.0,
+        "total": 0.03,
+        "flags": [
+          "row_cap_unverified"
+        ]
+      }
+    }
+  }
+}

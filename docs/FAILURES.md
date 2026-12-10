@@ -206,3 +206,208 @@ From the free CPU runtime, Gemini model metadata returned HTTP 200. The
 synthetic generation request timed out after 25 seconds. No VAL response
 or hosted cost was recorded.
 [Run verification](../results/phase03_verification_20261205.json)
+
+## Phase 3 Kaggle validation preparation (2026-12-06 IST)
+
+Kaggle version 4 completed the frozen SFT schedule at optimizer step 807.
+The post-training step `prepare_val_t4.py` exited with status 1 before
+prediction generation. The notebook recorded the command failure and saved
+the final adapter and complete checkpoint. The saved report did not capture
+the underlying traceback.
+
+[Verified training and failure receipt](../results/phase3_kaggle_v4_training_verified.json)
+
+## Baseline replay checks for Phase 3
+
+The first desktop replay read SQLite snapshots through the Windows mount. Its zero-shot count was 1,458. The repository's few-shot prediction snapshot covered 600 IDs, so the evaluator rejected that input. A replay on checksum-matched Linux copies using the full archived predictions reproduced 1,492 zero-shot and 1,458 few-shot correct answers. The saved baseline figures underpin the paired SFT comparisons.
+
+[Phase 3 validation receipt](../results/phase3_kaggle_val_verified.json)
+
+## Phase 4 reward coverage
+
+The preliminary robust reward withheld execution credit from 5 valid empty reference queries in the frozen TRAIN sample. The final rule grants credit when the executed answer matches the reference query and the results agree. Different empty queries still require an alternate witness.
+
+[Validation receipt](../results/phase4_reward_validation_20261207.json)
+
+## Phase 4 single-snapshot false positives
+
+The prior reward treated a computed constant as data-dependent, counted
+a constant-only CTE as a table read, and failed to flag a removed outer row
+cap. Each could receive full execution credit on a coincidentally matching
+fixture. The hardened reward withholds execution credit for these cases.
+
+[Reward hardening receipt](../results/phase4_reward_hardening_20261207.json)
+
+## Phase 5 archive preflight
+
+Selecting SQLite members by basename found duplicate names in the pinned
+Spider and BIRD archives. The preflight stopped before GPU submission.
+The full-run restore now requires the exact TRAIN-directory suffix and
+checks every restored file against the frozen audit.
+
+## Phase 7 diagnostic coverage
+
+The three saved VAL runs recorded a SQL error status without detailed
+SQLite diagnostic messages. Examples can be reviewed from the saved
+SQL strings, while the aggregate taxonomy keeps SQL errors together.
+Gold-execution availability varies between runs, so the report shows
+both the full paired result and the shared-gold sensitivity analysis.
+
+[Phase 7 analysis](WHAT_THE_MODEL_LEARNED_TO_CHEAT.md)
+
+The initial native-Windows test run hit platform-dependent SQLite
+resource controls and filesystem assumptions. The Ubuntu-24.04 WSL
+rerun passed all 140 tests with the locked test dependencies. Phase 7
+evidence replay also reproduced the saved audit byte for byte.
+
+## Phase 8 missing cost evidence
+
+The working few-shot JSONL was an intermediate 600-row snapshot. The
+checksum-matched complete archive supplied timing and tokens for all
+2,304 questions. Prompting cash costs were unmeasured in the saved
+evaluations. The existing hosted generation timeout still leaves
+Gemini cost and accuracy pending.
+
+[Phase 8 report](PHASE8_COST_EFFICIENCY.md)
+
+## Gemini free-tier generation recheck, 9 December 2026
+
+Google AI Studio showed Free tier, no linked billing account and a
+20-request daily limit for Gemini 3.8 Flash. The existing Colab secret
+authenticated the model metadata request. A synthetic generation request
+timed out after 25.03 seconds. The recheck cost USD 0 and added zero
+benchmark predictions. At one request per question, the 2,304-question
+VAL split requires at least 116 daily quota periods at this limit.
+
+[Live recheck receipt](../results/phase0_8_live_recheck_20261209.json)
+
+## Gold-query diagnostic replay on 9 December 2026
+
+The desktop replay lacked checksum-matched snapshots for 318 saved failures
+across 20 BIRD TRAIN databases. It reproduced all 352 saved SQLite error
+messages. Raising the limits for diagnostics allowed 27 of 50 available
+resource cases to execute. The near-100% execution target remains unmet on the
+frozen audit.
+[Paired replay receipt](../results/phase1_gold_diagnostic_closeout_20261209.json)
+
+## Frozen Gemini VAL recheck on 9 December 2026
+
+The first checksum-matched VAL request returned HTTP 503 `UNAVAILABLE`
+in 0.72 seconds. The identical retry returned the same status in 0.55
+seconds. The Free project still has a 20-request daily limit and the hosted
+run still has zero predictions.
+[Hosted recheck receipt](../results/phase2_gemini_val_recheck_20261209.json)
+
+## Counterfactual row caps on 9 December 2026
+
+The frozen reward awarded execution credit in eight designed cases where
+added or removed finite row caps agreed on small snapshots but disagreed
+on the full source database. The stricter counterfactual entry point
+withheld execution credit in all eight cases. The false positives came
+from audit controls, with the trained models outside this check.
+[Paired reward audit](../results/phase4_train_counterfactuals_20261209.json)
+
+## Phase 5 Colab input recovery on 9 December 2026
+
+The first free Colab session expired before training. In the replacement
+session, the approved input archive reached private Drive. The first read-only
+mount returned `mount failed` and the retry returned `credential propagation
+was unsuccessful`. A direct upload to the replacement session completed.
+Two launch attempts stopped during setup. The first used a mistyped expected
+manifest digest. The second assumed an `origin` remote was configured. The
+recovery read the digest from the saved Phase 5 receipt, verified all eight
+archive files, and fetched the exact runner commit by repository URL.
+The runner later verified the full cache and logged seed 43 optimizer steps
+under the frozen configuration. The setup failures stopped before training.
+
+[Input recovery receipt](../results/phase5_colab_input_recovery_20261209.json)
+
+## Colab checkpoint download preflight on 9 December 2026
+
+Colab's file context menu and `files.download` did not produce an observable
+download for the public seed 43 experiment config. The authenticated kernel
+proxy displayed a blank frame for the same file. These checks used the small
+published config while seed 43 trained.
+
+The user approved writing the checkpoint and its checksum to private Drive.
+Automatic approval review rejected continuing on Google's additional consent
+screen because it requested access outside Drive. The prompt was cancelled.
+Training and checkpoint packaging in the Colab session continued.
+
+[Checkpoint recovery test receipt](../results/phase5_checkpoint_recovery_tests_20261209.json)
+
+The actual step 150 archive was created and passed checksum, trainer state,
+and log-prefix verification inside Colab. The official file-browser download
+still yielded no observable download event. A copy outside the runtime
+remains unverified.
+
+[Step 150 archive verification](../results/phase5_seed43_checkpoint150_20261210.json)
+
+## Phase 5 seed 43 free GPU interruption on 10 December 2026
+
+The last saved Colab output covers 244 of 300 planned optimizer steps,
+after 6,394 seconds between the first and last optimizer logs. Colab
+disconnected the runtime and refused a new free GPU due to usage limits.
+The step 150 checkpoint was verified inside the old session and was
+unavailable for resume at the follow-up. No completed seed 43 training
+manifest or VAL result was verified. The Kaggle notebook editor also
+showed a low-quota warning. This attempt cost USD 0.
+
+[Free GPU interruption receipt](../results/phase5_seed43_colab_quota_20261210.json)
+
+## Phase 6 follow-up GPU availability on 10 December 2026
+
+The reward ablation's saved launch receipt covers setup. No verified
+training or VAL artifact was recovered for that trial. Colab refused a free
+GPU on reconnect. Kaggle's last displayed quota was below the GPU time
+observed for the matched reference, and its editor still showed a low-quota
+warning. The lower-KL trial was deferred. These trials have no VAL scores.
+
+[Reward launch receipt](../results/grpo_followup_colab_launch_20261209.json) · [Closeout receipt](../results/phase6_ablations_closeout_20261210.json)
+
+## Maximum-reward duplicate-row false positive on 10 December 2026
+
+A saved Phase 6 TRAIN completion added `DISTINCT` and earned 1.03 because
+the released snapshot had matching results. A valid alternate with one
+additional device exposed seven gold rows and six generated rows. The
+scorer with that alternate assigned 0.03 and flagged the mismatch. This
+replicates a false positive in an actual saved rollout.
+
+[TRAIN counterfactual receipt](../results/phase7_train_shortcuts_20261210.json)
+
+## Alternate free GPU signup check on 10 December 2026
+
+The Saturn Cloud Hosted Free registration page returned HTTP 403 in the
+cloud browser. Free GPU availability on that account could not be
+verified. The existing Kaggle account showed 52 minutes of free GPU time
+and displayed its next reset time.
+
+[GPU quota and signup check](../results/grpo_followup_free_gpu_quota_20261210.json)
+
+## Phase 8 frontier cost measurement
+
+The seven local configuration rows reproduced from archived validation
+telemetry. The hosted comparison still has zero predictions after the
+two saved HTTP 503 responses. The inspected Google Gen AI SDK 3.8.0
+local-tokenizer registry lacks the configured Gemini 3.8 Flash model.
+The pricing scenarios therefore use matching Qwen prompt counts as a proxy.
+Observed Gemini accuracy, latency and cost per 1,000 queries are unavailable.
+
+[Phase 8 closeout](../results/phase8_closeout_20261210.json) · [Google Gen AI SDK 3.8.0](https://pypi.org/project/google-genai/3.8.0/)
+
+## Non-GPU readiness recheck on 10 December 2026
+
+The Gemini CPU recheck produced another HTTP 503, and the Free-tier
+dashboard still showed 20 requests per day. The targeted gold replay
+found 15 more successful executions under relaxed limits than under the
+original limits within the same 24-case sample. The frozen benchmark
+score and hosted prediction count are recorded in the readiness receipt.
+
+[Readiness review](PHASE0_8_READINESS.md)
+
+## Phase 9 free GPU preflight on 10 December 2026
+
+Colab declined the T4 connection due to usage limits. Kaggle showed
+52 minutes available. This falls below the estimated generation time for
+the three-system comparison. No final data was opened and the GPU run
+has not started. [Preflight receipt](../results/phase9_preflight_20261210.json)

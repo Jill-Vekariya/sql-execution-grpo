@@ -1,7 +1,7 @@
 # Saved gold-query failure analysis
 
 All 720 failures from the saved 16,371-query TRAIN/VAL audit are accounted for exactly once.
-This report classifies saved evidence. It runs no queries and opens no final-test content.
+The classification uses saved evidence. The replays use checksum-verified SQLite snapshots from official TRAIN.
 
 | Observed mechanism | Queries |
 |---|---:|
@@ -83,3 +83,54 @@ replay reproduced all 352 error messages. The latest desktop checkout lacked
 the 20 BIRD databases needed to replay the other 318 saved failures.
 The frozen audit score and benchmark denominator were preserved.
 [Desktop replay summary](../results/phase03_verification_20261205.json)
+
+## Paired resource-limit replay on 9 December 2026
+
+The desktop replay covered 402 failures and reproduced the original SQLite
+error message for all 352 SQL errors. Under the original limits, all 50
+available resource-failure queries still hit a limit. The diagnostic limits
+allowed 27 of those 50 to execute. The other 23 still reached a limit.
+The 318 cases outside this replay require 20 additional BIRD TRAIN snapshots.
+
+An independent Spider replay used four verified snapshots and source
+annotations matched to the frozen TRAIN and VAL manifests. It reproduced all
+three Spider SQL errors. Its six row-limit cases executed under the diagnostic
+limits. These nine cases overlap the desktop replay.
+
+After restoring two more BIRD TRAIN snapshots, the independent replay covered
+five additional cases absent from the desktop run. All five reached the
+original row limit and executed under the diagnostic limits. Across the
+two runtimes, 407 distinct failures were replayed and 313 resource-limit cases
+remain outside the new replays.
+
+Even if all 368 original resource failures recovered and the 352 SQL errors
+persisted, the result would be 16,019 of 16,371, or 97.85%. The frozen gold
+execution result is 15,651 of 16,371 (95.60%). Correcting released SQL or its
+database snapshots would change the benchmark and require annotation review.
+
+```sh
+uv run --no-sync python scripts/recheck_gold_failures.py \
+  --data-root /path/to/train-checkout --output /tmp/gold_recheck_paired.json \
+  --probe-resource-limits
+```
+
+[Paired replay and test receipt](../results/phase1_gold_diagnostic_closeout_20261209.json)
+
+## Targeted BIRD replay on 10 December 2026
+
+Three additional local snapshots matched the recorded official TRAIN
+SHA-256 digests. The replay covered 24 saved resource failures across
+`sales`, `movielens`, and `public_review_platform`. One query executed
+under the original limits. Sixteen executed under the diagnostic limits,
+including the query that already succeeded under the original limits.
+The other eight still hit resource limits. The benchmark retains the
+original executable count of **15,651 of 16,371**.
+
+```bash
+PYTHONPATH=src uv run --no-sync python scripts/recheck_gold_failures.py \
+  --data-root /path/to/train-checkout --output /tmp/gold_replay_20261210.json \
+  --database bird:sales --database bird:movielens \
+  --database bird:public_review_platform --probe-resource-limits
+```
+
+[Targeted replay with per-query outcomes](../results/phase1_targeted_gold_replay_20261210.json)
