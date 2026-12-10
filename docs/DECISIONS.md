@@ -405,3 +405,14 @@ at the user's request and is unavailable for resume. A new seed 43 run
 requires a free GPU allocation and the same verified TRAIN and VAL inputs.
 
 [Free GPU interruption receipt](../results/phase5_seed43_colab_quota_20261210.json)
+
+## Phase 6 ablations under the free GPU budget
+
+Use the matched base-initialization run as the completed Phase 6 ablation.
+Compare the full frozen VAL split at both checkpoints and record the
+shared gold-success subset as a sensitivity check. The reference and
+candidate use equal optimizer-step and rollout budgets. Report measured
+GPU-hours for each run. Defer the reward and KL trials until free capacity
+can support the same protocol, starting with the reward trial.
+
+[Phase 6 report](PHASE6_BASE_GRPO.md) · [Closeout receipt](../results/phase6_ablations_closeout_20261210.json)

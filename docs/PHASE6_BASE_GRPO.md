@@ -29,7 +29,11 @@ Base-initialized GRPO selected step 300. SFT-initialized GRPO selected step 300.
 
 Phase 6 recorded 2.0336 training GPU-hours and 2.3316 VAL generation GPU-hours. Cash cost was USD 0. The final test set remains sealed.
 
-[Verified receipt](../results\phase6_base_grpo_verified_20261208.json) · [Per-step metrics](../results\phase6_base_grpo_steps_20261208.jsonl)
+Among the 2,282 questions where gold SQL executed in both step 300 runs,
+base initialization scored 2.32 percentage points lower, with a paired
+95% interval of −4.42 to −0.44 points. The comparison covers one seed.
+
+[Verified receipt](../results/phase6_base_grpo_verified_20261208.json) · [Per-step metrics](../results/phase6_base_grpo_steps_20261208.jsonl)
 
 ## Checkpoint accuracy and run provenance
 
@@ -41,3 +45,20 @@ Phase 6 recorded 2.0336 training GPU-hours and 2.3316 VAL generation GPU-hours. 
 TRAIN version 2 and VAL version 1 ran on free Kaggle Tesla T4. Both used the pinned Phase 6 run source in the receipt.
 
 The verifier compares LoRA target module lists independently of serialization order. The two phases recorded the same target names and LoRA settings.
+
+## Status of the planned ablations on 10 December 2026
+
+| Priority | Ablation | Status |
+| --- | --- | --- |
+| 1 | Base vs SFT initialization | Verified at steps 150 and 300 on all 2,304 validation questions. |
+| 2 | Remove validity bonus and output-length penalty | Setup was observed. No verified training or VAL result is available. |
+| 3 | Reduce KL coefficient from 0.04 to 0.02 | Deferred for free GPU availability. |
+
+The matched Phase 5 reference used about 4.22 GPU-hours for training and both
+VAL generations. Colab refused a new free GPU due to usage limits, and the
+last shown Kaggle quota was 51 minutes on 9 December. The connected PC has
+Intel Iris Xe graphics. Both additional trials remain dependent on a free
+GPU allocation. The reward trial retains the timeout penalty and hard
+output limit, and the KL trial retains four generations per step.
+
+[Closeout receipt](../results/phase6_ablations_closeout_20261210.json) · [Follow-up plan](GRPO_FOLLOWUPS.md)

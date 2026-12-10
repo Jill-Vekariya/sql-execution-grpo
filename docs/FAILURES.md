@@ -354,3 +354,13 @@ manifest or VAL result was verified. The Kaggle notebook editor also
 showed a low-quota warning. This attempt cost USD 0.
 
 [Free GPU interruption receipt](../results/phase5_seed43_colab_quota_20261210.json)
+
+## Phase 6 follow-up GPU availability on 10 December 2026
+
+The reward ablation's saved launch receipt covers setup. No verified
+training or VAL artifact was recovered for that trial. Colab refused a free
+GPU on reconnect. Kaggle's last displayed quota was below the GPU time
+observed for the matched reference, and its editor still showed a low-quota
+warning. The lower-KL trial was deferred. These trials have no VAL scores.
+
+[Reward launch receipt](../results/grpo_followup_colab_launch_20261209.json) · [Closeout receipt](../results/phase6_ablations_closeout_20261210.json)
