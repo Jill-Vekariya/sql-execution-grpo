@@ -1,0 +1,22 @@
+{
+  "date_ist": "2026-12-10",
+  "provider": "Kaggle free GPU",
+  "observation_source": "Notebook editor, Session options, Accelerator quota tooltip",
+  "displayed_accelerator": "GPU T4 x2",
+  "displayed_quota_used_hhmm": "29:08",
+  "displayed_quota_total_hours": 30,
+  "quota_remaining_minutes": 52,
+  "displayed_reset_at_ist": "2026-12-12T05:30:00+05:30",
+  "cash_budget_usd": 0,
+  "cash_cost_usd": 0,
+  "new_gpu_session_started": false,
+  "final_test_accessed": false,
+  "next_trial": "without-valid-and-length",
+  "matched_reference": "results/phase5_grpo_full_verified_20261207.json",
+  "matched_reference_training_gpu_hours": 1.9352415002655556,
+  "matched_reference_val_generation_gpu_hours": 2.280803507132778,
+  "saturn_hosted_free_signup_http_status_in_cloud_browser": 403,
+  "saturn_live_gpu_allocation_verified": false,
+  "provider_selection_cpu_preflight_passed": true,
+  "pytest_passed": 151
+}

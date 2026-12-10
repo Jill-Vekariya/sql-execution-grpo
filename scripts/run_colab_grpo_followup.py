@@ -1,4 +1,4 @@
-"""Run one budget-approved GRPO follow-up on a free, single-T4 Colab runtime."""
+"""Run one GRPO follow-up on a confirmed free T4 runtime."""
 import argparse
 from datetime import datetime, timezone
 import json
@@ -19,6 +19,7 @@ TRIALS = {
     "seed-43": {"seed": 43},
     "seed-44": {"seed": 44},
 }
+PROVIDERS = {"colab": "Google Colab free T4", "kaggle": "Kaggle free T4"}
 
 
 def training_inputs(config, manifest_path, expected_trial, expected_config_sha256, source_commit):
@@ -40,6 +41,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("stage", choices=("training", "validation"))
     parser.add_argument("trial", choices=TRIALS)
+    parser.add_argument("--provider", choices=PROVIDERS, default="colab")
     parser.add_argument("--inputs", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--work-dir", type=Path,
@@ -48,10 +50,10 @@ def main():
     parser.add_argument("--resume-archive", type=Path, help="Private step 150 trainer-state archive")
     parser.add_argument("--resume-archive-sha256")
     parser.add_argument("--free-runtime-confirmed", action="store_true",
-                        help="Confirm the Colab session shows zero compute units and a free T4")
+                        help="Confirm a T4 allocation with no cash charges")
     args = parser.parse_args()
     if not args.free_runtime_confirmed:
-        parser.error("Verify the free Colab T4 allocation before running")
+        parser.error("Verify the free T4 allocation before running")
     if args.stage == "validation" and args.training_manifest is None:
         parser.error("--training-manifest is required for validation")
     if bool(args.resume_archive) != bool(args.resume_archive_sha256):
@@ -71,12 +73,12 @@ def main():
         work.mkdir(parents=True, exist_ok=True)
     base_config = read_json(CONFIG)
     config = {**base_config, **TRIALS[args.trial],
-              "profile": f"colab_free_t4_grpo_{args.trial}"}
+              "profile": f"{args.provider}_free_t4_grpo_{args.trial}"}
     config_path = output / "experiment_config.json"
     write_json(config_path, config)
     source_commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     receipt = {
-        "kind": args.stage, "trial": args.trial, "provider": "Google Colab free T4",
+        "kind": args.stage, "trial": args.trial, "provider": PROVIDERS[args.provider],
         "run_source_commit": source_commit, "phase5_config_sha256": sha256(CONFIG),
         "config_sha256": sha256(config_path), "cash_budget_usd": 0, "final_test_accessed": False,
         "stage": "input_verification", "status": "failed", "started_utc": datetime.now(timezone.utc).isoformat(),

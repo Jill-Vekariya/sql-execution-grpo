@@ -429,3 +429,13 @@ alongside the historical reward and keep the paired VAL verdicts tied to
 their original receipts.
 
 [Phase 7 analysis](WHAT_THE_MODEL_LEARNED_TO_CHEAT.md) · [TRAIN evidence](../results/phase7_train_shortcuts_20261210.json)
+
+## Free GPU allocation for the remaining ablations
+
+Use the existing Kaggle free T4 allowance for the next matched ablation.
+The 10 December quota check showed 52 minutes available and a scheduled
+reset on 12 December at 05:30 IST. The reference training stage used
+1.94 GPU-hours. Start the reward ablation after a sufficient allocation is
+visible and keep the existing matched TRAIN and VAL protocol.
+
+[Quota receipt](../results/grpo_followup_free_gpu_quota_20261210.json) · [Kaggle follow-up workflow](GRPO_FOLLOWUPS.md)

@@ -374,3 +374,12 @@ scorer with that alternate assigned 0.03 and flagged the mismatch. This
 replicates a false positive in an actual saved rollout.
 
 [TRAIN counterfactual receipt](../results/phase7_train_shortcuts_20261210.json)
+
+## Alternate free GPU signup check on 10 December 2026
+
+The Saturn Cloud Hosted Free registration page returned HTTP 403 in the
+cloud browser. Free GPU availability on that account could not be
+verified. The existing Kaggle account showed 52 minutes of free GPU time
+and displayed its next reset time.
+
+[GPU quota and signup check](../results/grpo_followup_free_gpu_quota_20261210.json)

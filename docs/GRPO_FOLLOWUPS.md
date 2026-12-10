@@ -58,3 +58,33 @@ displayed an estimated runtime of up to 4 hours 30 minutes. This estimate
 can change. Use a verified free allocation for each stage.
 
 The final test set stays sealed until Phase 9.
+
+## Run the reward ablation on Kaggle's free quota
+
+On 10 December 2026, the Kaggle editor showed 29 hours 8 minutes used out
+of 30 hours. It showed the next reset on 12 December 2026 at 05:30 IST.
+The matched reference used 1.94 training GPU-hours and 2.28 GPU-hours
+for both VAL generations. Check the available free quota and T4
+allocation before each stage. Run the reward ablation first.
+
+Attach the verified private SFT output and Phase 5 TRAIN output as Kaggle
+inputs. Use the same source commit for TRAIN and VAL. Save the completed
+TRAIN notebook output as a private version and attach it to the VAL job.
+
+```sh
+PYTHONPATH=src python scripts/run_colab_grpo_followup.py training without-valid-and-length \
+  --provider kaggle --inputs /kaggle/input --output /kaggle/working/reward_ablation_train \
+  --work-dir /kaggle/temp/reward_ablation_train --free-runtime-confirmed
+
+PYTHONPATH=src python scripts/run_colab_grpo_followup.py validation without-valid-and-length \
+  --provider kaggle --inputs /kaggle/input --output /kaggle/working/reward_ablation_val \
+  --work-dir /kaggle/temp/reward_ablation_val --training-manifest "$TRAINING_MANIFEST" \
+  --free-runtime-confirmed
+```
+
+Set `TRAINING_MANIFEST` to the mounted `colab_grpo_manifest.json` from
+the completed TRAIN notebook output. The follow-up runner verifies the
+required input hashes and the original question schedule. Repeat with `lower-kl`
+and separate output directories when the free quota can cover both stages.
+
+[Observed Kaggle quota](../results/grpo_followup_free_gpu_quota_20261210.json)
