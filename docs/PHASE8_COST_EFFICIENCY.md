@@ -16,7 +16,7 @@ is sealed for Phase 9.
 | Phase 5 GRPO from SFT, step 300 (selected) | 67.23% [61.31%, 73.52%] | 1.9352 | 0.00 | 0.00 | +2.47 | 0.00 | Unavailable |
 | Phase 6 GRPO from base, step 150 | 64.80% [59.26%, 70.25%] | 2.0336 | 0.00 | 0.00 | +0.04 | 0.00 | Unavailable |
 | Phase 6 GRPO from base, step 300 (selected) | 64.93% [59.42%, 70.51%] | 2.0336 | 0.00 | 0.00 | +0.17 | 0.00 | Unavailable |
-| Hosted gemini-3.8-flash | Pending | ? | ? | Unmeasured | Pending | Unavailable | Unavailable |
+| Hosted gemini-3.8-flash | Pending | 0.0000 | 0.00 | Unmeasured | Pending | Unavailable | Unavailable |
 
 TRAIN shows the measured training stage for each configuration. The two
 checkpoints in a GRPO run share the same full training cost. The Phase 5
@@ -39,6 +39,14 @@ VAL point gained over zero-shot were **6.89** for SFT and
 **7.06** for the selected Phase 5 checkpoint. These ratios use the
 observed single-seed scores and exclude upstream pretraining.
 
+The selected GRPO run added **1.94 TRAIN GPU-hours** over SFT for an
+observed **+0.22 pp** gain, with a paired 95% interval of **−0.58 to +1.06
+pp**. The point estimate is **8.92 extra TRAIN GPU-hours per observed
+accuracy point gained**. The interval spans zero, so the data leave the
+direction of the gain uncertain. The cash increase was USD 0, which makes
+the accuracy gain per additional cash dollar undefined.
+[Incremental cost and paired evidence](../results/phase8_closeout_20261210.json)
+
 ## Measured inference timing
 
 | Configuration | Mean generation batch wall time (s) | Amortized generation (s/query) | Mean output tokens | Batches |
@@ -50,7 +58,7 @@ observed single-seed scores and exclude upstream pretraining.
 | Phase 5 GRPO from SFT, step 300 (selected) | 13.92 | 1.74 | 48.34 | 288 |
 | Phase 6 GRPO from base, step 150 | 14.41 | 1.80 | 48.72 | 288 |
 | Phase 6 GRPO from base, step 300 (selected) | 14.30 | 1.79 | 48.59 | 288 |
-| Hosted gemini-3.8-flash | Unmeasured | Unmeasured | Unmeasured | ? |
+| Hosted gemini-3.8-flash | Unmeasured | Unmeasured | Unmeasured | Unmeasured |
 
 The saved per-question generation latency is the wall time of its
 shared batch. The amortized value counts each batch once, sums the
@@ -60,6 +68,11 @@ throughput. The timings reflect the recorded sessions and prompts.
 Few-shot averaged **3.39 s/query** versus **1.48** for zero-shot.
 The selected Phase 5 checkpoint averaged **1.74 s/query** versus **1.89** for
 SFT. These are descriptive differences across saved runs.
+
+The verified generation batches sum to **0.9466 hours** for zero-shot
+and **2.1681 hours** for few-shot. These are generation wall times. The
+archived prompting cash fields and total allocation times are unavailable.
+[Batch timing evidence](../results/phase8_closeout_20261210.json)
 
 ## Total resources used by the recorded runs
 
@@ -73,11 +86,43 @@ The totals reflect one SFT VAL pass and both checkpoint passes for
 each GRPO run. The Phase 3 receipt separately records at least **1.9954 hours**
 of elapsed training time from discarded attempts, outside the table totals.
 
+The interrupted seed 43 run reached **244 of 300** logged optimizer
+steps, with **at least 1.7761 hours** between its first and last verified
+optimizer logs. It cost USD 0 and produced no verified VAL score. Log
+span is a lower bound for the separate interrupted attempt.
+[Interrupted run and accounting](../results/phase8_closeout_20261210.json)
+
 ## Hosted comparator
 
-The saved Gemini generation check timed out and the hosted run has
-zero completed VAL predictions. Its accuracy, latency, and cost per
-1,000 queries are pending. [Hosted baseline evidence](PHASE2_BASELINES.md)
+The latest Gemini generation check returned HTTP 503 twice. The hosted
+run has **zero** completed VAL predictions, so measured accuracy, latency,
+and cost per 1,000 queries are unavailable. Google publishes USD 0 for
+eligible Standard requests on the Free tier. At the observed account quota
+of 20 requests per day, 1,000 successful queries require at least 50
+quota days and the full VAL split requires at least 116. These bounds
+assume each request succeeds. [Hosted baseline evidence](PHASE2_BASELINES.md)
+
+### Gemini published-rate scenarios
+
+The Standard text list price through 31 December 2026 is **USD 0.75 per
+million input tokens** and **USD 3.75 per million output tokens**, including
+thinking tokens. Google publishes twice those rates from 1 January 2027.
+[Gemini Developer API pricing](https://aistudio.google.com/docs/pricing#gemini-3.8-flash)
+
+The estimate uses the **594.75-token** mean of the exact frozen zero-shot
+prompts under Qwen's tokenizer as an input proxy. Gemini's tokenizer and
+actual billable output lengths can differ. The scenarios assume uncached
+text requests, and each output assumption includes thinking tokens.
+
+| Assumed billable output tokens per query | Estimated USD / 1,000 through 31 Dec 2026 | Estimated USD / 1,000 from 1 Jan 2027 |
+| ---: | ---: | ---: |
+| 64 | 0.69 | 1.37 |
+| 128 | 0.93 | 1.85 |
+| 256 | 1.41 | 2.81 |
+| 512 | 2.37 | 4.73 |
+
+These scenarios were calculated offline and cash spend for the analysis
+was USD 0. [Rate assumptions and calculations](../results/phase8_closeout_20261210.json)
 
 ## Reproduce
 
@@ -92,6 +137,9 @@ uv run --no-sync python scripts/report_phase8_cost_efficiency.py \
   --sft-predictions "$SFT_PREDICTIONS" --phase5-root "$PHASE5_ARTIFACT_ROOT" \
   --phase6-root "$PHASE6_ARTIFACT_ROOT" \
   --output results/phase8_cost_efficiency_20261209.json
+
+PYTHONPATH=src uv run --no-sync python scripts/report_phase8_closeout.py \
+  --output results/phase8_closeout_20261210.json
 ```
 
-[Numerical evidence](../results/phase8_cost_efficiency_20261209.json) ? [Phase 3 SFT](PHASE3_CLOSEOUT.md) ? [Phase 5 GRPO](PHASE5_GRPO_FULL.md) ? [Phase 6 ablation](PHASE6_BASE_GRPO.md)
+[Numerical evidence](../results/phase8_cost_efficiency_20261209.json) · [Phase 3 SFT](PHASE3_CLOSEOUT.md) · [Phase 5 GRPO](PHASE5_GRPO_FULL.md) · [Phase 6 ablation](PHASE6_BASE_GRPO.md)

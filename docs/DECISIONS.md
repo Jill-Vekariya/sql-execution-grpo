@@ -439,3 +439,14 @@ reset on 12 December at 05:30 IST. The reference training stage used
 visible and keep the existing matched TRAIN and VAL protocol.
 
 [Quota receipt](../results/grpo_followup_free_gpu_quota_20261210.json) · [Kaggle follow-up workflow](GRPO_FOLLOWUPS.md)
+
+## Phase 8 incremental cost and hosted price scenarios
+
+Report additional GRPO TRAIN GPU-hours against the paired VAL gain over
+SFT and retain the interval for that gain. Count the interrupted seed 43
+log span as a separate lower bound. For Gemini, use the published
+Standard rates and observed Qwen token counts on matching prompts to
+illustrate cost sensitivity to output length. Preserve unmeasured Gemini
+fields for accuracy, latency and inference cash.
+
+[Phase 8 report](PHASE8_COST_EFFICIENCY.md) · [Closeout results](../results/phase8_closeout_20261210.json)

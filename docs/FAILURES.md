@@ -383,3 +383,14 @@ verified. The existing Kaggle account showed 52 minutes of free GPU time
 and displayed its next reset time.
 
 [GPU quota and signup check](../results/grpo_followup_free_gpu_quota_20261210.json)
+
+## Phase 8 frontier cost measurement
+
+The seven local configuration rows reproduced from archived validation
+telemetry. The hosted comparison still has zero predictions after the
+two saved HTTP 503 responses. The inspected Google Gen AI SDK 3.8.0
+local-tokenizer registry lacks the configured Gemini 3.8 Flash model.
+The pricing scenarios therefore use matching Qwen prompt counts as a proxy.
+Observed Gemini accuracy, latency and cost per 1,000 queries are unavailable.
+
+[Phase 8 closeout](../results/phase8_closeout_20261210.json) · [Google Gen AI SDK 3.8.0](https://pypi.org/project/google-genai/3.8.0/)

@@ -1,0 +1,99 @@
+{
+  "phase": 8,
+  "date_ist": "2026-12-10",
+  "final_test_accessed": false,
+  "cash_cost_usd_for_closeout": 0,
+  "new_model_runs": 0,
+  "validation_questions_per_system": 2304,
+  "saved_cost_report_sha256": "b10a2e5c04db14896073ad8c7dbc74f50dde07f9bd14f28c1341787ad5dfe588",
+  "generation_batch_wall_hours_for_prompted_qwen": {
+    "Qwen zero-shot": 0.9465702165627782,
+    "Qwen few-shot": 2.1681410744252783
+  },
+  "grpo_increment_over_sft": {
+    "observed_accuracy_gain_pp": 0.2170138888888889,
+    "paired_ci95_pp": [
+      -0.5818956057885205,
+      1.0567143924492624
+    ],
+    "extra_training_gpu_hours": 1.9352415002655556,
+    "training_gpu_hours_per_observed_accuracy_point": 8.91759283322368,
+    "extra_pipeline_cash_usd": 0.0
+  },
+  "interrupted_seed43": {
+    "verified_optimizer_steps": 244,
+    "planned_optimizer_steps": 300,
+    "elapsed_gpu_runtime_hours_lower_bound": 1.7761222222222222,
+    "cash_cost_usd": 0,
+    "validation_accuracy": null
+  },
+  "frontier": {
+    "model": "gemini-3.8-flash",
+    "completed_val_predictions": 0,
+    "measured_accuracy": null,
+    "measured_usd_per_1000_queries": null,
+    "published_free_tier_usd_per_1000_eligible_queries": 0,
+    "last_observed_daily_request_quota": 20,
+    "minimum_quota_days_for_1000_queries": 50,
+    "minimum_quota_days_for_full_val": 116,
+    "latest_generation_http_statuses": [
+      503,
+      503
+    ],
+    "latest_attempt_cash_usd": 0,
+    "paid_scenario_only": {
+      "provider_pricing_url": "https://aistudio.google.com/docs/pricing#gemini-3.8-flash",
+      "rate_check_date_ist": "2026-12-10",
+      "tier": "Standard, uncached text",
+      "usd_per_million_tokens": {
+        "through_2026_12_31": {
+          "input": 0.75,
+          "output_including_thinking": 3.75
+        },
+        "from_2027_01_01": {
+          "input": 1.5,
+          "output_including_thinking": 7.5
+        }
+      },
+      "mean_input_tokens_per_query_proxy": 594.7465277777778,
+      "input_proxy_source": "Qwen zero-shot token counts for the same frozen prompt text",
+      "provider_requests": 0,
+      "estimates": [
+        {
+          "assumed_billable_output_tokens_per_query": 64,
+          "estimated_usd_per_1000_queries": {
+            "through_2026_12_31": 0.6860598958333334,
+            "from_2027_01_01": 1.3721197916666668
+          }
+        },
+        {
+          "assumed_billable_output_tokens_per_query": 128,
+          "estimated_usd_per_1000_queries": {
+            "through_2026_12_31": 0.9260598958333334,
+            "from_2027_01_01": 1.8521197916666667
+          }
+        },
+        {
+          "assumed_billable_output_tokens_per_query": 256,
+          "estimated_usd_per_1000_queries": {
+            "through_2026_12_31": 1.4060598958333335,
+            "from_2027_01_01": 2.812119791666667
+          }
+        },
+        {
+          "assumed_billable_output_tokens_per_query": 512,
+          "estimated_usd_per_1000_queries": {
+            "through_2026_12_31": 2.3660598958333336,
+            "from_2027_01_01": 4.732119791666667
+          }
+        }
+      ]
+    }
+  },
+  "source_evidence": {
+    "results/phase8_cost_efficiency_20261209.json": "b10a2e5c04db14896073ad8c7dbc74f50dde07f9bd14f28c1341787ad5dfe588",
+    "results/phase5_grpo_full_verified_20261207.json": "c8dc3ae61d97c8427dd0362bb082a01ecbe99579fce50926679bfd9ccc9d4428",
+    "results/phase2_gemini_val_recheck_20261209.json": "53ae3608df964d1c56525afd3f5d6b7faf6f076db6295aaa80518c605280b7ee",
+    "results/phase5_seed43_colab_quota_20261210.json": "b6a824b93a1dd8c0292bf2d6a263e8b567e72a30c6bfc1a0c599e44cec79be6c"
+  }
+}
