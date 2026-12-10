@@ -61,6 +61,8 @@ def main():
     parser.add_argument("--data-root", type=Path, required=True, help="Checkout with original TRAIN data")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--workers", type=int, default=4)
+    parser.add_argument("--database", action="append", metavar="DATASET:DB_ID",
+                        help="Replay failures for one database. Repeat to select several.")
     parser.add_argument("--probe-resource-limits", action="store_true",
                         help="Replay original resource failures again using the saved diagnostic limits")
     args = parser.parse_args()
@@ -80,6 +82,10 @@ def main():
     queries = [json.loads(line) for line in paths["queries"].read_text(encoding="utf-8").splitlines()]
     diagnostics = read_json(paths["diagnostics"])
     accounting = summarize(audit, queries, diagnostics)
+    selected = set(args.database or ())
+    available = {f"{case['dataset']}:{case['db_id']}" for case in diagnostics["cases"]}
+    if selected - available:
+        parser.error("Database has no saved failures: " + ", ".join(sorted(selected - available)))
     training_manifests = read_json(Path("data/manifests/checksums.json"))
     source_hashes = read_json(paths["data_audit"])["sources"]
     rows = {}
@@ -96,6 +102,9 @@ def main():
     ready = []
     skipped = Counter()
     for original in diagnostics["cases"]:
+        key = f"{original['dataset']}:{original['db_id']}"
+        if selected and key not in selected:
+            continue
         row = rows[original["id"]]
         for field in ("dataset", "db_id", "split"):
             if row[field] != original[field]:
@@ -108,7 +117,6 @@ def main():
         if Path(row["db_path"]) != expected_path:
             raise ValueError(f"Unexpected database path for {row['id']}")
         db_path = args.data_root / expected_path
-        key = f"{dataset}:{db_id}"
         if key not in checks:
             expected = source_hashes[dataset]["database_sha256"][db_id]
             observed = sha256(db_path) if db_path.is_file() else None
@@ -150,7 +158,7 @@ def main():
     }
     retail_cases = [row for row in diagnostics["cases"] if row["dataset"] == "bird" and row["db_id"] == "retail_world"]
     catalog_columns = None
-    if checks["bird:retail_world"]["status"] == "match":
+    if checks.get("bird:retail_world", {}).get("status") == "match":
         catalog_columns = snapshot_columns(args.data_root / "data/databases/bird/retail_world/retail_world.sqlite")
     report = {
         "scope": "Diagnostic replay of saved failures on available TRAIN SQLite snapshots",
@@ -179,6 +187,8 @@ def main():
         "sources": {key: {"path": str(path), "sha256": sha256(path)} for key, path in paths.items()},
         "final_test_accessed": False,
     }
+    if selected:
+        report["selected_databases"] = sorted(selected)
     if diagnostic_limits is not None:
         probes = [row for row in replayed if "resource_probe" in row]
         report["resource_probes"] = {

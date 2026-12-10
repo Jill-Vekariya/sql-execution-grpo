@@ -1,0 +1,33 @@
+{
+  "phase": 2,
+  "observed_date_ist": "2026-12-10",
+  "model": "gemini-3.8-flash",
+  "runtime": "existing private Colab notebook, free CPU",
+  "tier": "Free",
+  "billing_account_linked": false,
+  "cash_budget_usd": 0,
+  "cash_spent_usd": 0,
+  "observed_project_limits": {
+    "requests_per_minute": 5,
+    "input_tokens_per_minute": 250000,
+    "requests_per_day": 20
+  },
+  "free_batch_available": false,
+  "frozen_val_questions": 2304,
+  "minimum_quota_days_for_full_val_if_all_requests_succeed": 116,
+  "requests_sent": 1,
+  "validation_question_id": "bird:00854",
+  "canonical_request_sha256": "39de4d9a30c2d4ab62450d1b8211616214b67f9d8ffa248b2020fc5fa9c0bf76",
+  "http_status": 503,
+  "provider_status": "UNAVAILABLE",
+  "elapsed_s": 1.86,
+  "completed_val_predictions": 0,
+  "execution_accuracy": null,
+  "measured_inference_usd_per_1000_queries": null,
+  "credential_logged": false,
+  "final_test_accessed": false,
+  "provider_docs": [
+    "https://aistudio.google.com/docs/rate-limits",
+    "https://aistudio.google.com/docs/pricing#gemini-3.8-flash"
+  ]
+}

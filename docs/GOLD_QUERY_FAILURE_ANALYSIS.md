@@ -115,3 +115,22 @@ uv run --no-sync python scripts/recheck_gold_failures.py \
 ```
 
 [Paired replay and test receipt](../results/phase1_gold_diagnostic_closeout_20261209.json)
+
+## Targeted BIRD replay on 10 December 2026
+
+Three additional local snapshots matched the recorded official TRAIN
+SHA-256 digests. The replay covered 24 saved resource failures across
+`sales`, `movielens`, and `public_review_platform`. One query executed
+under the original limits. Sixteen executed under the diagnostic limits,
+including the query that already succeeded under the original limits.
+The other eight still hit resource limits. The benchmark retains the
+original executable count of **15,651 of 16,371**.
+
+```bash
+PYTHONPATH=src uv run --no-sync python scripts/recheck_gold_failures.py \
+  --data-root /path/to/train-checkout --output /tmp/gold_replay_20261210.json \
+  --database bird:sales --database bird:movielens \
+  --database bird:public_review_platform --probe-resource-limits
+```
+
+[Targeted replay with per-query outcomes](../results/phase1_targeted_gold_replay_20261210.json)

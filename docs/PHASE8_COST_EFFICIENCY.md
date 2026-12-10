@@ -94,7 +94,8 @@ span is a lower bound for the separate interrupted attempt.
 
 ## Hosted comparator
 
-The latest Gemini generation check returned HTTP 503 twice. The hosted
+The 9 December Gemini generation check returned HTTP 503 twice. The
+10 December recheck returned the same error. The hosted
 run has **zero** completed VAL predictions, so measured accuracy, latency,
 and cost per 1,000 queries are unavailable. Google publishes USD 0 for
 eligible Standard requests on the Free tier. At the observed account quota

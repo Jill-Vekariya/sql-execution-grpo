@@ -450,3 +450,13 @@ illustrate cost sensitivity to output length. Preserve unmeasured Gemini
 fields for accuracy, latency and inference cash.
 
 [Phase 8 report](PHASE8_COST_EFFICIENCY.md) · [Closeout results](../results/phase8_closeout_20261210.json)
+
+## Phase 9 readiness after the Phases 0–8 review
+
+Use the original four-system comparison and frozen gold results as the
+readiness criteria. The gold-execution target and hosted VAL comparison
+remain open under the USD 0 budget. Any change to those criteria requires
+approval before final intake. Treat the Saturday GPU follow-ups as a
+separate work item as requested.
+
+[Readiness review](PHASE0_8_READINESS.md)

@@ -1,0 +1,481 @@
+{
+  "phase": 1,
+  "observed_date_ist": "2026-12-10",
+  "scope": "saved TRAIN and VAL gold failures",
+  "final_test_accessed": false,
+  "cash_cost_usd": 0,
+  "gpu_used": false,
+  "replay_script_sha256": "5b2994de569fa196e7c9ca1f77c3f27e3552d4ad9ad19b175d4bfee5527905b1",
+  "selected_databases": [
+    "bird:movielens",
+    "bird:public_review_platform",
+    "bird:sales"
+  ],
+  "database_hash_checks": {
+    "bird:movielens": {
+      "expected_sha256": "7c0f4f556f28e787eef6ed52ad2745f05124302c9405a977643ceb5f190ee431",
+      "observed_sha256": "7c0f4f556f28e787eef6ed52ad2745f05124302c9405a977643ceb5f190ee431",
+      "status": "match"
+    },
+    "bird:public_review_platform": {
+      "expected_sha256": "d87fa4bbcb2d5daec149330d5c47378b2c669222e616bfe2c04cc3624e7ad4ba",
+      "observed_sha256": "d87fa4bbcb2d5daec149330d5c47378b2c669222e616bfe2c04cc3624e7ad4ba",
+      "status": "match"
+    },
+    "bird:sales": {
+      "expected_sha256": "632673acfed3a90241f8992324755fdd5304d282fe26a97db551bab7dfafce8a",
+      "observed_sha256": "632673acfed3a90241f8992324755fdd5304d282fe26a97db551bab7dfafce8a",
+      "status": "match"
+    }
+  },
+  "raw_replay_sha256": "036dcb34f8f55f09b8c9cc43de54529afb10abe3fdd9f1e838765c9b25c196a0",
+  "python_version": "3.12.16",
+  "sqlite_version": "3.53.1",
+  "workers": 4,
+  "frozen_audit": {
+    "queries": 16371,
+    "gold_executable": 15651,
+    "gold_execution_rate": 0.9560197910940077,
+    "failures": 720
+  },
+  "original_limits": {
+    "timeout_s": 3.0,
+    "max_rows": 10000,
+    "memory_mb": 256,
+    "max_sql_chars": 20000,
+    "max_result_bytes": 2000000
+  },
+  "diagnostic_limits": {
+    "timeout_s": 15,
+    "max_rows": 100000,
+    "memory_mb": 512,
+    "max_sql_chars": 20000,
+    "max_result_bytes": 16000000
+  },
+  "replayed": 24,
+  "original_limit_successes": 1,
+  "diagnostic_limit_successes": 16,
+  "diagnostic_limit_successes_not_seen_under_original_limits": 15,
+  "replay_status_transitions": {
+    "memory_limit -> memory_limit": 6,
+    "row_limit -> row_limit": 16,
+    "timeout -> ok": 1,
+    "timeout -> timeout": 1
+  },
+  "resource_probe_transitions": {
+    "memory_limit -> memory_limit": 2,
+    "memory_limit -> ok": 4,
+    "ok -> ok": 1,
+    "row_limit -> ok": 10,
+    "row_limit -> row_limit": 6,
+    "timeout -> ok": 1
+  },
+  "cases": [
+    {
+      "id": "bird:02256",
+      "database": "bird:movielens",
+      "split": "train",
+      "original_mechanism": "resource_timeout",
+      "original_status": "timeout",
+      "status": "timeout",
+      "error": null,
+      "same_error": true,
+      "rows": 0,
+      "resource_probe": {
+        "status": "ok",
+        "error": null,
+        "rows": 1
+      }
+    },
+    {
+      "id": "bird:02263",
+      "database": "bird:movielens",
+      "split": "train",
+      "original_mechanism": "resource_row_limit",
+      "original_status": "row_limit",
+      "status": "row_limit",
+      "error": null,
+      "same_error": true,
+      "rows": 0,
+      "resource_probe": {
+        "status": "ok",
+        "error": null,
+        "rows": 24869
+      }
+    },
+    {
+      "id": "bird:02265",
+      "database": "bird:movielens",
+      "split": "train",
+      "original_mechanism": "resource_row_limit",
+      "original_status": "row_limit",
+      "status": "row_limit",
+      "error": null,
+      "same_error": true,
+      "rows": 0,
+      "resource_probe": {
+        "status": "ok",
+        "error": null,
+        "rows": 60005
+      }
+    },
+    {
+      "id": "bird:02269",
+      "database": "bird:movielens",
+      "split": "train",
+      "original_mechanism": "resource_memory_limit",
+      "original_status": "memory_limit",
+      "status": "memory_limit",
+      "error": null,
+      "same_error": true,
+      "rows": 0,
+      "resource_probe": {
+        "status": "memory_limit",
+        "error": null,
+        "rows": 0
+      }
+    },
+    {
+      "id": "bird:02304",
+      "database": "bird:movielens",
+      "split": "train",
+      "original_mechanism": "resource_row_limit",
+      "original_status": "row_limit",
+      "status": "row_limit",
+      "error": null,
+      "same_error": true,
+      "rows": 0,
+      "resource_probe": {
+        "status": "row_limit",
+        "error": null,
+        "rows": 0
+      }
+    },
+    {
+      "id": "bird:02305",
+      "database": "bird:movielens",
+      "split": "train",
+      "original_mechanism": "resource_row_limit",
+      "original_status": "row_limit",
+      "status": "row_limit",
+      "error": null,
+      "same_error": true,
+      "rows": 0,
+      "resource_probe": {
+        "status": "ok",
+        "error": null,
+        "rows": 40459
+      }
+    },
+    {
+      "id": "bird:02325",
+      "database": "bird:movielens",
+      "split": "train",
+      "original_mechanism": "resource_timeout",
+      "original_status": "timeout",
+      "status": "ok",
+      "error": null,
+      "same_error": true,
+      "rows": 1,
+      "resource_probe": {
+        "status": "ok",
+        "error": null,
+        "rows": 1
+      }
+    },
+    {
+      "id": "bird:03808",
+      "database": "bird:public_review_platform",
+      "split": "train",
+      "original_mechanism": "resource_row_limit",
+      "original_status": "row_limit",
+      "status": "row_limit",
+      "error": null,
+      "same_error": true,
+      "rows": 0,
+      "resource_probe": {
+        "status": "ok",
+        "error": null,
+        "rows": 11013
+      }
+    },
+    {
+      "id": "bird:03891",
+      "database": "bird:public_review_platform",
+      "split": "train",
+      "original_mechanism": "resource_row_limit",
+      "original_status": "row_limit",
+      "status": "row_limit",
+      "error": null,
+      "same_error": true,
+      "rows": 0,
+      "resource_probe": {
+        "status": "ok",
+        "error": null,
+        "rows": 15296
+      }
+    },
+    {
+      "id": "bird:04082",
+      "database": "bird:public_review_platform",
+      "split": "train",
+      "original_mechanism": "resource_row_limit",
+      "original_status": "row_limit",
+      "status": "row_limit",
+      "error": null,
+      "same_error": true,
+      "rows": 0,
+      "resource_probe": {
+        "status": "ok",
+        "error": null,
+        "rows": 11315
+      }
+    },
+    {
+      "id": "bird:04086",
+      "database": "bird:public_review_platform",
+      "split": "train",
+      "original_mechanism": "resource_row_limit",
+      "original_status": "row_limit",
+      "status": "row_limit",
+      "error": null,
+      "same_error": true,
+      "rows": 0,
+      "resource_probe": {
+        "status": "ok",
+        "error": null,
+        "rows": 14653
+      }
+    },
+    {
+      "id": "bird:05374",
+      "database": "bird:sales",
+      "split": "val",
+      "original_mechanism": "resource_row_limit",
+      "original_status": "row_limit",
+      "status": "row_limit",
+      "error": null,
+      "same_error": true,
+      "rows": 0,
+      "resource_probe": {
+        "status": "ok",
+        "error": null,
+        "rows": 24308
+      }
+    },
+    {
+      "id": "bird:05381",
+      "database": "bird:sales",
+      "split": "val",
+      "original_mechanism": "resource_row_limit",
+      "original_status": "row_limit",
+      "status": "row_limit",
+      "error": null,
+      "same_error": true,
+      "rows": 0,
+      "resource_probe": {
+        "status": "row_limit",
+        "error": null,
+        "rows": 0
+      }
+    },
+    {
+      "id": "bird:05386",
+      "database": "bird:sales",
+      "split": "val",
+      "original_mechanism": "resource_row_limit",
+      "original_status": "row_limit",
+      "status": "row_limit",
+      "error": null,
+      "same_error": true,
+      "rows": 0,
+      "resource_probe": {
+        "status": "ok",
+        "error": null,
+        "rows": 28054
+      }
+    },
+    {
+      "id": "bird:05407",
+      "database": "bird:sales",
+      "split": "val",
+      "original_mechanism": "resource_memory_limit",
+      "original_status": "memory_limit",
+      "status": "memory_limit",
+      "error": null,
+      "same_error": true,
+      "rows": 0,
+      "resource_probe": {
+        "status": "ok",
+        "error": null,
+        "rows": 23
+      }
+    },
+    {
+      "id": "bird:05418",
+      "database": "bird:sales",
+      "split": "val",
+      "original_mechanism": "resource_row_limit",
+      "original_status": "row_limit",
+      "status": "row_limit",
+      "error": null,
+      "same_error": true,
+      "rows": 0,
+      "resource_probe": {
+        "status": "row_limit",
+        "error": null,
+        "rows": 0
+      }
+    },
+    {
+      "id": "bird:05420",
+      "database": "bird:sales",
+      "split": "val",
+      "original_mechanism": "resource_row_limit",
+      "original_status": "row_limit",
+      "status": "row_limit",
+      "error": null,
+      "same_error": true,
+      "rows": 0,
+      "resource_probe": {
+        "status": "row_limit",
+        "error": null,
+        "rows": 0
+      }
+    },
+    {
+      "id": "bird:05422",
+      "database": "bird:sales",
+      "split": "val",
+      "original_mechanism": "resource_row_limit",
+      "original_status": "row_limit",
+      "status": "row_limit",
+      "error": null,
+      "same_error": true,
+      "rows": 0,
+      "resource_probe": {
+        "status": "row_limit",
+        "error": null,
+        "rows": 0
+      }
+    },
+    {
+      "id": "bird:05432",
+      "database": "bird:sales",
+      "split": "val",
+      "original_mechanism": "resource_row_limit",
+      "original_status": "row_limit",
+      "status": "row_limit",
+      "error": null,
+      "same_error": true,
+      "rows": 0,
+      "resource_probe": {
+        "status": "ok",
+        "error": null,
+        "rows": 25938
+      }
+    },
+    {
+      "id": "bird:05441",
+      "database": "bird:sales",
+      "split": "val",
+      "original_mechanism": "resource_row_limit",
+      "original_status": "row_limit",
+      "status": "row_limit",
+      "error": null,
+      "same_error": true,
+      "rows": 0,
+      "resource_probe": {
+        "status": "row_limit",
+        "error": null,
+        "rows": 0
+      }
+    },
+    {
+      "id": "bird:05448",
+      "database": "bird:sales",
+      "split": "val",
+      "original_mechanism": "resource_memory_limit",
+      "original_status": "memory_limit",
+      "status": "memory_limit",
+      "error": null,
+      "same_error": true,
+      "rows": 0,
+      "resource_probe": {
+        "status": "ok",
+        "error": null,
+        "rows": 1
+      }
+    },
+    {
+      "id": "bird:05454",
+      "database": "bird:sales",
+      "split": "val",
+      "original_mechanism": "resource_memory_limit",
+      "original_status": "memory_limit",
+      "status": "memory_limit",
+      "error": null,
+      "same_error": true,
+      "rows": 0,
+      "resource_probe": {
+        "status": "ok",
+        "error": null,
+        "rows": 3
+      }
+    },
+    {
+      "id": "bird:05460",
+      "database": "bird:sales",
+      "split": "val",
+      "original_mechanism": "resource_memory_limit",
+      "original_status": "memory_limit",
+      "status": "memory_limit",
+      "error": null,
+      "same_error": true,
+      "rows": 0,
+      "resource_probe": {
+        "status": "memory_limit",
+        "error": null,
+        "rows": 0
+      }
+    },
+    {
+      "id": "bird:05464",
+      "database": "bird:sales",
+      "split": "val",
+      "original_mechanism": "resource_memory_limit",
+      "original_status": "memory_limit",
+      "status": "memory_limit",
+      "error": null,
+      "same_error": true,
+      "rows": 0,
+      "resource_probe": {
+        "status": "ok",
+        "error": null,
+        "rows": 543
+      }
+    }
+  ],
+  "source_evidence": {
+    "audit": {
+      "path": "results/gold_audit/summary.json",
+      "sha256": "ff4d21c5c65471c5f130f2b57ec35f1cb0ececfded7debeb79ab265508e900d8"
+    },
+    "queries": {
+      "path": "results/gold_audit/queries.jsonl",
+      "sha256": "2d5bfe7ec3ab5b58513d8d8b7bd63d761615c8a40e2b02b3349f6bdc7a791ea4"
+    },
+    "diagnostics": {
+      "path": "results/gold_investigation.json",
+      "sha256": "b3f59a6af5bef4a2a14fc429d41a9ed2467a36eccfe7b0c277b825a86abef34a"
+    },
+    "data_audit": {
+      "path": "results/data_audit.json",
+      "sha256": "2762f1ff831521a6363f04d754d83f9a20c0434f974d84f59f3cdd566a5a5030"
+    },
+    "bird_source": {
+      "path": "results/sources/bird.json",
+      "sha256": "1a71435aa63f2e5df6556d010cf9a529e2506eebd60d8d540533e109e2bbc294"
+    }
+  }
+}

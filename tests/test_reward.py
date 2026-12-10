@@ -136,6 +136,28 @@ def test_equivalent_row_caps_can_use_a_cardinality_witness(db, tmp_path, gold_li
     assert checked.total == pytest.approx(1.03)
 
 
+@pytest.mark.parametrize("distinct_in_gold", [False, True])
+def test_counterfactual_exposes_an_unwitnessed_distinct_change(tmp_path, distinct_in_gold):
+    original = tmp_path / "original.sqlite"
+    alternate = tmp_path / "alternate.sqlite"
+    for path, carriers in ((original, ["A", "B"]), (alternate, ["A", "B", "A"])):
+        with sqlite3.connect(path) as connection:
+            connection.execute("CREATE TABLE device (id INTEGER PRIMARY KEY, carrier TEXT)")
+            connection.executemany("INSERT INTO device (carrier) VALUES (?)", [(carrier,) for carrier in carriers])
+
+    plain = "SELECT carrier FROM device ORDER BY carrier"
+    distinct = "SELECT DISTINCT carrier FROM device ORDER BY carrier"
+    gold, candidate = (distinct, plain) if distinct_in_gold else (plain, distinct)
+    answer = f"```sql\n{candidate}\n```"
+
+    assert score(original, gold, answer).total == pytest.approx(1.03)
+    checked = score_with_counterfactuals(original, gold, answer, counterfactual_databases=(alternate,))
+    assert checked.raw_execution == 1
+    assert checked.execution == 0
+    assert checked.flags == ["counterfactual_mismatch"]
+    assert checked.total == pytest.approx(0.03)
+
+
 def test_counterfactual_comparison_limit_withholds_credit(tmp_path):
     original = tmp_path / "original.sqlite"
     alternate = tmp_path / "alternate.sqlite"

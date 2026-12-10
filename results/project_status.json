@@ -60,7 +60,8 @@
       "predictions": 0,
       "accuracy": null,
       "cost_usd": null,
-      "evidence": "results/phase03_verification_20261205.json"
+      "evidence": "results/phase2_gemini_val_recheck_20261210.json",
+      "latest_http_status": 503
     },
     "SFT": {
       "status": "validation_verified",
@@ -5315,7 +5316,7 @@
       "reason": "No NVIDIA CUDA runtime detected; Qwen SFT was not started and no adapter exists"
     }
   },
-  "updated_on": "2026-12-09",
+  "updated_on": "2026-12-10",
   "scope_complete": false,
   "phase3_complete": true,
   "cash_budget_usd": 0,
@@ -5328,7 +5329,8 @@
   "latest_resume_evidence": "results/phase3_t4_resume_20261204.json",
   "gold_failure_analysis": "results/gold_failure_analysis_20261119.json",
   "current_blockers": [
-    "The latest synthetic Gemini generation timed out. At the previously observed free quota of 20 requests per day, 2,304 successful VAL requests take at least 116 quota days."
+    "The frozen gold execution audit reached 95.60% and the near-100% target is unmet.",
+    "The latest checksum-matched Gemini request returned HTTP 503. The free project has 20 requests per day and zero completed hosted VAL predictions."
   ],
   "phase4_complete": true,
   "phase4_reward": {
@@ -5372,6 +5374,11 @@
       "test_dependencies_matched_lockfile": true,
       "cost_report_replay_matches": true,
       "evidence_sha256": "b10a2e5c04db14896073ad8c7dbc74f50dde07f9bd14f28c1341787ad5dfe588"
-    }
+    },
+    "latest_closeout_evidence": "results/phase8_closeout_20261210.json"
+  },
+  "phase9_readiness": {
+    "ready": false,
+    "evidence": "results/phase0_8_readiness_20261210.json"
   }
 }

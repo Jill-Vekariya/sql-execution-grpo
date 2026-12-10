@@ -100,6 +100,15 @@ archived GRPO trials keep their original reward source and scores.
 
 [Audit cases, hashes, and paired scores](../results/phase4_train_counterfactuals_20261209.json)
 
+The Phase 7 analysis found a saved rollout that received 1.03 after adding
+`DISTINCT`. Its original snapshot had one row per carrier. An alternate
+snapshot with a valid repeated carrier exposed the mismatch. Regression
+tests use this pattern to verify that the counterfactual scorer withholds
+the execution point for both an added and a removed `DISTINCT`. Each
+case earns 0.03 from the validity and format terms.
+
+[Saved TRAIN example](../results/phase7_train_shortcuts_20261210.json)
+
 ## Reproduce
 
 ```bash

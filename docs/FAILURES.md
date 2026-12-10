@@ -394,3 +394,13 @@ The pricing scenarios therefore use matching Qwen prompt counts as a proxy.
 Observed Gemini accuracy, latency and cost per 1,000 queries are unavailable.
 
 [Phase 8 closeout](../results/phase8_closeout_20261210.json) · [Google Gen AI SDK 3.8.0](https://pypi.org/project/google-genai/3.8.0/)
+
+## Non-GPU readiness recheck on 10 December 2026
+
+The Gemini CPU recheck produced another HTTP 503, and the Free-tier
+dashboard still showed 20 requests per day. The targeted gold replay
+found 15 more successful executions under relaxed limits than under the
+original limits within the same 24-case sample. The frozen benchmark
+score and hosted prediction count are recorded in the readiness receipt.
+
+[Readiness review](PHASE0_8_READINESS.md)

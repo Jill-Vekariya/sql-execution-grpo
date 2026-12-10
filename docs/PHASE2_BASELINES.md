@@ -72,3 +72,14 @@ generation would need at least 116 quota periods if every request succeeded.
 Gemini 3.8 Flash Batch inference requires paid access.
 
 [Attempt and prompt preflight receipt](../results/phase2_gemini_val_recheck_20261209.json)
+
+## 10 December 2026 IST recheck
+
+AI Studio still showed the Free tier, no billing account, and a daily
+limit of 20 requests for Gemini 3.8 Flash. One checksum-matched request
+for the same frozen VAL example returned HTTP 503 `UNAVAILABLE` in
+1.86 seconds. The request cost USD 0. The hosted run has zero saved VAL
+predictions. The 116-day lower bound assumes the provider can serve every
+request within the daily quota.
+
+[Recheck receipt](../results/phase2_gemini_val_recheck_20261210.json)
