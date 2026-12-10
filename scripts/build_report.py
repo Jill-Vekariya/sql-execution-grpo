@@ -1,66 +1,158 @@
-"""Render a compact README from saved evidence; no hand-entered run scores."""
+"""Render the project README using archived validation and final receipts."""
 import argparse
+import difflib
 import json
-import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from sqlrl.common import write_json
+
+COST = Path("results/phase8_cost_efficiency_20261209.json")
+GRPO = Path("results/phase5_grpo_full_verified_20261207.json")
+FRONTIER = Path("results/phase2_gemini_val_recheck_20261210.json")
+FINAL = Path("results/phase9_verified.json")
+PREFLIGHT = Path("results/phase9_kaggle_cpu_preflight_20261210.json")
+README = Path("README.md")
 
 
 def read(path):
-    return json.loads(Path(path).read_text()) if Path(path).exists() else None
+    return json.loads(path.read_bytes())
 
 
-def main(test_report="results/tests-final.xml"):
-    data = read("results/data_audit.json")
-    gold = read("results/gold_audit/summary.json")
-    environment = read("results/environment.json")
-    model = read("results/model_selection.json")
-    cpu_smoke = read("results/cpu_sft_smoke/status.json")
-    eligibility = read("results/training_eligibility.json")
-    suites = ET.parse(test_report).getroot().findall(".//testsuite")
-    tests = {key:sum(int(s.get(key, 0)) for s in suites) for key in ["tests","failures","errors","skipped"]}
-    runs = {}
-    for label, name in [("Base zero-shot","base_zero_seed42"),("Base few-shot","base_few_seed42"),("Frontier","frontier_seed42"),("SFT","sft_seed42")]:
-        runs[label] = read("results/runs/" + name + "/status.json") or {"status":"not_run"}
-    state = {"scope":[0,1,2,3], "project":"Execution-rewarded text-to-SQL with GRPO",
-        "model":model, "tests":tests, "runs":runs, "data_audit":"results/data_audit.json",
-        "gold_audit":"results/gold_audit/summary.json", "test_evidence":test_report, "final_test_accessed":False,
-        "rl_trained":False, "adapter_released":False, "research_accuracy_available":False,"cpu_api_smoke":cpu_smoke,"training_eligibility":eligibility,
-        "limitations":["No CUDA GPU available", "No frontier model/API budget configured", "Final checksum/cross-final duplicate audit pending under no-access rule", "Benchmark contamination possible", "SQLite only", "No benchmark training seeds run yet", "Official dev will serve as final test"]}
-    write_json("results/project_status.json", state)
-    lines = ["# Execution-rewarded text-to-SQL with GRPO", "",
-        "Study whether execution rewards improve a small Qwen model beyond base prompting and LoRA SFT, with auditable costs and reward exploits.", "",
-        "**Work in progress: Phases 0–3 implementation is present; model benchmark runs and full SFT are blocked. No RL performance or released adapter is claimed.**", "",
-        f"Evidence: [project status](results/project_status.json), [tests]({test_report}), [data audit](results/data_audit.json), [gold-query audit](results/gold_audit/summary.json).", "",
-        "| System | Validation accuracy / 95% CI | Training / API cost | Run status |", "|---|---|---|---|"]
-    for label, run in runs.items():
-        lines.append(f"| {label} | Not measured | Not measured | {run['status']} |")
-    lines += ["| GRPO | Not measured | Not measured | Future Phase 5 |", "",
-        "Missing costs are unknown, not zero. Failure/preflight reasons and configs are saved under [results/runs](results/runs).", "",
-        f"Verifier suite: **{tests['tests']-tests['failures']-tests['errors']-tests['skipped']} passed**, {tests['failures']} failures, {tests['errors']} errors ([saved XML]({test_report}))."]
-    if data:
-        lines += [f"Training annotation audit: **{sum(s.get('questions',0) for s in data['sources'].values()):,} source questions**; **{data['duplicate_count']} duplicates removed** across project train/val ([audit](results/data_audit.json))."]
-    if gold:
-        lines += [f"Gold execution on available databases: **{gold['status_counts'].get('ok',0):,}/{gold['available_queries']:,} ({100*gold['available_execution_rate']:.2f}%)**. **{gold['status_counts'].get('missing_database',0):,}** declared examples lack downloaded databases; all statuses remain in the [audit](results/gold_audit/summary.json)."]
-    if cpu_smoke:
-        lines += [f"CPU SFT API integration: **{cpu_smoke['status']}** on a random tiny Qwen3 fixture. This is not a benchmark model or accuracy result ([evidence](results/cpu_sft_smoke/status.json))."]
-    if eligibility:
-        lines += [f"Shared SFT/RL/few-shot training pool: **{eligibility['eligible_questions']:,}** eligible questions; exclusions and the immutable manifest are recorded in the [eligibility report](results/training_eligibility.json)."]
-    lines += ["", "```mermaid", "flowchart TD", '  D["Database-disjoint train / val"] --> P["Fixed prompt and model"]', '  P --> X["Bounded read-only SQLite execution"]', '  X --> E["Accuracy, uncertainty, cost and failures"]', "```", "",
-        "CPU reproduction in three commands (Python 3.12, uv 0.13.7):", "", "```bash", "uv sync --frozen --extra test --extra data", "uv run --no-sync pytest", "uv run --no-sync python scripts/synthetic_checks.py --output results/reproduction_synthetic", "```", "",
-        "The synthetic check is a verifier demonstration, not model accuracy. [Full data/baseline/SFT reproduction](docs/REPRODUCE.md).", "",
-        "[Run the remaining Phase 2–3 experiment in one command](docs/COMPLETE_PHASE03.md). The runner verifies the frozen data, reports hardware/API blockers before execution, and writes paired comparisons and measured costs only after real model runs succeed.", "",
-        "**Free student route:** [Kaggle notebook](notebooks/Free_Phase03_Kaggle.ipynb) and [setup/limitations](docs/FREE_STUDENT_RUN.md). The separately named free profile uses matching NF4/FP16 base and QLoRA systems, plus a quota-resumable Gemini 3.8 Flash baseline. Actual free GPU/API runs still require authenticated accounts; no benchmark accuracy is claimed.", "",
-        "What failed: [FAILURES.md](docs/FAILURES.md) preserves the initial memory-cap test failure and infrastructure blockers. [Cheating analysis](docs/WHAT_THE_MODEL_LEARNED_TO_CHEAT.md) distinguishes anticipated exploits from learned behavior. [Decisions](docs/DECISIONS.md) explains the stricter comparator and pending final-set audit.", "",
-        "Limitations: unmeasured model performance; no training seeds completed; possible benchmark contamination; SQLite only; official-dev-as-final-test caveat; BIRD database coverage and final-manifest checks remain explicit in the audit. No final test was run ([status](results/project_status.json)).", "",
-        "How I would extend this:", "",
-        "- Run the frozen base and SFT configurations on a CUDA GPU.", "- Add a budgeted, versioned frontier baseline.", "- Freeze and ablate the GRPO reward after counterfactual-query tests.", "- Train GRPO with multiple seeds and select by validation execution accuracy.", "- Run the final test once after freezing the complete experiment.", "",
-        "Code: MIT. Dataset terms and primary sources: [data audit](docs/DATA_AUDIT.md).", ""]
-    Path("README.md").write_text("\n".join(lines))
+def accuracy(row):
+    low, high = row["accuracy_ci95"]
+    return f"{row['accuracy']:.2%} [{low:.2%}, {high:.2%}]"
+
+
+def cash(value):
+    return "Unmeasured" if value is None else f"${value:.2f}"
+
+
+def paired(delta):
+    low, high = delta["delta_ci95"]
+    return f"{delta['delta'] * 100:+.2f} pp [{low * 100:+.2f}, {high * 100:+.2f}]"
+
+
+def final_section():
+    if not FINAL.exists():
+        return [
+            "", "The base, SFT, and GRPO final run is frozen. The Kaggle CPU preflight passed.",
+            f"The official dev sets remain sealed. [Preflight receipt]({PREFLIGHT})",
+        ]
+    evidence = read(FINAL)
+    if (evidence["status"] != "verified_saved_run" or evidence["phase"] != 9
+            or evidence["freeze_commit"] != read(PREFLIGHT)["freeze_commit"]):
+        raise ValueError("README requires the verified final receipt for the approved freeze")
+    lines = [
+        "", "## One-time final test", "",
+        "| System | Final execution accuracy [95% CI] | Generation cash |",
+        "| --- | ---: | ---: |",
+    ]
+    for label, name in (("Base zero-shot", "base"), ("LoRA SFT", "sft"), ("GRPO", "grpo")):
+        result = evidence["metrics"][name]
+        score = result["all"]
+        value = accuracy({"accuracy": score["execution_accuracy"], "accuracy_ci95": score["execution_accuracy_ci95"]})
+        lines.append(f"| {label} | {value} | {cash(result['generation_cash_cost_usd'])} |")
+    lines.append("| Gemini frontier | Outside the approved final comparison | Unmeasured |")
+    for key, label in (("grpo_minus_base", "GRPO vs. base"), ("grpo_minus_sft", "GRPO vs. SFT")):
+        entry = evidence["comparisons"][key]["all"]
+        if entry["distinguishable_at_95pct"]:
+            inference = "The paired interval excludes zero."
+        else:
+            inference = "The paired interval includes zero."
+        lines += ["", f"{label} was **{paired(entry)}** with {entry['wins']} wins and {entry['losses']} losses. {inference}"]
+    lines += ["", f"[Final results and all paired comparisons]({FINAL})"]
+    return lines
+
+
+def render():
+    evidence = read(COST)
+    grpo = read(GRPO)
+    hosted = read(FRONTIER)
+    rows = {row["system"]: row for row in evidence["systems"]}
+    selected = grpo["selected_checkpoint"]
+    lines = [
+        "# Execution-rewarded text-to-SQL with GRPO", "",
+        "Can execution rewards help a small Qwen model write more accurate SQLite queries than prompting or LoRA SFT?", "",
+        "## Validation", "",
+        "| System | Execution accuracy [95% CI] | TRAIN GPU-hours | Inference cash / 1k queries |",
+        "| --- | ---: | ---: | ---: |",
+    ]
+    labels = {
+        "Qwen zero-shot": "Base zero-shot",
+        "Qwen few-shot": "Base few-shot",
+        "LoRA SFT": "LoRA SFT",
+        f"Phase 5 GRPO from SFT, step {selected}": "GRPO",
+    }
+    for name, label in labels.items():
+        row = rows[name]
+        lines.append(f"| {label} | {accuracy(row)} | {row['pipeline_training_gpu_hours']:.2f} | {cash(row['inference_cash_usd_per_1000_queries'])} |")
+    lines += [
+        f"| Gemini frontier | Pending, {hosted['completed_val_predictions']} predictions | — | Unmeasured |",
+        "",
+        f"All local systems use the same {evidence['validation_questions_per_system']:,} VAL questions. "
+        f"GRPO's training time includes SFT. SFT and GRPO used free allocations. [VAL and cost receipts]({COST})",
+        "",
+        f"GRPO gained **{paired(grpo['paired_comparisons']['zero_shot']['all_val'])}** over zero-shot "
+        f"and **{paired(grpo['paired_comparisons']['sft']['all_val'])}** over SFT. "
+        f"The SFT comparison remains inconclusive. [Paired VAL results]({GRPO})",
+        *final_section(),
+        "",
+        "```mermaid",
+        "flowchart TD",
+        '  T["TRAIN questions"] --> S["LoRA SFT"]',
+        '  S --> R["GRPO"]',
+        '  R --> Q["SQLite execution reward"]',
+        '  Q --> R',
+        '  R --> V["VAL checkpoint selection"]',
+        '  V --> F["Frozen final comparison"]',
+        '  B["Base and SFT"] --> F',
+        "```",
+        "",
+        "## Reproduce the evidence on CPU", "",
+        "```bash",
+        "uv sync --frozen --extra test --extra data",
+        "uv run --no-sync pytest -q",
+        "uv run --no-sync python scripts/build_report.py --check",
+        "```",
+        "",
+        "[Training and evaluation reproduction](docs/REPRODUCE.md) · "
+        "[Adapter model card](MODEL_CARD.md) · [Phase 9 protocol](docs/PHASE9_FINAL.md)",
+        "",
+        "## Failures and limitations", "",
+        f"- Gemini returned HTTP {hosted['http_status']}. The frontier comparison is open. [Attempt receipt]({FRONTIER})",
+        "- Gold execution fell short of the target. A saved maximum-reward query lost correctness when a valid duplicate row was added. "
+        "[Gold audit](results/phase0_8_readiness_20261210.json) · "
+        "[Shortcut evidence](results/phase7_train_shortcuts_20261210.json)",
+        "- The reference GRPO result uses one seed. Benchmark contamination is possible. "
+        "Evaluation covers SQLite, with official dev as the project final test. "
+        f"[Run receipt]({GRPO}) · [Cohort protocol](results/phase9_preflight_20261210.json)",
+        "",
+        "## How I would extend this", "",
+        "- Measure variability across training seeds and match the training example budgets.",
+        "- Test reward equivalence on more counterfactual database snapshots.",
+        "- Measure the hosted comparison with the same prompt.",
+        "",
+        "[Failure log](docs/FAILURES.md) · [Reward-hacking analysis](docs/WHAT_THE_MODEL_LEARNED_TO_CHEAT.md) · "
+        "[Cost report](docs/PHASE8_COST_EFFICIENCY.md) · [Data terms](DATA_LICENSES.md)",
+        "",
+    ]
+    return "\n".join(lines)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="Verify README without overwriting project files")
+    args = parser.parse_args()
+    content = render()
+    if args.check:
+        actual = README.read_text(encoding="utf-8")
+        if actual != content:
+            print("".join(difflib.unified_diff(actual.splitlines(keepends=True), content.splitlines(keepends=True),
+                                             fromfile="README.md", tofile="saved evidence")), end="")
+            raise SystemExit("README differs from saved evidence")
+        print("README matches the saved results.")
+    else:
+        README.write_text(content, encoding="utf-8")
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--tests", default="results/tests-final.xml")
-    main(parser.parse_args().tests)
+    main()

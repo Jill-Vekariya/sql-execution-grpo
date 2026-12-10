@@ -1,0 +1,37 @@
+{
+  "date_ist": "2026-12-10",
+  "status": "cpu_work_complete_with_final_results_pending",
+  "gpu_tasks_started": 0,
+  "official_final_test_accessed": false,
+  "final_results_available": false,
+  "adapter_published": false,
+  "cash_spent_usd": 0,
+  "tests": {
+    "tests": 160,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "environment": {
+    "python": "3.12.16",
+    "sqlite": "3.53.1",
+    "uv": "0.13.7"
+  },
+  "readme_matches_saved_evidence": true,
+  "replayed_val_baseline": {
+    "questions": 2304,
+    "correct": 1492
+  },
+  "replayed_cost_receipt_matches": true,
+  "freeze_tag_tree_verified": true,
+  "artifacts_sha256": {
+    "README.md": "7ff7c44b2448ac571eaf851c2c4463ddba6e724d728419eac4af8e09a290042f",
+    "MODEL_CARD.md": "ec9815cb5a8a092048969163c893f95b38e740d1f291632b2895fcab0fae72d5",
+    "scripts/build_report.py": "6573d07f7dc4c4ba2a1b42a602037bfc7237768a863a219419e007251f1bbbbb",
+    "scripts/verify_saved_final.py": "daa1e397c921a13a66cea38e92010f75bbf2f437eb3ff62b8cc294d4a901ea9a",
+    "tests/test_phase9_final.py": "62ccb011e3db75b0d2a3f4dca168a0a3b9d441d4748cfd10b352dfc865354047",
+    "configs/phase9_final.json": "610746b8926f1e19e4808ed916219958ed7bd9d1c34b2edc1cafa445939f0d9a",
+    "results/phase8_closeout_20261210.json": "4a3c9c9f70e46731c0870b2f8c9249990fc64bc0538115803102ab8a0674078c"
+  },
+  "gpu_continuation_ist": "2026-12-12T08:00:00+05:30"
+}

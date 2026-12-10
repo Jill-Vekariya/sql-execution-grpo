@@ -16,6 +16,7 @@ SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 try:
     from run_phase9_final import comparison_report, final_intake, read_jsonl, verify_adapters, verify_predictions
+    from verify_saved_final import verify_saved
 finally:
     sys.path.remove(str(SCRIPTS))
 
@@ -119,3 +120,32 @@ def test_verification_keeps_gold_failures_in_denominator(intake):
 def test_paired_results_reject_changed_question_order():
     with pytest.raises(ValueError, match="do not align"):
         comparison_report({"base": [{"id": "a"}], "sft": [{"id": "b"}]}, {})
+
+
+def test_saved_final_replays_scores_and_rejects_altered_predictions(intake):
+    config, work, output, archives, _ = intake
+    rows = final_intake(config, work, output, archives, (set(), set(), {question_digest("old question")}))
+    systems = {"base": "SELECT 'Walsall'", "sft": "SELECT name FROM cities", "grpo": "SELECT name FROM cities"}
+    config.update(bootstrap={"seed": 42, "samples": 100}, executor={}, systems=systems)
+    predictions = {name: [{"id": r["id"], "answer": sql, "latency_s": 1} for r in rows]
+                   for name, sql in systems.items()}
+    for name, guesses in predictions.items():
+        folder = output / name
+        folder.mkdir()
+        (folder / "predictions.jsonl").write_text("\n".join(map(json.dumps, guesses)))
+    metrics, comparisons = verify_predictions(config, rows, predictions, output, dict.fromkeys(systems, 0.1))
+    (output / "summary.json").write_text(json.dumps({
+        "phase": 9, "git_commit": "freeze", "manifest_sha256": sha256(output / "final_manifest.jsonl"),
+        "metrics": metrics, "comparisons": comparisons,
+    }))
+    (output / "config.json").write_text(json.dumps({**config, "git_commit": "freeze"}))
+    (output / "status.json").write_text(json.dumps({
+        "status": "complete", "stage": "results_saved", "completed_systems": list(systems), "final_test_accessed": True,
+    }))
+    receipt = verify_saved(output, config, "freeze")
+    assert receipt["comparisons"]["grpo_minus_base"]["all"]["wins"] == 2
+    assert receipt["metrics"]["sft"]["correct"] == 2
+    with (output / "base" / "predictions.jsonl").open("a") as prediction_file:
+        prediction_file.write("\n")
+    with pytest.raises(ValueError, match="score checksum differs for base"):
+        verify_saved(output, config, "freeze")

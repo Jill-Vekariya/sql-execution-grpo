@@ -469,3 +469,12 @@ generation profile and final split. The source revision, checkpoint
 digests, evaluation rules, and bootstrap are frozen before final intake.
 A shared gold execution gives all three systems the same gold-failure
 denominator. [Phase 9 protocol](PHASE9_FINAL.md)
+
+## CPU-only packaging on 10 December 2026
+
+The README is generated from archived results. Final scores appear when
+the one-time final bundle passes the CPU verifier. The verifier reads
+saved scores and prediction logs, then recomputes the aggregates and
+paired intervals. Generation and SQL evaluation use the tagged protocol.
+The model card identifies the exact private artifact and the
+available VAL evidence while publication is pending.

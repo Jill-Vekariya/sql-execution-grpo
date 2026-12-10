@@ -5384,6 +5384,13 @@
     "freeze_tag": "phase9-three-system-freeze-20261210",
     "preflight": "results/phase9_preflight_20261210.json",
     "final_test_accessed": false,
-    "remaining_blocker": "Free T4 quota for the three-system run"
+    "remaining_blocker": "Free T4 quota for the three-system run",
+    "kaggle_cpu_preflight": "results/phase9_kaggle_cpu_preflight_20261210.json"
+  },
+  "phase10_cpu_preparation": {
+    "complete": true,
+    "receipt": "results/phase10_cpu_preparation_20261210.json",
+    "final_results_pending": true,
+    "adapter_publication_pending": true
   }
 }
