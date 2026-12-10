@@ -342,3 +342,15 @@ still yielded no observable download event. A copy outside the runtime
 remains unverified.
 
 [Step 150 archive verification](../results/phase5_seed43_checkpoint150_20261210.json)
+
+## Phase 5 seed 43 free GPU interruption on 10 December 2026
+
+The last saved Colab output covers 244 of 300 planned optimizer steps,
+after 6,394 seconds between the first and last optimizer logs. Colab
+disconnected the runtime and refused a new free GPU due to usage limits.
+The step 150 checkpoint was verified inside the old session and was
+unavailable for resume at the follow-up. No completed seed 43 training
+manifest or VAL result was verified. The Kaggle notebook editor also
+showed a low-quota warning. This attempt cost USD 0.
+
+[Free GPU interruption receipt](../results/phase5_seed43_colab_quota_20261210.json)

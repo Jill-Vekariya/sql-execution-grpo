@@ -395,3 +395,13 @@ plugin for BitsAndBytes. A Qwen NF4 LoRA smoke run is still needed to
 establish whether the vLLM stack fits and runs on the free T4.
 
 [Backend documentation check](../results/phase5_vllm_documentation_check_20261209.json)
+
+## Phase 5 evidence after the seed 43 interruption
+
+Use seed 42 as the only completed GRPO seed with VAL evidence. Track the
+seed 43 run as interrupted and keep its experiment outputs out of the
+checkpoint comparison. The last verified checkpoint was kept in Colab
+at the user's request and is unavailable for resume. A new seed 43 run
+requires a free GPU allocation and the same verified TRAIN and VAL inputs.
+
+[Free GPU interruption receipt](../results/phase5_seed43_colab_quota_20261210.json)
