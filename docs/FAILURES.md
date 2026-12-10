@@ -364,3 +364,13 @@ observed for the matched reference, and its editor still showed a low-quota
 warning. The lower-KL trial was deferred. These trials have no VAL scores.
 
 [Reward launch receipt](../results/grpo_followup_colab_launch_20261209.json) · [Closeout receipt](../results/phase6_ablations_closeout_20261210.json)
+
+## Maximum-reward duplicate-row false positive on 10 December 2026
+
+A saved Phase 6 TRAIN completion added `DISTINCT` and earned 1.03 because
+the released snapshot had matching results. A valid alternate with one
+additional device exposed seven gold rows and six generated rows. The
+scorer with that alternate assigned 0.03 and flagged the mismatch. This
+replicates a false positive in an actual saved rollout.
+
+[TRAIN counterfactual receipt](../results/phase7_train_shortcuts_20261210.json)

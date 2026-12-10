@@ -416,3 +416,16 @@ GPU-hours for each run. Defer the reward and KL trials until free capacity
 can support the same protocol, starting with the reward trial.
 
 [Phase 6 report](PHASE6_BASE_GRPO.md) · [Closeout receipt](../results/phase6_ablations_closeout_20261210.json)
+
+## Phase 7 duplicate-row counterfactual
+
+Screen all saved maximum-reward TRAIN rollouts for statement-level
+`DISTINCT`, outer ordering and effective row-cap changes. Treat the counts
+as a description of SQL structure. For the reviewed carrier query, add
+one device with a new primary key and an existing carrier to a temporary
+copy of the checksum-verified TRAIN snapshot. This isolates repeated
+carrier values under the released schema. Report the alternate score
+alongside the historical reward and keep the paired VAL verdicts tied to
+their original receipts.
+
+[Phase 7 analysis](WHAT_THE_MODEL_LEARNED_TO_CHEAT.md) · [TRAIN evidence](../results/phase7_train_shortcuts_20261210.json)

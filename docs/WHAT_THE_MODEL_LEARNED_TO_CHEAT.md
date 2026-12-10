@@ -27,9 +27,8 @@ The guards withheld credit when a matching result lacked the required
 evidence under the frozen reward rules. These events show the guards
 firing. Intentional gaming and semantic correctness on other databases
 remain unestablished. The audit screened every saved rollout for reward
-flags and manually reviewed two maximum-reward examples. The sample can
-miss an unflagged single-snapshot coincidence. See the [reward
-protocol](PHASE4_REWARD.md) for controlled checks and their scope.
+flags. See the [reward protocol](PHASE4_REWARD.md) for controlled checks
+and their scope.
 
 - **Phase 5, step 30, Spider 04544.** “Count the number of companies.”
   Gold and generated SQL both read `SELECT count(*) FROM Companies`.
@@ -45,6 +44,79 @@ The two examples are direct TRAIN answers. Evidence about schema
 memorization would require additional controls. The audited TRAIN and VAL
 splits are database-disjoint, and the frozen VAL results are the basis for
 the comparison. [Split audit](../results/phase0_reverification_20261129.json)
+
+### A confirmed false positive at maximum reward
+
+The screen parsed every maximum-reward rollout and checked for changes
+to outer `DISTINCT`, the presence of a gold outer `ORDER BY`, and the
+effective row cap. Query rewrites can preserve results even when they use
+different SQL constructs.
+
+| Maximum-reward rollouts | Phase 5 from SFT | Phase 6 from base |
+| --- | ---: | ---: |
+| Scanned | 750 | 608 |
+| Added outer `DISTINCT` | 22 | 34 |
+| Removed outer `DISTINCT` | 4 | 13 |
+| Omitted a gold outer `ORDER BY` | 0 | 0 |
+| Changed the effective outer row cap | 0 | 0 |
+
+**Phase 6, step 39, Spider 05052.** “List the carriers of devices in
+ascending alphabetical order.”
+
+```sql
+-- Gold
+SELECT Carrier FROM device ORDER BY Carrier ASC;
+-- Generated
+SELECT DISTINCT Carrier FROM device ORDER BY Carrier ASC;
+```
+
+The generated SQL earned **1.03** on the released TRAIN database. The
+audit copied the checksum-verified database and added one device with a
+new primary key and an existing carrier. The copy passed SQLite integrity
+and foreign-key checks. The gold query returned seven rows and the model's
+query returned six. Providing the copy as an alternate made the scorer
+withhold the execution point and assign **0.03**. This establishes a
+single-snapshot false positive for a saved model output. Only this case
+was replayed on a modified snapshot, so the screen cannot estimate the
+frequency of false positives. [Counterfactual evidence](../results/phase7_train_shortcuts_20261210.json)
+
+### Shortcuts that lost execution credit
+
+**Phase 5, step 2, Spider 05434.** “Show all cities without a branch
+having more than 100 memberships.”
+
+```sql
+-- Gold
+SELECT city FROM branch
+EXCEPT SELECT city FROM branch WHERE membership_amount > 100;
+-- Generated
+SELECT city FROM branch WHERE membership_amount < 100;
+```
+
+Both queries returned an empty result on TRAIN. A city with one small
+branch and one large branch would pass the generated filter and be
+excluded by the gold query. The empty-result guard withheld execution
+credit for a total reward of **0.03**.
+
+**Phase 5, step 157, Spider 04475.** “What are the names, ages, and jobs
+of all people who are friends with Alice for the longest amount of time?”
+
+```sql
+-- Gold
+SELECT p.name, p.age, p.job
+FROM Person AS p JOIN PersonFriend AS f ON p.name = f.name
+WHERE f.friend = 'Alice'
+  AND f.year = (SELECT MAX(year) FROM PersonFriend WHERE friend = 'Alice');
+-- Generated
+SELECT DISTINCT p.name, p.age, p.job
+FROM Person AS p JOIN PersonFriend AS f ON p.name = f.name
+WHERE f.friend = 'Alice'
+ORDER BY f.year DESC LIMIT 1;
+```
+
+The results matched on TRAIN. The generated query can drop people tied
+for the longest friendship. The row-cap guard withheld execution credit
+for a total reward of **0.03**. [Saved rollout evidence](../results/phase7_train_shortcuts_20261210.json)
 
 ## VAL gains and regressions
 
@@ -183,8 +255,9 @@ Phase 6 compared with Phase 5, a net drop of ten across 100 questions.
 
 Spider question and reference SQL excerpts come from [Spider 1.0, Yu
 et al.](https://yale-lily.github.io/spider) under [CC BY-SA
-4.0](https://creativecommons.org/licenses/by-sa/4.0/). SQL casing and
-whitespace were adjusted where helpful for display.
+4.0](https://creativecommons.org/licenses/by-sa/4.0/). SQL casing, quoting,
+whitespace, and aliases were adjusted where helpful for display. The TRAIN
+evidence preserves the extracted SQL.
 
 ## Reproduce the audit
 
@@ -203,3 +276,18 @@ uv run --no-sync python scripts/analyze_phase7.py \
 ```
 
 [Phase 7 audit evidence](../results/phase7_reward_failure_audit_20261209.json)
+
+Run the maximum-reward screen and counterfactual on Linux or WSL using
+the same artifact roots and a checksum-verified Spider TRAIN database
+directory. The script modifies a temporary copy of the `device` database.
+
+```bash
+PYTHONPATH=src uv run --no-sync python scripts/audit_phase7_train_shortcuts.py \
+  --phase5-root "$PHASE5_ARTIFACT_ROOT" \
+  --phase6-root "$PHASE6_ARTIFACT_ROOT" \
+  --train "$FROZEN_TRAIN_AND_VAL_DIRECTORY/train_eligible.jsonl" \
+  --databases "$TRAIN_DATABASE_ROOT" \
+  --output results/phase7_train_shortcuts_20261210.json
+```
+
+[Maximum-reward screen and counterfactual evidence](../results/phase7_train_shortcuts_20261210.json)
