@@ -38,7 +38,13 @@ The CPU verifier reproduced both scores, their intervals, and the checkpoint
 selection from the saved VAL artifacts.
 [Aggregate receipt](../results/phase6_reward_ablation_val_verified_20261212.json)
 
-## Recover an interrupted additional seed
+The remaining sequence is lower-KL TRAIN and VAL, then fresh TRAIN and VAL
+for seed 43 and seed 44 in order. Keep the old Colab checkpoint in Colab.
+Use only one free GPU job at a time. Check the saved job version, current
+quota and hardware before each stage. The few-shot cost pass follows the
+seed runs. The counterfactual and matched SFT controls follow that pass.
+
+## Historical checkpoint recovery test
 
 Keep the step 150 archive private with its recorded SHA-256. It contains the
 LoRA adapter, optimizer, scheduler, FP16 scaler, random state, frozen TRAIN
@@ -72,7 +78,8 @@ account showed zero compute units and connected to a free T4. Colab
 displayed an estimated runtime of up to 4 hours 30 minutes. This estimate
 can change. Use a verified free allocation for each stage.
 
-The final test set stays sealed until Phase 9.
+Phase 9 has finished. These follow-ups never use official dev and cannot
+change the [frozen three-system comparison](../results/phase9_verified.json).
 
 ## Run the reward ablation on Kaggle's free quota
 

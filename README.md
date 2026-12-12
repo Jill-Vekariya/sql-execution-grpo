@@ -19,6 +19,8 @@ All local systems use the same 2,304 VAL questions. GRPO's training time include
 
 GRPO gained **+2.47 pp [+0.89, +4.52]** over zero-shot and **+0.22 pp [-0.58, +1.06]** over SFT. The SFT comparison remains inconclusive. [Paired VAL results](results/phase5_grpo_full_verified_20261207.json)
 
+Removing the validity bonus and length penalty gave **66.93%** at step 300. The paired difference from full GRPO was **-0.30 pp [-0.94, +0.19]**. [Reward ablation](results/phase6_reward_ablation_val_verified_20261212.json)
+
 ## One-time final test
 
 | System | Final execution accuracy [95% CI] | Generation GPU-hours | Generation cash |
@@ -26,7 +28,7 @@ GRPO gained **+2.47 pp [+0.89, +4.52]** over zero-shot and **+0.22 pp [-0.58, +1
 | Base zero-shot | 55.74% [48.92%, 64.11%] | 1.13 | $0.00 |
 | LoRA SFT | 56.99% [50.30%, 65.37%] | 1.41 | $0.00 |
 | GRPO | 57.46% [50.75%, 65.72%] | 1.41 | $0.00 |
-| Gemini frontier | Pending | — | Unmeasured |
+| Gemini frontier | Outside the approved three-system test | — | — |
 
 On 2,562 official-dev questions, GRPO gained **+1.72 pp [-1.30, +4.42]** over base and **+0.47 pp [-0.20, +1.31]** over SFT. The primary metric counts 25 gold-query failures for every system as incorrect. All paired 95% intervals include zero. [Final results and paired comparisons](results/phase9_verified.json)
 
@@ -54,7 +56,8 @@ uv run --no-sync python scripts/build_report.py --check
 ## Failures and limitations
 
 - The initial Gemini requests returned HTTP 503. Gemini recovered and saved 18 of 2,304 VAL predictions for $0.00. Full-cohort accuracy and costs are pending. [Progress receipt](results/phase2_gemini_free_val_progress_20261212.json) [Attempt receipt](results/phase2_gemini_val_recheck_20261210.json)
-- Gold execution fell short of the target. A saved maximum-reward query lost correctness when a valid duplicate row was added. [Gold audit](results/phase0_8_readiness_20261210.json) · [Shortcut evidence](results/phase7_train_shortcuts_20261210.json)
+- Gold SQL executed for 15,651 of 16,371 TRAIN and VAL questions (95.60%). [Frozen score and diagnostic replay](results/phase1_full_resource_replay_20261212.json)
+- A saved maximum-reward query lost correctness when a valid duplicate row was added. [Shortcut evidence](results/phase7_train_shortcuts_20261210.json)
 - The reference GRPO result uses one seed. Benchmark contamination is possible. Evaluation covers SQLite, with official dev as the project final test. [Run receipt](results/phase5_grpo_full_verified_20261207.json) · [Cohort protocol](results/phase9_preflight_20261210.json)
 
 ## How I would extend this
