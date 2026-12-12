@@ -1,0 +1,23 @@
+{
+  "status": "verified_cpu_preflight",
+  "source_commit": "1fc33a6938f1908655ee5f611ba75636e4c280ee",
+  "kaggle_version": 381761227,
+  "provider": "Kaggle",
+  "accelerator": null,
+  "runtime_seconds": 26.2,
+  "val_questions": 2304,
+  "val_sha256": "37e7187b1e3d8fdd463f1173f822da84fa227874a42b7441b0b169ddbb6a0cef",
+  "train_examples_sha256": "0af7954617e81a26b5fda24a2923c68477792043ca2c464e00e17f62c319b290",
+  "config_sha256": "e287dfb5af7e45f44be426b23dcfd5ca2020a35689a9ee1eba54014ee1e8434f",
+  "seed": 42,
+  "few_shot_ids": [
+    "bird:02176",
+    "spider:04915",
+    "spider:05697"
+  ],
+  "historical_prompt_prefix_verified": 600,
+  "cash_spent_usd": 0,
+  "new_predictions": 0,
+  "inference_cost_per_1000_queries_usd": null,
+  "final_test_accessed": false
+}

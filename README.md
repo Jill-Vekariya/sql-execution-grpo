@@ -12,7 +12,7 @@ Can execution rewards help a small Qwen model write more accurate SQLite queries
 | Base few-shot | 63.28% [57.12%, 69.03%] | 0.00 | Unmeasured |
 | LoRA SFT | 67.01% [60.56%, 73.74%] | 15.54 | $0.00 |
 | GRPO | 67.23% [61.31%, 73.52%] | 17.48 | $0.00 |
-| Gemini frontier | Pending, 0 predictions | — | Unmeasured |
+| Gemini frontier | Pending, 18 predictions | — | Unmeasured |
 
 All local systems use the same 2,304 VAL questions. GRPO's training time includes SFT. SFT and GRPO used free allocations. [VAL and cost receipts](results/phase8_cost_efficiency_20261209.json)
 [Recovered zero-shot cost receipt](results/phase8_zero_shot_cash_recovered_20261212.json)
@@ -53,7 +53,7 @@ uv run --no-sync python scripts/build_report.py --check
 
 ## Failures and limitations
 
-- Gemini returned HTTP 503. The frontier comparison is open. [Attempt receipt](results/phase2_gemini_val_recheck_20261210.json)
+- The initial Gemini requests returned HTTP 503. Gemini recovered and saved 18 of 2,304 VAL predictions for $0.00. Full-cohort accuracy and costs are pending. [Progress receipt](results/phase2_gemini_free_val_progress_20261212.json) [Attempt receipt](results/phase2_gemini_val_recheck_20261210.json)
 - Gold execution fell short of the target. A saved maximum-reward query lost correctness when a valid duplicate row was added. [Gold audit](results/phase0_8_readiness_20261210.json) · [Shortcut evidence](results/phase7_train_shortcuts_20261210.json)
 - The reference GRPO result uses one seed. Benchmark contamination is possible. Evaluation covers SQLite, with official dev as the project final test. [Run receipt](results/phase5_grpo_full_verified_20261207.json) · [Cohort protocol](results/phase9_preflight_20261210.json)
 

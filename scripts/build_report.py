@@ -10,6 +10,7 @@ COST = Path("results/phase8_cost_efficiency_20261209.json")
 ZERO_CASH = Path("results/phase8_zero_shot_cash_recovered_20261212.json")
 GRPO = Path("results/phase5_grpo_full_verified_20261207.json")
 FRONTIER = Path("results/phase2_gemini_val_recheck_20261210.json")
+FRONTIER_PROGRESS = Path("results/phase2_gemini_free_val_progress_20261212.json")
 FINAL = Path("results/phase9_verified.json")
 PREFLIGHT = Path("results/phase9_kaggle_cpu_preflight_20261210.json")
 RELEASE = Path("results/phase10_adapter_release_verified_20261212.json")
@@ -77,6 +78,23 @@ def render():
     evidence = read(COST)
     grpo = read(GRPO)
     hosted = read(FRONTIER)
+    progress = read(FRONTIER_PROGRESS) if FRONTIER_PROGRESS.exists() else None
+    hosted_count = hosted["completed_val_predictions"]
+    hosted_note = f"The initial Gemini requests returned HTTP {hosted['http_status']}."
+    if progress is not None:
+        hosted_count = progress["completed_predictions"]
+        if (progress["status"] != "verified_partial_val_prefix" or progress["split"] != "val"
+                or progress["model"] != hosted["model"] or progress["final_test_accessed"] is not False
+                or progress["required_predictions"] != evidence["validation_questions_per_system"]
+                or not 0 < hosted_count < progress["required_predictions"]
+                or hosted_count != len(progress["verified_ordered_request_hashes"])):
+            raise ValueError("Unexpected frontier VAL progress receipt")
+        hosted_note += (
+            f" Gemini recovered and saved {hosted_count:,} of {progress['required_predictions']:,} VAL predictions for "
+            f"{cash(progress['cash_spent_usd'])}. Full-cohort accuracy and costs are pending. "
+            f"[Progress receipt]({FRONTIER_PROGRESS})"
+        )
+    hosted_note += f" [Attempt receipt]({FRONTIER})"
     rows = {row["system"]: row for row in evidence["systems"]}
     release = read(RELEASE) if RELEASE.exists() else None
     recovered = read(ZERO_CASH) if ZERO_CASH.exists() else None
@@ -112,7 +130,7 @@ def render():
             inference_cash = recovered["inference_cash_usd_per_1000_queries"]
         lines.append(f"| {label} | {accuracy(row)} | {row['pipeline_training_gpu_hours']:.2f} | {cash(inference_cash)} |")
     lines += [
-        f"| Gemini frontier | Pending, {hosted['completed_val_predictions']} predictions | — | Unmeasured |",
+        f"| Gemini frontier | Pending, {hosted_count:,} predictions | — | Unmeasured |",
         "",
         f"All local systems use the same {evidence['validation_questions_per_system']:,} VAL questions. "
         f"GRPO's training time includes SFT. SFT and GRPO used free allocations. [VAL and cost receipts]({COST})",
@@ -145,7 +163,7 @@ def render():
         "[Adapter model card](MODEL_CARD.md) · [Phase 9 protocol](docs/PHASE9_FINAL.md)",
         "",
         "## Failures and limitations", "",
-        f"- Gemini returned HTTP {hosted['http_status']}. The frontier comparison is open. [Attempt receipt]({FRONTIER})",
+        f"- {hosted_note}",
         "- Gold execution fell short of the target. A saved maximum-reward query lost correctness when a valid duplicate row was added. "
         "[Gold audit](results/phase0_8_readiness_20261210.json) · "
         "[Shortcut evidence](results/phase7_train_shortcuts_20261210.json)",

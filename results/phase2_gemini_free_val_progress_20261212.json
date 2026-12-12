@@ -1,0 +1,112 @@
+{
+  "date": "2026-12-12",
+  "status": "verified_partial_val_prefix",
+  "batch_status": "request_cap_reached",
+  "split": "val",
+  "model": "gemini-3.8-flash",
+  "completed_predictions": 18,
+  "required_predictions": 2304,
+  "remaining_predictions": 2286,
+  "attempted_new_requests": 17,
+  "provider_free_tier_daily_limit": 20,
+  "dashboard_usage_observed_before_batch": 3,
+  "cash_spent_usd": 0,
+  "execution_accuracy": null,
+  "full_val_inference_cost_per_1000": null,
+  "private_predictions_sha256_reported_by_batch": "792fbcefab9bfba28df36183c76c357604bf0a33bfac7bccf14d57658667b528",
+  "val_manifest_sha256": "7a9bd16649b60245d1dd1d2bdeeccee298889dbefc24b40bbad6ff1aa3fc389c",
+  "source_prompt_rows_sha256": "eefe993b296ffc2ea207189ba44cf38777368f6a39979b648cb4f0e68b68741e",
+  "verified_ordered_request_hashes": [
+    {
+      "id": "bird:00854",
+      "request_sha256": "39de4d9a30c2d4ab62450d1b8211616214b67f9d8ffa248b2020fc5fa9c0bf76"
+    },
+    {
+      "id": "bird:00855",
+      "request_sha256": "e7ee4a3fa050d89b57927ce38b1870159671ee0e5b7a4ca9715e99f69bc76b84"
+    },
+    {
+      "id": "bird:00856",
+      "request_sha256": "31c1d3a3afd085691daaf300f541fd03da3ec906aaa0e1ca8e646455e533301b"
+    },
+    {
+      "id": "bird:00857",
+      "request_sha256": "e41cfc4c56be807831c09aea2ec633c09bf9bf4c192feba8a7d65f74c4ec17f6"
+    },
+    {
+      "id": "bird:00858",
+      "request_sha256": "c20d7701cda1d521faea7e41b54c00b160652213db5177fbc886f3a255ddf8af"
+    },
+    {
+      "id": "bird:00859",
+      "request_sha256": "854118cc9068d278aab806708f519fcb6fe1cca1e8e10e0e9a4a0a1d6e96229d"
+    },
+    {
+      "id": "bird:00860",
+      "request_sha256": "beda497185b3aab4d7de05fc19794b0f685dcde51d94e2f55720c7d2a040c358"
+    },
+    {
+      "id": "bird:00861",
+      "request_sha256": "22b282f844814f43ac317ef683719d9660dcf3a7e06e7cd1605afc866492c504"
+    },
+    {
+      "id": "bird:00862",
+      "request_sha256": "48fc4e0091a58115fde0a3275ae680d75bf90aace43c585deb664b74abf820a8"
+    },
+    {
+      "id": "bird:00863",
+      "request_sha256": "614c0279ac38521accc3d4f347153882b737f2b53d01c6d0000703d3bc96a62f"
+    },
+    {
+      "id": "bird:00864",
+      "request_sha256": "1be188d0590fc1cf18718132d7e929a7a9c40796f86f7307e620fe757b98ac01"
+    },
+    {
+      "id": "bird:00865",
+      "request_sha256": "90e81eb3ee15e033f7a3e24d8e0d6b5786cc6ffe084a51ecc91c9b88e78c3206"
+    },
+    {
+      "id": "bird:00866",
+      "request_sha256": "bb5d7b0cbb1dd776a9adc5eaf2040de8c16e48268a47b86dae42aba6e4e5230e"
+    },
+    {
+      "id": "bird:00867",
+      "request_sha256": "3924368d19d68978cceb5cc4dbc1aa778b596f144421739a41b29e60bb0901b5"
+    },
+    {
+      "id": "bird:00868",
+      "request_sha256": "3b5af6565cb9736f71c9e185cf20edb171bc90551fd051c29ef8fef5477dee3c"
+    },
+    {
+      "id": "bird:00869",
+      "request_sha256": "07a7dae68bd4c00d201fe0994f2864706fa2c86631d830ca37d7d6b7a611b41f"
+    },
+    {
+      "id": "bird:00870",
+      "request_sha256": "c28d6ecc3726eaca57727b9034c295c1840f64524d5ba421d52059bafe7116ae"
+    },
+    {
+      "id": "bird:00871",
+      "request_sha256": "0fa758f3aa5465e3ef2f432b56456e8b50202c0333359da986136cbc80549b12"
+    }
+  ],
+  "final_test_accessed": false,
+  "earlier_prefix": {
+    "predictions": 17,
+    "predictions_sha256": "f485d3cd72807676b733e086929038a66e122b3c3f0da006e1cab81d9ea07817",
+    "token_totals": {
+      "prompt_tokens": 7308,
+      "candidate_tokens": 1331,
+      "thinking_tokens": 1164
+    }
+  },
+  "private_resume_preflight": {
+    "status": "preflight_passed",
+    "model_version": "gemini-3.8-flash",
+    "attempted_new_requests": 0,
+    "completed_predictions": 18,
+    "cash_spent_usd": 0,
+    "default_request_cap": 0,
+    "final_test_accessed": false
+  }
+}
