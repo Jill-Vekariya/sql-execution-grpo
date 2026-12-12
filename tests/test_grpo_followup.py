@@ -32,6 +32,25 @@ def test_grpo_ablation_retains_timeout_penalty_and_validity_metric(monkeypatch, 
     assert metrics["sql/valid"] == 0
 
 
+def test_counterfactual_reward_applies_only_the_matched_questions_alternate(monkeypatch, tmp_path):
+    received = []
+
+    def scorer(database, gold, answer, *, counterfactual_databases):
+        received.append(counterfactual_databases)
+        return Reward(execution=float(not counterfactual_databases))
+
+    monkeypatch.setattr(run, "score_with_counterfactuals", scorer)
+    alternate = tmp_path / "alternate.sqlite"
+    reward = run.make_reward(tmp_path, profile="counterfactual", counterfactuals={"witness": (alternate,)})
+    metrics = {}
+    assert reward(
+        ["same", "same"], ["witness", "other"], ["gold"] * 2, ["db"] * 2, [[1]] * 2,
+        SimpleNamespace(global_step=0), metrics.__setitem__,
+    ) == [0.0, 1.0]
+    assert received == [(alternate,), ()]
+    assert metrics["sql/execution"] == 0.5
+
+
 @pytest.mark.parametrize("logged_steps", [150, 149])
 def test_grpo_recovery_requires_the_complete_checkpoint_log_prefix(tmp_path, logged_steps):
     config_path = tmp_path / "experiment_config.json"

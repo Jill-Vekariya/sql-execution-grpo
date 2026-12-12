@@ -99,13 +99,33 @@ on frozen VAL. Report example exposures, optimizer steps, tokens and GPU-hours
 separately because matching the questions does not match the computational
 budget of the two objectives.
 
-For a counterfactual-reward trial, first assemble a checksum-verified bank of
-alternate TRAIN snapshots. For each question using an alternate, verify that
-the gold SQL is executable and that the relevant schema, constraints and
-question assumptions still hold. Report the coverage of the bank and use the
-same TRAIN schedule, initialization and VAL rules as the reference trial.
-Evaluate paired accuracy and replay the documented shortcuts under both
-rewards. Changes to training experiments leave the Phase 9 freeze intact.
+The private matched-input audit verifies **300 distinct TRAIN examples**
+in reference rollout order. Attach that output and the verified Phase 3
+SFT output. The preparation command verifies both mounts on CPU and
+writes a config for a one-epoch, sequential continuation with one example
+per optimizer step.
+
+```bash
+PYTHONPATH=src python scripts/prepare_matched_sft.py \
+  --config /kaggle/working/matched_sft_config.json \
+  --output /kaggle/working/matched_sft
+PYTHONPATH=src python -m sqlrl.train_sft.run --config /kaggle/working/matched_sft_config.json
+```
+
+Run training on a verified free T4 using the locked GPU dependencies.
+Evaluate the saved adapter on the same frozen VAL cohort and generation
+settings as Phase 5. The CPU smoke test verified ordered sampling and
+adapter updates on a tiny fixture.
+
+The `counterfactual-reward` follow-up uses the strict row-cap scorer for
+the matched Phase 5 TRAIN schedule and adds the verified duplicate-carrier
+snapshot for the documented Spider question. Before training, the runner
+checks the original snapshot, SQLite integrity and schema, and reproduces
+the shortcut rejection. The alternate covers one reference exposure at
+step 39. Report that coverage alongside matched VAL accuracy.
+
+[Matched-input receipt](../results/phase5_matched_control_inputs_20261212.json) ·
+[CPU smoke receipt](../results/phase4_5_control_cpu_smoke_20261212.json)
 
 [Reference training protocol](PHASE5_GRPO_FULL.md) ·
 [Counterfactual evidence](PHASE4_REWARD.md)

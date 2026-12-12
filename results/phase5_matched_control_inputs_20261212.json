@@ -1,0 +1,23 @@
+{
+  "status": "verified_matched_control_inputs",
+  "phase5_train_manifest_sha256": "6a91a9eb9528e37cc6ab951f77accd28945d657fc301c40d38feb44d22fdabaf",
+  "phase3_manifest_sha256": "05f7d76c5f2b2b2802836fed26a39fda0a0be583a64c86de7ad88a572844747f",
+  "reward_trace_sha256": "930caf7839b8624414e280c2b9908cbf8b5dfb9867e1362128bd1f15bd6843ad",
+  "eligible_train_sha256": "0af7954617e81a26b5fda24a2923c68477792043ca2c464e00e17f62c319b290",
+  "val_sha256": "37e7187b1e3d8fdd463f1173f822da84fa227874a42b7441b0b169ddbb6a0cef",
+  "matched_train_sha256": "e911121dafd5fbc14d601bacc5ca9258085ad95081d848ab8ab2a7e8e098e20e",
+  "schedule_sha256": "c254fdc21fce07231bce32fecffac44e8e7d17ac41c0103d54d6bd589d9b7de0",
+  "training_examples": 300,
+  "training_databases": 126,
+  "training_examples_by_dataset": {
+    "spider": 146,
+    "bird": 154
+  },
+  "rollouts_per_reference_step": 4,
+  "seed": 42,
+  "final_test_accessed": false,
+  "cash_cost_usd": 0,
+  "training_started": false,
+  "verified_after_download": true,
+  "kaggle_version": 381653350
+}
