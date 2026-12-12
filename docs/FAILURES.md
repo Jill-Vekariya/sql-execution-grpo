@@ -449,6 +449,17 @@ original TRAIN result remains the training reference.
 
 [Canceled version](https://www.kaggle.com/code/jillvekariya/sqlrl-grpo-reward-ablation-val?scriptVersionId=381638044) · [Replacement version](https://www.kaggle.com/code/jillvekariya/sqlrl-grpo-reward-ablation-val?scriptVersionId=381710082)
 
+## Lower-KL startup attempts on 12 December 2026
+
+Kaggle canceled TRAIN version 1 before execution. It recorded exit code 137,
+zero runtime, and 0 B of output. Version 2 started on CPU. The hardware
+check stopped it when `nvidia-smi` was missing, before training began.
+After setting GPU T4 x2 in the notebook and reloading the saved draft,
+Kaggle queued version 3 with the T4 accelerator. The quota picker showed
+20 free GPU hours remaining before submission.
+
+[Canceled GPU version](https://www.kaggle.com/code/jillvekariya/sqlrl-grpo-lower-kl-train?scriptVersionId=381871204) · [CPU startup log](https://www.kaggle.com/code/jillvekariya/sqlrl-grpo-lower-kl-train?scriptVersionId=381871892) · [Corrected GPU version](https://www.kaggle.com/code/jillvekariya/sqlrl-grpo-lower-kl-train?scriptVersionId=381873179)
+
 ## Phase 9 gold-query failures on 12 December 2026
 
 The one-time final run reached `results_saved` for all three systems. Of
