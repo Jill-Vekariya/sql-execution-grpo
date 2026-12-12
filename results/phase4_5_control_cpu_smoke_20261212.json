@@ -1,0 +1,28 @@
+{
+  "status": "verified_cpu_integration_smoke",
+  "gpu_training_started": false,
+  "final_test_accessed": false,
+  "cash_cost_usd": 0,
+  "counterfactual": {
+    "question_id": "spider:05052",
+    "matched_reference_step": 39,
+    "source_snapshot_sha256": "870dbe835b44d96a5b961fb81885a1660088410c8fe712008f8a40691ce81d00",
+    "raw_execution": 1.0,
+    "strict_execution": 0.0,
+    "flag": "counterfactual_mismatch",
+    "audited_alternate_questions": 1
+  },
+  "matched_sft": {
+    "fixture": "random tiny Qwen3",
+    "adapter_initialization_matched": true,
+    "sampler": "sequential",
+    "optimizer_steps": 2,
+    "adapter_weights_updated": true
+  },
+  "versions": {
+    "torch": "2.13.0+cpu",
+    "transformers": "5.19.0",
+    "peft": "0.21.2",
+    "trl": "1.17.1"
+  }
+}

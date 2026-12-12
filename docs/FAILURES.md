@@ -290,6 +290,17 @@ resource cases to execute. The near-100% execution target remains unmet on the
 frozen audit.
 [Paired replay receipt](../results/phase1_gold_diagnostic_closeout_20261209.json)
 
+## Full resource-failure replay on 12 December 2026
+
+The CPU diagnostic re-executed all 368 recorded resource failures against
+the original TRAIN-source database snapshots. The original limits passed
+40 cases in this environment. The relaxed diagnostic limits passed 243,
+including those 40. The other 125 still failed under the relaxed limits.
+This job tests resource sensitivity on previously failing rows. The frozen
+TRAIN/VAL audit reports 15,651 of 16,371 successful executions.
+
+[Verified diagnostic receipt](../results/phase1_full_resource_replay_20261212.json)
+
 ## Frozen Gemini VAL recheck on 9 December 2026
 
 The first checksum-matched VAL request returned HTTP 503 `UNAVAILABLE`
@@ -423,6 +434,15 @@ saved checkpoint steps 150 and 300. Both versions used only TRAIN data and
 cost USD 0.
 
 [Failed TRAIN log](https://www.kaggle.com/code/jillvekariya/sqlrl-grpo-reward-ablation-train/log?scriptVersionId=381553496) · [Successful private TRAIN version](https://www.kaggle.com/code/jillvekariya/sqlrl-grpo-reward-ablation-train?scriptVersionId=381555410)
+
+## Kaggle reward ablation VAL cancellation on 12 December 2026
+
+Kaggle displayed “Canceled by request” for VAL version 1, with exit code
+137, zero execution seconds and no saved output. Version 2 uses the same
+notebook code and the completed reward-ablation TRAIN artifact. The
+original TRAIN result remains the training reference.
+
+[Canceled version](https://www.kaggle.com/code/jillvekariya/sqlrl-grpo-reward-ablation-val?scriptVersionId=381638044) · [Replacement version](https://www.kaggle.com/code/jillvekariya/sqlrl-grpo-reward-ablation-val?scriptVersionId=381710082)
 
 ## Phase 9 gold-query failures on 12 December 2026
 

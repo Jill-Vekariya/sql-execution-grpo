@@ -18,6 +18,7 @@ TRIALS = {
     "lower-kl": {"beta": 0.02},
     "seed-43": {"seed": 43},
     "seed-44": {"seed": 44},
+    "counterfactual-reward": {"reward_profile": "counterfactual"},
 }
 PROVIDERS = {"colab": "Google Colab free T4", "kaggle": "Kaggle free T4"}
 
@@ -90,7 +91,7 @@ def main():
         inputs = starting_inputs(config, args.inputs)
         if args.stage == "training":
             phase5_run = None
-            if args.trial in ("without-valid-and-length", "lower-kl"):
+            if args.trial in ("without-valid-and-length", "lower-kl", "counterfactual-reward"):
                 phase5_run, receipt["phase5_training_manifest_sha256"] = verified_phase5_run(
                     base_config, input_root=args.inputs
                 )

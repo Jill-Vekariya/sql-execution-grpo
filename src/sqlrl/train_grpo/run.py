@@ -2,6 +2,7 @@
 import argparse
 from collections import defaultdict
 from dataclasses import asdict, replace
+import hashlib
 import json
 import math
 from pathlib import Path
@@ -15,12 +16,13 @@ from sqlrl.eval.prompts import count_chat_tokens, messages
 from sqlrl.executor import execute
 from sqlrl.model_loading import model_kwargs
 from sqlrl.reward import Reward, score
+from sqlrl.reward.counterfactual import score_with_counterfactuals
 from sqlrl.train_grpo import full_run_candidates
 from sqlrl.train_grpo.recovery import restore_resume_archive
 
 
 REWARD_FIELDS = ("raw_execution", "execution", "valid", "format", "penalty", "total")
-REWARD_PROFILES = ("phase4_robust", "without_valid_and_length")
+REWARD_PROFILES = ("phase4_robust", "without_valid_and_length", "counterfactual")
 
 
 def full_run_rows(config, train_data, database_root, tokenizer, *, frozen_cohort=None):
@@ -116,9 +118,31 @@ def phase5_schedule(path, steps, group_size):
     return schedule[::group_size]
 
 
-def make_reward(output, expected_schedule=None, *, profile="phase4_robust"):
+def load_counterfactuals(path, rows, schedule):
+    manifest = json.loads(path.read_bytes())
+    bank = manifest["questions"]
+    if manifest["final_test_accessed"] is not False or not bank or schedule is None or set(bank) - set(schedule):
+        raise ValueError("Counterfactuals require verified questions from the matched TRAIN schedule")
+    training = {row["question_id"]: row for row in rows}
+    snapshots = {}
+    for question_id, entry in bank.items():
+        row = training[question_id]
+        alternate = (path.parent / entry["alternate"]).resolve()
+        parent = path.resolve().parent
+        sql_hash = hashlib.sha256(row["gold_sql"].encode("utf-8")).hexdigest()
+        if (not alternate.is_relative_to(parent) or sql_hash != entry["sql_sha256"]
+                or sha256(row["database_path"]) != entry["source_snapshot_sha256"]
+                or sha256(alternate) != entry["alternate_sha256"]):
+            raise ValueError(f"Counterfactual snapshot or gold SQL changed: {question_id}")
+        snapshots[question_id] = (alternate,)
+    return snapshots
+
+
+def make_reward(output, expected_schedule=None, *, profile="phase4_robust", counterfactuals=None):
     if profile not in REWARD_PROFILES:
         raise ValueError(f"Unknown GRPO reward profile: {profile}")
+    if (profile == "counterfactual") != bool(counterfactuals):
+        raise ValueError("The counterfactual reward requires a verified alternate bank")
 
     def sql_reward(completions, question_id, gold_sql, database_path, completion_ids,
                    trainer_state, log_metric, **_):
@@ -130,7 +154,12 @@ def make_reward(output, expected_schedule=None, *, profile="phase4_robust"):
         scores, unavailable = [], set()
         for query_id, gold, database, answer in zip(question_id, gold_sql, database_path, answers, strict=True):
             try:
-                value = score(database, gold, answer)
+                if profile == "counterfactual":
+                    value = score_with_counterfactuals(
+                        database, gold, answer, counterfactual_databases=counterfactuals.get(query_id, ()),
+                    )
+                else:
+                    value = score(database, gold, answer)
             except ValueError as error:
                 if not str(error).startswith("Gold query failed: "):
                     raise
@@ -163,7 +192,8 @@ def make_reward(output, expected_schedule=None, *, profile="phase4_robust"):
     return sql_reward
 
 
-def create_trainer(model, tokenizer, rows, output, config, *, cpu=False, expected_schedule=None):
+def create_trainer(model, tokenizer, rows, output, config, *, cpu=False,
+                   expected_schedule=None, counterfactuals=None):
     import torch
     from datasets import Dataset
     from transformers import TrainerCallback
@@ -196,7 +226,8 @@ def create_trainer(model, tokenizer, rows, output, config, *, cpu=False, expecte
     trainer = GRPOTrainer(
         model=model, args=args, train_dataset=Dataset.from_list(rows), processing_class=tokenizer,
         reward_funcs=make_reward(output, expected_schedule,
-                                 profile=config.get("reward_profile", "phase4_robust")),
+                                 profile=config.get("reward_profile", "phase4_robust"),
+                                 counterfactuals=counterfactuals),
         callbacks=[StepMetrics()],
     )
     if trainer.optimizer is not None:
@@ -255,12 +286,18 @@ def main():
                            help="Match Phase 5 TRAIN with its verified SFT adapter")
     parser.add_argument("--resume-archive", type=Path, help="Verified private step 150 backup")
     parser.add_argument("--resume-archive-sha256")
+    parser.add_argument("--counterfactual-manifest", type=Path)
     args = parser.parse_args()
     if bool(args.resume_archive) != bool(args.resume_archive_sha256):
         parser.error("--resume-archive and --resume-archive-sha256 are required together")
     if args.resume_archive and (args.phase5_run or args.matched_sft_run):
         parser.error("Resume uses the archived cohort from the same SFT-initialized seed")
     config = json.loads(args.config.read_bytes())
+    if (config.get("reward_profile") == "counterfactual") != bool(args.counterfactual_manifest):
+        parser.error("Use --counterfactual-manifest only with the counterfactual reward")
+    if args.counterfactual_manifest:
+        config["counterfactual_manifest_sha256"] = sha256(args.counterfactual_manifest)
+        config["counterfactual_scorer_sha256"] = sha256("src/sqlrl/reward/counterfactual.py")
     config["phase4_reward_sha256"] = sha256("configs/phase4_reward.json")
     config["phase4_reward_source_sha256"] = sha256("src/sqlrl/reward/__init__.py")
     config["runner_source_sha256"] = sha256(__file__)
@@ -296,6 +333,8 @@ def main():
             expected_schedule = phase5_schedule(matched_run / "rewards.jsonl",
                                                 config["max_steps"], config["num_generations"])
         write_json(directory / "cohort.json", cohort)
+        counterfactuals = (load_counterfactuals(args.counterfactual_manifest, rows, expected_schedule)
+                           if args.counterfactual_manifest else None)
         base = AutoModelForCausalLM.from_pretrained(
             config["model"], revision=config["revision"], **model_kwargs(config, training=True)
         )
@@ -322,7 +361,8 @@ def main():
                 raise ValueError("Base run starts from the trained SFT adapter")
             initialization = "base"
         trainer, starting_policy = create_trainer(model, tokenizer, rows, directory, config,
-                                                  expected_schedule=expected_schedule)
+                                                  expected_schedule=expected_schedule,
+                                                  counterfactuals=counterfactuals)
         if checkpoint and (trainer.num_iterations != 1
                            or trainer.args.steps_per_generation != config["accumulation_steps"]):
             raise ValueError("Resume requires a checkpoint on a complete rollout group")
@@ -359,6 +399,8 @@ def main():
             summary.update(resumed_from_optimizer_step=150, resumed_trainer_seconds=session_seconds,
                            previous_trainer_seconds_lower_bound=previous_seconds,
                            gpu_hours_scope="first-session lower bound through checkpoint plus resumed trainer wall time")
+        if counterfactuals:
+            summary["counterfactual_train_exposures"] = sum(q in counterfactuals for q in expected_schedule)
         write_json(directory / "status.json", summary)
         print(json.dumps(summary), flush=True)
     except Exception as error:

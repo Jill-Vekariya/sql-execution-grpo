@@ -80,6 +80,13 @@ def train(config, inputs, work, output, receipt, phase5_run=None, *, config_path
     databases = work / "databases"
     hashes = restore_databases(config, rows, databases)
     write_json(output / "training_database_hashes.json", hashes)
+    counterfactual_args = []
+    if config.get("reward_profile") == "counterfactual":
+        from prepare_training_counterfactuals import prepare
+        receipt["stage"] = "counterfactual_verification"
+        manifest = prepare(databases, output / "counterfactuals")
+        receipt["counterfactual_manifest_sha256"] = sha256(manifest)
+        counterfactual_args = ["--counterfactual-manifest", str(manifest)]
     receipt["stage"] = "environment_setup"
     run, python, receipt["gpu"] = kaggle_environment(work)
     receipt["stage"] = "training"
@@ -88,7 +95,8 @@ def train(config, inputs, work, output, receipt, phase5_run=None, *, config_path
     run(python, "-m", "sqlrl.train_grpo.run", "--config", str(config_path),
         "--train-data", str(train_data), "--starting-adapter", str(inputs / "run/sft/adapter"),
         "--database-root", str(databases), "--output", str(output / "run"),
-        *([reference_option, str(phase5_run)] if phase5_run is not None else []), *resume_options)
+        *([reference_option, str(phase5_run)] if phase5_run is not None else []),
+        *resume_options, *counterfactual_args)
     return read_json(output / "run/status.json")
 
 
