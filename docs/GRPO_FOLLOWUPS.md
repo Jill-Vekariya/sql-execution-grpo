@@ -23,6 +23,21 @@ split. The earlier step wins ties on execution-correct count. Compare the
 same question IDs against Phase 5 at matched steps and at the selected
 checkpoint. Report measured GPU-hours, cash cost and the provider.
 
+## Reward ablation result
+
+The seed 42 run without validity and length terms selected step 300 on
+the 2,304-question VAL split. Step 300 scored **66.93%** (95% CI 60.74%
+to 73.24%), and step 150 scored **66.67%** (95% CI 60.64% to 72.94%).
+Against the selected Phase 5 checkpoint, step 300 won 14 questions and
+lost 21. The paired change was **−0.30 percentage points** (95% CI −0.94
+to +0.19). The interval includes zero.
+
+Training took **1.83 GPU-hours** and generating predictions for both
+checkpoints took **2.37 GPU-hours**. Kaggle's free allocation cost **USD 0**.
+The CPU verifier reproduced both scores, their intervals, and the checkpoint
+selection from the saved VAL artifacts.
+[Aggregate receipt](../results/phase6_reward_ablation_val_verified_20261212.json)
+
 ## Recover an interrupted additional seed
 
 Keep the step 150 archive private with its recorded SHA-256. It contains the
