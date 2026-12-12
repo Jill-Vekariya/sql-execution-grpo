@@ -6,18 +6,27 @@ Can execution rewards help a small Qwen model write more accurate SQLite queries
 
 | System | Execution accuracy [95% CI] | TRAIN GPU-hours | Inference cash / 1k queries |
 | --- | ---: | ---: | ---: |
-| Base zero-shot | 64.76% [58.68%, 70.53%] | 0.00 | Unmeasured |
+| Base zero-shot | 64.76% [58.68%, 70.53%] | 0.00 | $0.00 |
 | Base few-shot | 63.28% [57.12%, 69.03%] | 0.00 | Unmeasured |
 | LoRA SFT | 67.01% [60.56%, 73.74%] | 15.54 | $0.00 |
 | GRPO | 67.23% [61.31%, 73.52%] | 17.48 | $0.00 |
 | Gemini frontier | Pending, 0 predictions | — | Unmeasured |
 
 All local systems use the same 2,304 VAL questions. GRPO's training time includes SFT. SFT and GRPO used free allocations. [VAL and cost receipts](results/phase8_cost_efficiency_20261209.json)
+[Recovered zero-shot cost receipt](results/phase8_zero_shot_cash_recovered_20261212.json)
 
 GRPO gained **+2.47 pp [+0.89, +4.52]** over zero-shot and **+0.22 pp [-0.58, +1.06]** over SFT. The SFT comparison remains inconclusive. [Paired VAL results](results/phase5_grpo_full_verified_20261207.json)
 
-The base, SFT, and GRPO final run is frozen. The Kaggle CPU preflight passed.
-The official dev sets remain sealed. [Preflight receipt](results/phase9_kaggle_cpu_preflight_20261210.json)
+## One-time final test
+
+| System | Final execution accuracy [95% CI] | Generation GPU-hours | Generation cash |
+| --- | ---: | ---: | ---: |
+| Base zero-shot | 55.74% [48.92%, 64.11%] | 1.13 | $0.00 |
+| LoRA SFT | 56.99% [50.30%, 65.37%] | 1.41 | $0.00 |
+| GRPO | 57.46% [50.75%, 65.72%] | 1.41 | $0.00 |
+| Gemini frontier | Pending | — | Unmeasured |
+
+On 2,562 official-dev questions, GRPO gained **+1.72 pp [-1.30, +4.42]** over base and **+0.47 pp [-0.20, +1.31]** over SFT. The primary metric counts 25 gold-query failures for every system as incorrect. All paired 95% intervals include zero. [Final results and paired comparisons](results/phase9_verified.json)
 
 ```mermaid
 flowchart TD

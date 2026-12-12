@@ -9,7 +9,7 @@ is sealed for Phase 9.
 
 | Configuration | VAL accuracy [95% CI] | TRAIN GPU-h | TRAIN cash (USD) | Generation USD / 1,000 queries | Gain vs. zero-shot (pp) | Cash USD / accuracy point | Gain pp / additional USD |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Qwen zero-shot | 64.76% [58.68%, 70.53%] | 0.0000 | 0.00 | Unavailable | +0.00 | Unavailable | Unavailable |
+| Qwen zero-shot | 64.76% [58.68%, 70.53%] | 0.0000 | 0.00 | 0.00 | +0.00 | 0.00 | Unavailable |
 | Qwen few-shot | 63.28% [57.12%, 69.03%] | 0.0000 | 0.00 | Unavailable | -1.48 | Unavailable | Unavailable |
 | LoRA SFT | 67.01% [60.56%, 73.74%] | 15.5422 | 0.00 | 0.00 | +2.26 | 0.00 | Unavailable |
 | Phase 5 GRPO from SFT, step 150 | 67.14% [61.27%, 73.44%] | 1.9352 | 0.00 | 0.00 | +2.39 | 0.00 | Unavailable |
@@ -30,9 +30,9 @@ combined training to **17.4774 GPU-hours**.
   in percentage points. The rate is USD 0 for the trained configurations
   under the measured free allocations.
 - Gain per additional USD divides the observed accuracy improvement by
-  the cash increase over zero-shot for the same workload. The baseline
-  generation cash field is unmeasured, so this ratio is unavailable.
-  A zero incremental cash denominator is undefined.
+  the cash increase over zero-shot for the same workload. A zero
+  incremental cash denominator is undefined. Few-shot and hosted
+  generation cash are unmeasured.
 
 As a compute-based comparison, observed pipeline TRAIN GPU-hours per
 VAL point gained over zero-shot were **6.89** for SFT and
@@ -70,9 +70,11 @@ The selected Phase 5 checkpoint averaged **1.74 s/query** versus **1.89** for
 SFT. These are descriptive differences across saved runs.
 
 The verified generation batches sum to **0.9466 hours** for zero-shot
-and **2.1681 hours** for few-shot. These are generation wall times. The
-archived prompting cash fields and total allocation times are unavailable.
-[Batch timing evidence](../results/phase8_closeout_20261210.json)
+and **2.1681 hours** for few-shot. The recovered Colab session log records
+**USD 0** for the completed zero-shot generation stage under a free
+allocation. The few-shot archive lacks a full-run cash receipt.
+[Batch timing evidence](../results/phase8_closeout_20261210.json) ·
+[Recovered zero-shot cost](../results/phase8_zero_shot_cash_recovered_20261212.json)
 
 ## Total resources used by the recorded runs
 

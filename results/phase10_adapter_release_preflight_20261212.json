@@ -1,0 +1,19 @@
+{
+  "status": "verified_private_release_bundle",
+  "seed": 42,
+  "step": 300,
+  "input_version": 379463994,
+  "files_sha256": {
+    "adapter_config.json": "60a98224ba8ca1532f8762373519a6d3a4136d701bc232a1eeca30a040fed892",
+    "adapter_model.safetensors": "a79a290ddcca1dd42eea81d7963a76ae17ba0d596475ac43836e9f6187c8140b"
+  },
+  "final_test_accessed": false,
+  "cash_cost_usd": 0,
+  "phase": 10,
+  "phase9_freeze_commit": "cd54b16a37e2327a7b98bbb333b48fc9ab8f436e",
+  "bundle_name": "sqlrl-grpo-seed42-step300.zip",
+  "bundle_sha256": "12aa4d954dd0535c9199e8ee17bc17a392c9dcc9d20a878d06a4ea30e864a51d",
+  "bundle_bytes": 122312048,
+  "cpu_packaging_version": 381642293,
+  "public_release_verified": false
+}
