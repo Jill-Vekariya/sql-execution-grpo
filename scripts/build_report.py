@@ -12,6 +12,7 @@ GRPO = Path("results/phase5_grpo_full_verified_20261207.json")
 FRONTIER = Path("results/phase2_gemini_val_recheck_20261210.json")
 FINAL = Path("results/phase9_verified.json")
 PREFLIGHT = Path("results/phase9_kaggle_cpu_preflight_20261210.json")
+RELEASE = Path("results/phase10_adapter_release_verified_20261212.json")
 README = Path("README.md")
 
 
@@ -77,6 +78,7 @@ def render():
     grpo = read(GRPO)
     hosted = read(FRONTIER)
     rows = {row["system"]: row for row in evidence["systems"]}
+    release = read(RELEASE) if RELEASE.exists() else None
     recovered = read(ZERO_CASH) if ZERO_CASH.exists() else None
     if recovered:
         if (recovered["system"] != "Qwen zero-shot"
@@ -91,6 +93,8 @@ def render():
     lines = [
         "# Execution-rewarded text-to-SQL with GRPO", "",
         "Can execution rewards help a small Qwen model write more accurate SQLite queries than prompting or LoRA SFT?", "",
+        *([f"[Download the GRPO adapter]({release['release_url']}) · [Publication receipt]({RELEASE})", ""]
+          if release and release["status"] == "verified_public_release" else []),
         "## Validation", "",
         "| System | Execution accuracy [95% CI] | TRAIN GPU-hours | Inference cash / 1k queries |",
         "| --- | ---: | ---: | ---: |",

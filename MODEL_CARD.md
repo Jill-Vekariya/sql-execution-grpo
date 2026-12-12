@@ -12,8 +12,9 @@ tags:
 
 This card describes the Phase 5 adapter frozen for the final comparison.
 The verified release bundle contains the LoRA weights and PEFT configuration.
+[Download the adapter](https://github.com/Jill-Vekariya/sql-execution-grpo/releases/tag/grpo-seed42-step300-v1) ·
 [Freeze receipt](results/phase9_preflight_20261210.json) ·
-[Bundle checksums](results/phase10_adapter_release_preflight_20261212.json)
+[Publication receipt](results/phase10_adapter_release_verified_20261212.json)
 
 ## Checkpoint and training
 
@@ -65,6 +66,5 @@ serves as the held-out final set. [Failure analysis](docs/WHAT_THE_MODEL_LEARNED
 [Final protocol](docs/PHASE9_FINAL.md)
 
 The upstream base model carries Apache-2.0 terms. The benchmark attribution
-and dataset terms are recorded separately. The adapter's release terms
-remain pending publication. [Pinned base model](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507/tree/cdbee75f17c01a7cc42f958dc650907174af0554) ·
+and dataset terms are recorded separately. [Pinned base model](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507/tree/cdbee75f17c01a7cc42f958dc650907174af0554) ·
 [Data terms](DATA_LICENSES.md)
