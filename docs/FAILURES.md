@@ -309,6 +309,11 @@ seconds. The Free project still has a 20-request daily limit and the hosted
 run still has zero predictions.
 [Hosted recheck receipt](../results/phase2_gemini_val_recheck_20261209.json)
 
+On 12 December, Gemini returned valid responses for the first 18 frozen
+VAL requests. The request hashes and the private saved prefix were
+verified. The free-tier daily allowance still limits the full run.
+[Recovery receipt](../results/phase2_gemini_free_val_progress_20261212.json)
+
 ## Counterfactual row caps on 9 December 2026
 
 The frozen reward awarded execution credit in eight designed cases where

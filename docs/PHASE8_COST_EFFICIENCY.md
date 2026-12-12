@@ -80,6 +80,10 @@ After confirming a free T4 and enough quota, a separate cost measurement
 can generate the same 2,304 VAL prompts with the archived few-shot
 examples. Attach the verified private Phase 3 SFT notebook output for
 the frozen manifests. The new receipt covers generation on that allocation.
+The CPU preflight verified the 2,304-question cohort, the three archived
+examples, and the first 600 saved prompts. A GPU run is still needed to
+measure the few-shot inference cost.
+[CPU preflight receipt](../results/phase8_few_shot_cost_preflight_20261212.json)
 
 ```sh
 PYTHONPATH=src python scripts/measure_few_shot_val_cost.py \
