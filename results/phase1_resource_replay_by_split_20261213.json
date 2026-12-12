@@ -1,0 +1,41 @@
+{
+  "status": "verified_by_split",
+  "kaggle_version": 381642884,
+  "by_split": {
+    "train": {
+      "questions": 14067,
+      "frozen_ok": 13371,
+      "frozen_sql_errors": 352,
+      "resource_cases": 344,
+      "original_limits_ok": 39,
+      "diagnostic_limits_ok": 232,
+      "remaining": {
+        "memory_limit": 7,
+        "result_limit": 1,
+        "row_limit": 42,
+        "timeout": 62
+      }
+    },
+    "val": {
+      "questions": 2304,
+      "frozen_ok": 2280,
+      "frozen_sql_errors": 0,
+      "resource_cases": 24,
+      "original_limits_ok": 1,
+      "diagnostic_limits_ok": 11,
+      "remaining": {
+        "memory_limit": 2,
+        "row_limit": 5,
+        "timeout": 6
+      }
+    }
+  },
+  "private_outcomes_sha256": "d62594b5046acfa04a3fcc81fa7ad4b47083ad6c2a994dade51153317004adf8",
+  "source_sha256": {
+    "results/gold_audit/queries.jsonl": "2d5bfe7ec3ab5b58513d8d8b7bd63d761615c8a40e2b02b3349f6bdc7a791ea4",
+    "results/phase1_full_resource_replay_20261212.json": "aace2c81a0d19c7a50375863e261324ee13da03ed58f4d5544c46f9cc1f1de07"
+  },
+  "sql_executed": false,
+  "final_test_accessed": false,
+  "benchmark_score_changed": false
+}

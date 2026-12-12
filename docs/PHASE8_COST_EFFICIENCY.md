@@ -2,8 +2,8 @@
 
 The report uses the verified runs on 2,304 frozen VAL questions across
 31 databases. GPU-hours come from the run receipts. Cash and throughput
-come from separately verified cost and batch records. The final test set
-is sealed for Phase 9.
+come from separately verified cost and batch records. Phase 9 costs are
+reported separately in the [one-time final receipt](../results/phase9_verified.json).
 
 ## Accuracy, recorded costs, and normalization
 
@@ -16,6 +16,8 @@ is sealed for Phase 9.
 | Phase 5 GRPO from SFT, step 300 (selected) | 67.23% [61.31%, 73.52%] | 1.9352 | 0.00 | 0.00 | +2.47 | 0.00 | Unavailable |
 | Phase 6 GRPO from base, step 150 | 64.80% [59.26%, 70.25%] | 2.0336 | 0.00 | 0.00 | +0.04 | 0.00 | Unavailable |
 | Phase 6 GRPO from base, step 300 (selected) | 64.93% [59.42%, 70.51%] | 2.0336 | 0.00 | 0.00 | +0.17 | 0.00 | Unavailable |
+| Phase 6 without validity and length terms, step 150 | 66.67% [60.64%, 72.94%] | 1.8310 | 0.00 | 0.00 | +1.91 | 0.00 | Unavailable |
+| Phase 6 without validity and length terms, step 300 (selected) | 66.93% [60.74%, 73.24%] | 1.8310 | 0.00 | 0.00 | +2.17 | 0.00 | Unavailable |
 | Hosted gemini-3.8-flash | Pending | 0.0000 | 0.00 | Unmeasured | Pending | Unavailable | Unavailable |
 
 TRAIN shows the measured training stage for each configuration. The two
@@ -97,7 +99,13 @@ PYTHONPATH=src python scripts/measure_few_shot_val_cost.py \
 | --- | ---: | ---: | ---: | ---: |
 | Phase 3 SFT | 15.5422 | 1.2378 | 16.7800 | 0.00 |
 | Phase 5 GRPO | 1.9352 | 2.2808 | 4.2160 | 0.00 |
-| Phase 6 GRPO | 2.0336 | 2.3316 | 4.3652 | 0.00 |
+| Phase 6 GRPO from base | 2.0336 | 2.3316 | 4.3652 | 0.00 |
+| Phase 6 without validity and length terms | 1.8310 | 2.3711 | 4.2021 | 0.00 |
+
+The reward ablation reused the SFT checkpoint. Its two VAL generations
+took 1.1954 and 1.1757 GPU-hours. These are generation-stage durations.
+The public receipt contains no per-batch latency or token counts.
+[Reward ablation receipt](../results/phase6_reward_ablation_val_verified_20261212.json)
 
 The totals reflect one SFT VAL pass and both checkpoint passes for
 each GRPO run. The Phase 3 receipt separately records at least **1.9954 hours**
@@ -112,13 +120,13 @@ span is a lower bound for the separate interrupted attempt.
 ## Hosted comparator
 
 The 9 December Gemini generation check returned HTTP 503 twice. The
-10 December recheck returned the same error. The hosted
-run has **zero** completed VAL predictions, so measured accuracy, latency,
-and cost per 1,000 queries are unavailable. Google publishes USD 0 for
-eligible Standard requests on the Free tier. At the observed account quota
-of 20 requests per day, 1,000 successful queries require at least 50
-quota days and the full VAL split requires at least 116. These bounds
-assume each request succeeds. [Hosted baseline evidence](PHASE2_BASELINES.md)
+10 December recheck returned the same error. By 12 December, the free
+project had saved **18 of 2,304** VAL predictions for **USD 0**.
+The remaining 2,286 queries require at least 115 further quota days at
+the observed 20 requests per day, assuming all requests succeed.
+Full-cohort accuracy, latency and cost per 1,000 queries remain unmeasured.
+[Hosted progress receipt](../results/phase2_gemini_free_val_progress_20261212.json) ·
+[Hosted baseline evidence](PHASE2_BASELINES.md)
 
 ### Gemini published-rate scenarios
 
@@ -143,6 +151,10 @@ These scenarios were calculated offline and cash spend for the analysis
 was USD 0. [Rate assumptions and calculations](../results/phase8_closeout_20261210.json)
 
 ## Reproduce
+
+The commands below reproduce the dated 9–10 December reports. The
+later linked receipts provide the zero-shot cash recovery, few-shot
+preflight, partial Gemini results and reward ablation.
 
 Point the script at the verified zero-shot JSONL, full few-shot gzip
 archive, SFT predictions, and the two private GRPO artifact roots.

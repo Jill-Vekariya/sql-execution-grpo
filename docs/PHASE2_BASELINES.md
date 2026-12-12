@@ -34,11 +34,24 @@ records. [Replay receipt](../results/phase03_verification_20261205.json)
 
 ## Hosted baseline
 
+On 12 December 2026, Gemini returned **18 of 2,304** frozen VAL
+predictions for **USD 0**. The ordered request hashes match the
+archived zero-shot prompts. No accuracy or cost per 1,000 queries
+is reported for this partial sample. With 2,286 questions remaining,
+the last observed limit of 20 requests per day implies at least 115
+more full quota days if every request succeeds. This comparison is
+limited to VAL. The three-system final test is closed.
+
+[Verified progress](../results/phase2_gemini_free_val_progress_20261212.json) ·
+[Final systems](../results/phase9_preflight_20261210.json)
+
+### Initial attempts
+
 The authorized Colab CPU runtime authenticated to Gemini's model metadata
 endpoint with the existing secret. A synthetic generation request timed out.
 The first frozen VAL payload matched its checksum and returned HTTP 503
-`UNAVAILABLE`. One retry returned the same status. The hosted baseline has
-zero of 2,304 predictions and no measured execution score or cost.
+`UNAVAILABLE`. One retry returned the same status. These attempts produced
+no predictions.
 
 The project's AI Studio dashboard lists 5 requests per minute, 250,000 input
 tokens per minute and 20 requests per day for Gemini 3.8 Flash at the Free
@@ -52,7 +65,7 @@ explains project-level enforcement and daily resets.
 
 On 5 December 2026, the model metadata request returned HTTP 200.
 A synthetic SQL generation request timed out after 25 seconds. The hosted
-run still has zero VAL predictions. Google's published Gemini 3.8 Flash
+run still had zero VAL predictions. Google's published Gemini 3.8 Flash
 Batch pricing places batch inference outside the free tier.
 [Run verification](../results/phase03_verification_20261205.json) ·
 [Gemini pricing](https://aistudio.google.com/docs/pricing#gemini-3.8-flash)
@@ -68,7 +81,7 @@ Colab notebook on a free CPU runtime and cost USD 0.
 The offline preflight verified the archived zero-shot prompts and matched
 all 2,304 question IDs in order to the frozen VAL manifest. The compact JSON
 fingerprint of the first prompt matched the request in both attempts. The
-hosted baseline remains at zero predictions, so no hosted accuracy or
+hosted baseline remained at zero predictions, so no hosted accuracy or
 inference cost per 1,000 queries is available. At the verified quota, full
 generation would need at least 116 quota periods if every request succeeded.
 Gemini 3.8 Flash Batch inference requires paid access.
@@ -80,7 +93,7 @@ Gemini 3.8 Flash Batch inference requires paid access.
 AI Studio still showed the Free tier, no billing account, and a daily
 limit of 20 requests for Gemini 3.8 Flash. One checksum-matched request
 for the same frozen VAL example returned HTTP 503 `UNAVAILABLE` in
-1.86 seconds. The request cost USD 0. The hosted run has zero saved VAL
+1.86 seconds. The request cost USD 0. The hosted run then had zero saved VAL
 predictions. The 116-day lower bound assumes the provider can serve every
 request within the daily quota.
 

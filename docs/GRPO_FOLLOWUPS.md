@@ -23,7 +23,28 @@ split. The earlier step wins ties on execution-correct count. Compare the
 same question IDs against Phase 5 at matched steps and at the selected
 checkpoint. Report measured GPU-hours, cash cost and the provider.
 
-## Recover an interrupted additional seed
+## Reward ablation result
+
+The seed 42 run without validity and length terms selected step 300 on
+the 2,304-question VAL split. Step 300 scored **66.93%** (95% CI 60.74%
+to 73.24%), and step 150 scored **66.67%** (95% CI 60.64% to 72.94%).
+Against the selected Phase 5 checkpoint, step 300 won 14 questions and
+lost 21. The paired change was **−0.30 percentage points** (95% CI −0.94
+to +0.19). The interval includes zero.
+
+Training took **1.83 GPU-hours** and generating predictions for both
+checkpoints took **2.37 GPU-hours**. Kaggle's free allocation cost **USD 0**.
+The CPU verifier reproduced both scores, their intervals, and the checkpoint
+selection from the saved VAL artifacts.
+[Aggregate receipt](../results/phase6_reward_ablation_val_verified_20261212.json)
+
+The remaining sequence is lower-KL TRAIN and VAL, then fresh TRAIN and VAL
+for seed 43 and seed 44 in order. Keep the old Colab checkpoint in Colab.
+Use only one free GPU job at a time. Check the saved job version, current
+quota and hardware before each stage. The few-shot cost pass follows the
+seed runs. The counterfactual and matched SFT controls follow that pass.
+
+## Historical checkpoint recovery test
 
 Keep the step 150 archive private with its recorded SHA-256. It contains the
 LoRA adapter, optimizer, scheduler, FP16 scaler, random state, frozen TRAIN
@@ -57,7 +78,8 @@ account showed zero compute units and connected to a free T4. Colab
 displayed an estimated runtime of up to 4 hours 30 minutes. This estimate
 can change. Use a verified free allocation for each stage.
 
-The final test set stays sealed until Phase 9.
+Phase 9 has finished. These follow-ups never use official dev and cannot
+change the [frozen three-system comparison](../results/phase9_verified.json).
 
 ## Run the reward ablation on Kaggle's free quota
 

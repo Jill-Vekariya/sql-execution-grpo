@@ -24,7 +24,7 @@ generation settings, with the selected checkpoint as the adapter. Checkpoint
 selection uses the count of execution-correct answers, with ties going to
 the earlier checkpoint. Gold errors remain in the denominator. Training
 reward is used only to diagnose the optimizer. Evaluation and selection
-use VAL. The final test set remains sealed.
+use VAL. The subsequent final comparison used only the frozen reference.
 
 [Frozen configuration](../configs/phase5_grpo_full.json) ·
 [Reference smoke evidence](../results/phase5_kaggle_smoke_verified_20261207.json)
@@ -45,7 +45,13 @@ Step 300 was selected by the preregistered VAL count. The selected adapter SHA-2
 
 Paired intervals use a 95% database-cluster bootstrap. The receipt includes a shared-gold-success analysis.
 
-Training recorded 1.9352 GPU-hours. The two VAL generations recorded 2.2808 GPU-hours combined. The cash cost was USD 0. VAL was used for checkpoint selection. The final test set remains sealed.
+Training recorded 1.9352 GPU-hours. The two VAL generations recorded 2.2808 GPU-hours combined. The cash cost was USD 0. VAL was used for checkpoint selection.
+
+This is a single-seed estimate. The interrupted Colab seed 43 run has no
+verified VAL score. The additional seeds need fresh TRAIN and VAL runs.
+The [matched continuation inputs](../results/phase5_matched_control_inputs_20261212.json)
+cover the same 300 TRAIN exposures. The [CPU smoke test](../results/phase4_5_control_cpu_smoke_20261212.json)
+checks the implementation only. A matched SFT result still requires training and VAL.
 
 [Verified receipt](../results/phase5_grpo_full_verified_20261207.json) · [Per-step metrics](../results/phase5_grpo_full_steps_20261207.jsonl)
 

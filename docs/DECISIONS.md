@@ -494,3 +494,17 @@ unmeasured until a complete receipt exists.
 
 [Final verification receipt](../results/phase9_verified.json) ·
 [Recovered cost receipt](../results/phase8_zero_shot_cash_recovered_20261212.json)
+
+## Follow-up reporting on 13 December 2026
+
+Keep the original audit as the primary score. The diagnostic replay
+retests only resource failures, and runtime variability affects even
+the original limits. Report [TRAIN and VAL separately](../results/phase1_resource_replay_by_split_20261213.json)
+to distinguish resource limits from SQL errors. Preserve the original labels.
+
+Report the [reward ablation](../results/phase6_reward_ablation_val_verified_20261212.json)
+on VAL against the seed 42 reference. Its two checkpoint scores share
+one training cost. The hosted [partial sample](../results/phase2_gemini_free_val_progress_20261212.json)
+supports a progress count and observed spend only. The approved final
+comparison closed with three systems. Later trials cannot replace the
+frozen selection or add a fourth system to that run.

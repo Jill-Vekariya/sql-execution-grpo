@@ -1,8 +1,10 @@
 # Phases 0–8 readiness review
 
-Reviewed on 10 December 2026. The Saturday Kaggle follow-ups are outside
-this readiness decision. Phase 9 remains gated, and the official dev data
-remains sealed.
+This is the historical 10 December 2026 review. The figures below describe
+the evidence available before the one-time final run. For later results,
+see the [full resource replay](GOLD_QUERY_FAILURE_ANALYSIS.md),
+[Gemini progress](PHASE2_BASELINES.md), [ablations](PHASE6_BASE_GRPO.md),
+[cost report](PHASE8_COST_EFFICIENCY.md) and [completed three-system test](../results/phase9_verified.json).
 
 | Phase | Status in this review |
 | --- | --- |

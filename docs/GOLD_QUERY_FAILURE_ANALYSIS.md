@@ -134,3 +134,33 @@ PYTHONPATH=src uv run --no-sync python scripts/recheck_gold_failures.py \
 ```
 
 [Targeted replay with per-query outcomes](../results/phase1_targeted_gold_replay_20261210.json)
+
+## Complete resource replay on 12 December, verified by split on 13 December 2026
+
+The Kaggle diagnostic covered all 368 original resource failures. Each
+private outcome matched exactly one frozen query by ID, split, database
+and original failure type. The last two columns cover the same cases
+and must not be added together.
+
+| Split | Frozen successes / total | SQL errors | Resource failures | Replay successes at original limits | Replay successes at diagnostic limits |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| TRAIN | 13,371 / 14,067 | 352 | 344 | 39 | 232 |
+| VAL | 2,280 / 2,304 | 0 | 24 | 1 | 11 |
+| Total | 15,651 / 16,371 | 352 | 368 | 40 | 243 |
+
+Relaxed limits allowed 203 additional queries to execute in this replay.
+The remaining 125 hit a timeout (68), row limit (47), memory limit (9)
+or result-size limit (1). The archived benchmark remains **95.60%**.
+All 352 SQL errors occurred in TRAIN. Changing resource limits alone
+cannot resolve those errors. No gold labels or database snapshots changed.
+
+The following command checks the private outcomes against the saved
+checksums and writes only aggregate counts to a new file.
+
+```bash
+uv run --no-sync python scripts/verify_gold_replay.py \
+  --outcomes "$PRIVATE_REPLAY/outcomes.jsonl" --output /tmp/sqlrl-replay-by-split.json
+```
+
+[Full diagnostic receipt](../results/phase1_full_resource_replay_20261212.json) ·
+[Verified counts by split](../results/phase1_resource_replay_by_split_20261213.json)

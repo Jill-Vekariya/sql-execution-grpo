@@ -36,13 +36,13 @@ than rerunning pin_model.py against a moving main branch. The pinning command
 is for setting up a newly declared experiment. Adapt run output directories to
 new unique names; existing evidence directories are never overwritten.
 
-For frontier inference, set the chosen model, endpoint, verified per-token prices
-and a positive budget in configs/frontier.json and export SQLRL_API_KEY locally.
-Never commit a key. The same prompt is used. The generic HTTP backend uses the
-chat-completions wire format; a selected provider/model may need a verified
-adapter for its token-limit parameter or reasoning controls. It has not been
-validated against a paid frontier model. No API request is made with the default
-unset model and zero budget.
+The [hosted baseline](PHASE2_BASELINES.md) uses the frozen
+[Gemini free profile](../configs/free_batch8_v2/gemini.json). The CPU suite
+checks the saved request hashes against archived zero-shot prompts offline.
+Continuing generation requires the verified private prefix, the same model
+version, confirmed free quota and disabled billing. Preserve the existing
+answers and use only the remainder of the daily allowance. Keep credentials
+and raw responses private.
 
 vLLM 0.32.0 is locked as an optional generation extra. A separately hosted vLLM
 endpoint can be used with the HTTP generator after explicitly configuring it.
@@ -65,18 +65,19 @@ log. Official dev access follows the tagged, single-use [Phase 9 protocol](PHASE
 
 ## Verify saved Phase 9 results on CPU
 
-Once the private one-time GPU job has finished, download its completed
-run directory through the existing Kaggle notebook. From the repository
-root, verify the saved bundle and build the report:
+The one-time final evaluation is complete. To check the public report
+without private data, run `uv run --no-sync python scripts/build_report.py --check`.
+An authorized holder of the saved bundle can independently verify the
+existing outputs offline. Use a fresh output file and compare it to the
+[published receipt](../results/phase9_verified.json).
 
 ```bash
-uv run --no-sync python scripts/verify_saved_final.py --run /path/to/sqlrl_phase9_final --output results/phase9_verified.json
-uv run --no-sync python scripts/build_report.py
+uv run --no-sync python scripts/verify_saved_final.py --run /path/to/sqlrl_phase9_final --output /tmp/sqlrl-phase9-replay.json
+cmp /tmp/sqlrl-phase9-replay.json results/phase9_verified.json
 ```
 
 The first command checks the frozen commit, manifest, prediction and score
 checksums and replays aggregation and paired bootstrap from saved rows. It
 uses no GPU, model endpoint, database connection, or source split download.
-Keep raw outputs private. The new receipt contains aggregate metrics and
-links them to the saved run by digest. If the final job fails, preserve
-the partial output and receipt from that attempt. See the [Phase 9 protocol](PHASE9_FINAL.md).
+Keep raw outputs private. Do not rerun generation or reopen the official
+dev data. See the [Phase 9 protocol](PHASE9_FINAL.md).

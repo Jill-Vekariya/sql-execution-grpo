@@ -9,6 +9,8 @@ from pathlib import Path
 COST = Path("results/phase8_cost_efficiency_20261209.json")
 ZERO_CASH = Path("results/phase8_zero_shot_cash_recovered_20261212.json")
 GRPO = Path("results/phase5_grpo_full_verified_20261207.json")
+ABLATION = Path("results/phase6_reward_ablation_val_verified_20261212.json")
+GOLD = Path("results/phase1_full_resource_replay_20261212.json")
 FRONTIER = Path("results/phase2_gemini_val_recheck_20261210.json")
 FRONTIER_PROGRESS = Path("results/phase2_gemini_free_val_progress_20261212.json")
 FINAL = Path("results/phase9_verified.json")
@@ -35,6 +37,34 @@ def paired(delta):
     return f"{delta['delta'] * 100:+.2f} pp [{low * 100:+.2f}, {high * 100:+.2f}]"
 
 
+def ablation_note(result, reference):
+    """Select on VAL and cross-check the paired counts against the reference."""
+    val = reference["validation"]
+    checkpoints = result["checkpoints"]
+    n = result["questions"]
+    if (result["trial"] != "without-valid-and-length" or result["status"] != "verified_saved_val"
+            or result["final_test_accessed"] is not False or result["cash_cost_usd"] != 0
+            or result["reference_manifest_sha256"] != reference["val_manifest_sha256"]
+            or n != val["validation_questions"] or result["databases"] != val["validation_databases"]
+            or set(checkpoints) != set(val["checkpoint_results"])):
+        raise ValueError("Unexpected reward ablation evidence")
+    selected = min(checkpoints, key=lambda step: (-checkpoints[step]["correct"], int(step)))
+    ref_step = str(reference["selected_checkpoint"])
+    row = checkpoints[selected]
+    pair = result["paired_selected_vs_reference"]
+    difference = row["correct"] - val["checkpoint_results"][ref_step]["correct"]
+    if (int(selected) != result["selected_checkpoint"] or int(ref_step) != result["reference_selected_checkpoint"]
+            or row["correct"] / n != row["execution_accuracy"]
+            or pair["wins"] + pair["losses"] + pair["ties"] != n
+            or pair["wins"] - pair["losses"] != difference or pair["delta"] != difference / n):
+        raise ValueError("Inconsistent reward ablation selection or paired counts")
+    return (
+        f"Removing the validity bonus and length penalty gave **{row['execution_accuracy']:.2%}** "
+        f"at step {selected}. The paired difference from full GRPO was **{paired(pair)}**. "
+        f"[Reward ablation]({ABLATION})"
+    )
+
+
 def final_section():
     if not FINAL.exists():
         return [
@@ -55,7 +85,7 @@ def final_section():
         score = result["all"]
         value = accuracy({"accuracy": score["execution_accuracy"], "accuracy_ci95": score["execution_accuracy_ci95"]})
         lines.append(f"| {label} | {value} | {result['generation_gpu_hours']:.2f} | {cash(result['generation_cash_cost_usd'])} |")
-    lines.append("| Gemini frontier | Pending | — | Unmeasured |")
+    lines.append("| Gemini frontier | Outside the approved three-system test | — | — |")
     comparisons = evidence["comparisons"]
     base = comparisons["grpo_minus_base"]["all"]
     sft = comparisons["grpo_minus_sft"]["all"]
@@ -77,6 +107,7 @@ def final_section():
 def render():
     evidence = read(COST)
     grpo = read(GRPO)
+    gold = read(GOLD)["frozen_audit"]
     hosted = read(FRONTIER)
     progress = read(FRONTIER_PROGRESS) if FRONTIER_PROGRESS.exists() else None
     hosted_count = hosted["completed_val_predictions"]
@@ -86,6 +117,8 @@ def render():
         if (progress["status"] != "verified_partial_val_prefix" or progress["split"] != "val"
                 or progress["model"] != hosted["model"] or progress["final_test_accessed"] is not False
                 or progress["required_predictions"] != evidence["validation_questions_per_system"]
+                or progress["remaining_predictions"] != progress["required_predictions"] - hosted_count
+                or progress["execution_accuracy"] is not None or progress["full_val_inference_cost_per_1000"] is not None
                 or not 0 < hosted_count < progress["required_predictions"]
                 or hosted_count != len(progress["verified_ordered_request_hashes"])):
             raise ValueError("Unexpected frontier VAL progress receipt")
@@ -139,6 +172,7 @@ def render():
         f"GRPO gained **{paired(grpo['paired_comparisons']['zero_shot']['all_val'])}** over zero-shot "
         f"and **{paired(grpo['paired_comparisons']['sft']['all_val'])}** over SFT. "
         f"The SFT comparison remains inconclusive. [Paired VAL results]({GRPO})",
+        "", ablation_note(read(ABLATION), grpo),
         *final_section(),
         "",
         "```mermaid",
@@ -164,8 +198,9 @@ def render():
         "",
         "## Failures and limitations", "",
         f"- {hosted_note}",
-        "- Gold execution fell short of the target. A saved maximum-reward query lost correctness when a valid duplicate row was added. "
-        "[Gold audit](results/phase0_8_readiness_20261210.json) · "
+        f"- Gold SQL executed for {gold['executed']:,} of {gold['total']:,} TRAIN and VAL questions "
+        f"({gold['execution_rate']:.2%}). [Frozen score and diagnostic replay]({GOLD})",
+        "- A saved maximum-reward query lost correctness when a valid duplicate row was added. "
         "[Shortcut evidence](results/phase7_train_shortcuts_20261210.json)",
         "- The reference GRPO result uses one seed. Benchmark contamination is possible. "
         "Evaluation covers SQLite, with official dev as the project final test. "
