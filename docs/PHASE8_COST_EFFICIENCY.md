@@ -76,6 +76,17 @@ allocation. The few-shot archive lacks a full-run cash receipt.
 [Batch timing evidence](../results/phase8_closeout_20261210.json) ·
 [Recovered zero-shot cost](../results/phase8_zero_shot_cash_recovered_20261212.json)
 
+After confirming a free T4 and enough quota, a separate cost measurement
+can generate the same 2,304 VAL prompts with the archived few-shot
+examples. Attach the verified private Phase 3 SFT notebook output for
+the frozen manifests. The new receipt covers generation on that allocation.
+
+```sh
+PYTHONPATH=src python scripts/measure_few_shot_val_cost.py \
+  --work-dir /kaggle/temp/few_shot_val_cost \
+  --output /kaggle/working/few_shot_val_cost --free-runtime-confirmed
+```
+
 ## Total resources used by the recorded runs
 
 | Run | TRAIN GPU-h | All measured VAL generation GPU-h | Recorded GPU-h total | Cash (USD) |
