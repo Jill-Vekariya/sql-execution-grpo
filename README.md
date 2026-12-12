@@ -2,6 +2,8 @@
 
 Can execution rewards help a small Qwen model write more accurate SQLite queries than prompting or LoRA SFT?
 
+[Download the GRPO adapter](https://github.com/Jill-Vekariya/sql-execution-grpo/releases/tag/grpo-seed42-step300-v1) · [Publication receipt](results/phase10_adapter_release_verified_20261212.json)
+
 ## Validation
 
 | System | Execution accuracy [95% CI] | TRAIN GPU-hours | Inference cash / 1k queries |

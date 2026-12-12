@@ -1,0 +1,17 @@
+{
+  "phase": 10,
+  "status": "verified_public_release",
+  "stage": "publication",
+  "release_url": "https://github.com/Jill-Vekariya/sql-execution-grpo/releases/tag/grpo-seed42-step300-v1",
+  "source_commit": "88454b7eb06a656e516a293ff7d44773fe4833b3",
+  "adapter": {
+    "seed": 42,
+    "step": 300,
+    "asset_url": "https://github.com/Jill-Vekariya/sql-execution-grpo/releases/download/grpo-seed42-step300-v1/sqlrl-grpo-seed42-step300.zip",
+    "bytes": 122312048,
+    "sha256": "12aa4d954dd0535c9199e8ee17bc17a392c9dcc9d20a878d06a4ea30e864a51d"
+  },
+  "github_asset_digest_matched": true,
+  "anonymous_download_http_status": 200,
+  "final_test_reopened": false
+}
