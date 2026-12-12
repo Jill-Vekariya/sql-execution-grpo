@@ -1,0 +1,505 @@
+{
+  "status": "verified_saved_run",
+  "phase": 9,
+  "freeze_commit": "cd54b16a37e2327a7b98bbb333b48fc9ab8f436e",
+  "manifest_sha256": "6f45c5e6b4795c0bdda75853913defac2337d5f4e30006c2e2bfc98e6ab752c6",
+  "summary_sha256": "76461511bfeabe9f69bf5557bd3a0bd1e252167c0e8f3d50fc481cd588e4f2b1",
+  "questions": {
+    "spider": 1028,
+    "bird": 1534
+  },
+  "duplicates_removed": {
+    "spider": 6,
+    "bird": 0
+  },
+  "metrics": {
+    "base": {
+      "correct": 1428,
+      "all": {
+        "n": 2562,
+        "databases": 31,
+        "execution_accuracy": 0.5573770491803278,
+        "execution_accuracy_ci95": [
+          0.4892454928361593,
+          0.6410856291190605
+        ],
+        "ci_method": "database_cluster_percentile_bootstrap",
+        "bootstrap_seed": 42,
+        "bootstrap_samples": 2000,
+        "valid_sql_rate": 0.9110070257611241,
+        "timeout_rate": 0.0039032006245121,
+        "gold_errors": 25,
+        "average_output_tokens": 44.133099141295865,
+        "token_counts_complete": true,
+        "total_cost_usd": null,
+        "average_latency_s": 12.626833642647934,
+        "average_generation_latency_s": 12.562102560537083,
+        "by_difficulty": {
+          "challenging": {
+            "n": 145,
+            "accuracy": 0.2620689655172414,
+            "ci95": [
+              0.16238095238095238,
+              0.3714377289377289
+            ]
+          },
+          "moderate": {
+            "n": 464,
+            "accuracy": 0.35344827586206895,
+            "ci95": [
+              0.2883755890006329,
+              0.43307175888728194
+            ]
+          },
+          "simple": {
+            "n": 925,
+            "accuracy": 0.518918918918919,
+            "ci95": [
+              0.4245080017966356,
+              0.6081615158153579
+            ]
+          },
+          "unknown": {
+            "n": 1028,
+            "accuracy": 0.72568093385214,
+            "ci95": [
+              0.6488431408391749,
+              0.8115836108362919
+            ]
+          }
+        }
+      },
+      "by_dataset": {
+        "bird": {
+          "n": 1534,
+          "databases": 11,
+          "execution_accuracy": 0.4445893089960887,
+          "execution_accuracy_ci95": [
+            0.3656345778534214,
+            0.5341939584620486
+          ],
+          "ci_method": "database_cluster_percentile_bootstrap",
+          "bootstrap_seed": 42,
+          "bootstrap_samples": 2000,
+          "valid_sql_rate": 0.8696219035202086,
+          "timeout_rate": 0.00651890482398957,
+          "gold_errors": 23,
+          "average_output_tokens": 50.348109517601046,
+          "token_counts_complete": true,
+          "total_cost_usd": null,
+          "average_latency_s": 16.519169953205328,
+          "average_generation_latency_s": 16.438293411981743,
+          "by_difficulty": {
+            "challenging": {
+              "n": 145,
+              "accuracy": 0.2620689655172414,
+              "ci95": [
+                0.16238095238095238,
+                0.3714377289377289
+              ]
+            },
+            "moderate": {
+              "n": 464,
+              "accuracy": 0.35344827586206895,
+              "ci95": [
+                0.2883755890006329,
+                0.43307175888728194
+              ]
+            },
+            "simple": {
+              "n": 925,
+              "accuracy": 0.518918918918919,
+              "ci95": [
+                0.4245080017966356,
+                0.6081615158153579
+              ]
+            }
+          }
+        },
+        "spider": {
+          "n": 1028,
+          "databases": 20,
+          "execution_accuracy": 0.72568093385214,
+          "execution_accuracy_ci95": [
+            0.6488431408391749,
+            0.8115836108362919
+          ],
+          "ci_method": "database_cluster_percentile_bootstrap",
+          "bootstrap_seed": 42,
+          "bootstrap_samples": 2000,
+          "valid_sql_rate": 0.9727626459143969,
+          "timeout_rate": 0.0,
+          "gold_errors": 2,
+          "average_output_tokens": 34.85894941634241,
+          "token_counts_complete": true,
+          "total_cost_usd": null,
+          "average_latency_s": 6.8186197317578205,
+          "average_generation_latency_s": 6.777981192719853,
+          "by_difficulty": {
+            "unknown": {
+              "n": 1028,
+              "accuracy": 0.72568093385214,
+              "ci95": [
+                0.6488431408391749,
+                0.8115836108362919
+              ]
+            }
+          }
+        }
+      },
+      "generation_gpu_hours": 1.1254787576075,
+      "generation_cash_cost_usd": 0
+    },
+    "sft": {
+      "correct": 1460,
+      "all": {
+        "n": 2562,
+        "databases": 31,
+        "execution_accuracy": 0.5698672911787666,
+        "execution_accuracy_ci95": [
+          0.5030279623870252,
+          0.6537107155862452
+        ],
+        "ci_method": "database_cluster_percentile_bootstrap",
+        "bootstrap_seed": 42,
+        "bootstrap_samples": 2000,
+        "valid_sql_rate": 0.9266198282591726,
+        "timeout_rate": 0.0,
+        "gold_errors": 25,
+        "average_output_tokens": 47.88680718188915,
+        "token_counts_complete": true,
+        "total_cost_usd": null,
+        "average_latency_s": 15.759872970833346,
+        "average_generation_latency_s": 15.708394447067926,
+        "by_difficulty": {
+          "challenging": {
+            "n": 145,
+            "accuracy": 0.2620689655172414,
+            "ci95": [
+              0.19800351745700887,
+              0.32748790078644885
+            ]
+          },
+          "moderate": {
+            "n": 464,
+            "accuracy": 0.36853448275862066,
+            "ci95": [
+              0.29933403984957374,
+              0.44639047358549544
+            ]
+          },
+          "simple": {
+            "n": 925,
+            "accuracy": 0.534054054054054,
+            "ci95": [
+              0.44253942702799576,
+              0.6220436910366386
+            ]
+          },
+          "unknown": {
+            "n": 1028,
+            "accuracy": 0.7363813229571985,
+            "ci95": [
+              0.6593810478851976,
+              0.8185302024200182
+            ]
+          }
+        }
+      },
+      "by_dataset": {
+        "bird": {
+          "n": 1534,
+          "databases": 11,
+          "execution_accuracy": 0.45827900912646674,
+          "execution_accuracy_ci95": [
+            0.37924158703073435,
+            0.5410654760376118
+          ],
+          "ci_method": "database_cluster_percentile_bootstrap",
+          "bootstrap_seed": 42,
+          "bootstrap_samples": 2000,
+          "valid_sql_rate": 0.9015645371577575,
+          "timeout_rate": 0.0,
+          "gold_errors": 23,
+          "average_output_tokens": 55.878096479791395,
+          "token_counts_complete": true,
+          "total_cost_usd": null,
+          "average_latency_s": 19.846449632220402,
+          "average_generation_latency_s": 19.787101566516338,
+          "by_difficulty": {
+            "challenging": {
+              "n": 145,
+              "accuracy": 0.2620689655172414,
+              "ci95": [
+                0.19800351745700887,
+                0.32748790078644885
+              ]
+            },
+            "moderate": {
+              "n": 464,
+              "accuracy": 0.36853448275862066,
+              "ci95": [
+                0.29933403984957374,
+                0.44639047358549544
+              ]
+            },
+            "simple": {
+              "n": 925,
+              "accuracy": 0.534054054054054,
+              "ci95": [
+                0.44253942702799576,
+                0.6220436910366386
+              ]
+            }
+          }
+        },
+        "spider": {
+          "n": 1028,
+          "databases": 20,
+          "execution_accuracy": 0.7363813229571985,
+          "execution_accuracy_ci95": [
+            0.6593810478851976,
+            0.8185302024200182
+          ],
+          "ci_method": "database_cluster_percentile_bootstrap",
+          "bootstrap_seed": 42,
+          "bootstrap_samples": 2000,
+          "valid_sql_rate": 0.9640077821011673,
+          "timeout_rate": 0.0,
+          "gold_errors": 2,
+          "average_output_tokens": 35.96206225680934,
+          "token_counts_complete": true,
+          "total_cost_usd": null,
+          "average_latency_s": 9.66181013175966,
+          "average_generation_latency_s": 9.622074679330709,
+          "by_difficulty": {
+            "unknown": {
+              "n": 1028,
+              "accuracy": 0.7363813229571985,
+              "ci95": [
+                0.6593810478851976,
+                0.8185302024200182
+              ]
+            }
+          }
+        }
+      },
+      "generation_gpu_hours": 1.4063685427027777,
+      "generation_cash_cost_usd": 0
+    },
+    "grpo": {
+      "correct": 1472,
+      "all": {
+        "n": 2562,
+        "databases": 31,
+        "execution_accuracy": 0.5745511319281811,
+        "execution_accuracy_ci95": [
+          0.5075102452765792,
+          0.6572186698220308
+        ],
+        "ci_method": "database_cluster_percentile_bootstrap",
+        "bootstrap_seed": 42,
+        "bootstrap_samples": 2000,
+        "valid_sql_rate": 0.9352068696330992,
+        "timeout_rate": 0.0,
+        "gold_errors": 25,
+        "average_output_tokens": 47.74434035909446,
+        "token_counts_complete": true,
+        "total_cost_usd": null,
+        "average_latency_s": 15.828621886352026,
+        "average_generation_latency_s": 15.777426743978108,
+        "by_difficulty": {
+          "challenging": {
+            "n": 145,
+            "accuracy": 0.2689655172413793,
+            "ci95": [
+              0.1855496837910422,
+              0.3562517959770115
+            ]
+          },
+          "moderate": {
+            "n": 464,
+            "accuracy": 0.38146551724137934,
+            "ci95": [
+              0.30342859683970236,
+              0.4588858509911141
+            ]
+          },
+          "simple": {
+            "n": 925,
+            "accuracy": 0.5308108108108108,
+            "ci95": [
+              0.4437163446309788,
+              0.6139722007223942
+            ]
+          },
+          "unknown": {
+            "n": 1028,
+            "accuracy": 0.7441634241245136,
+            "ci95": [
+              0.6701844612065835,
+              0.8246902783160944
+            ]
+          }
+        }
+      },
+      "by_dataset": {
+        "bird": {
+          "n": 1534,
+          "databases": 11,
+          "execution_accuracy": 0.46088657105606257,
+          "execution_accuracy_ci95": [
+            0.38293818979378386,
+            0.5409774550799697
+          ],
+          "ci_method": "database_cluster_percentile_bootstrap",
+          "bootstrap_seed": 42,
+          "bootstrap_samples": 2000,
+          "valid_sql_rate": 0.9152542372881356,
+          "timeout_rate": 0.0,
+          "gold_errors": 23,
+          "average_output_tokens": 55.88331160365059,
+          "token_counts_complete": true,
+          "total_cost_usd": null,
+          "average_latency_s": 19.969052356553394,
+          "average_generation_latency_s": 19.910154330586643,
+          "by_difficulty": {
+            "challenging": {
+              "n": 145,
+              "accuracy": 0.2689655172413793,
+              "ci95": [
+                0.1855496837910422,
+                0.3562517959770115
+              ]
+            },
+            "moderate": {
+              "n": 464,
+              "accuracy": 0.38146551724137934,
+              "ci95": [
+                0.30342859683970236,
+                0.4588858509911141
+              ]
+            },
+            "simple": {
+              "n": 925,
+              "accuracy": 0.5308108108108108,
+              "ci95": [
+                0.4437163446309788,
+                0.6139722007223942
+              ]
+            }
+          }
+        },
+        "spider": {
+          "n": 1028,
+          "databases": 20,
+          "execution_accuracy": 0.7441634241245136,
+          "execution_accuracy_ci95": [
+            0.6701844612065835,
+            0.8246902783160944
+          ],
+          "ci_method": "database_cluster_percentile_bootstrap",
+          "bootstrap_seed": 42,
+          "bootstrap_samples": 2000,
+          "valid_sql_rate": 0.9649805447470817,
+          "timeout_rate": 0.0,
+          "gold_errors": 2,
+          "average_output_tokens": 35.599221789883266,
+          "token_counts_complete": true,
+          "total_cost_usd": null,
+          "average_latency_s": 9.650197429845317,
+          "average_generation_latency_s": 9.610496668241254,
+          "by_difficulty": {
+            "unknown": {
+              "n": 1028,
+              "accuracy": 0.7441634241245136,
+              "ci95": [
+                0.6701844612065835,
+                0.8246902783160944
+              ]
+            }
+          }
+        }
+      },
+      "generation_gpu_hours": 1.4125026672980554,
+      "generation_cash_cost_usd": 0
+    }
+  },
+  "comparisons": {
+    "sft_minus_base": {
+      "all": {
+        "wins": 255,
+        "losses": 223,
+        "ties": 2084,
+        "delta": 0.01249024199843872,
+        "delta_ci95": [
+          -0.01772370889072353,
+          0.038723030024104925
+        ],
+        "distinguishable_at_95pct": false
+      },
+      "gold_success_only": {
+        "wins": 255,
+        "losses": 223,
+        "ties": 2059,
+        "delta": 0.012613322822230981,
+        "delta_ci95": [
+          -0.01779903793756184,
+          0.039200723706459245
+        ],
+        "distinguishable_at_95pct": false
+      }
+    },
+    "grpo_minus_base": {
+      "all": {
+        "wins": 263,
+        "losses": 219,
+        "ties": 2080,
+        "delta": 0.01717408274785324,
+        "delta_ci95": [
+          -0.012978190371976586,
+          0.04418878266750233
+        ],
+        "distinguishable_at_95pct": false
+      },
+      "gold_success_only": {
+        "wins": 263,
+        "losses": 219,
+        "ties": 2055,
+        "delta": 0.017343318880567598,
+        "delta_ci95": [
+          -0.013158034417253323,
+          0.0446928004842554
+        ],
+        "distinguishable_at_95pct": false
+      }
+    },
+    "grpo_minus_sft": {
+      "all": {
+        "wins": 35,
+        "losses": 23,
+        "ties": 2504,
+        "delta": 0.00468384074941452,
+        "delta_ci95": [
+          -0.0019784352543045576,
+          0.013086631900012071
+        ],
+        "distinguishable_at_95pct": false
+      },
+      "gold_success_only": {
+        "wins": 35,
+        "losses": 23,
+        "ties": 2479,
+        "delta": 0.004729996058336618,
+        "delta_ci95": [
+          -0.0019951113626033154,
+          0.01318463990370684
+        ],
+        "distinguishable_at_95pct": false
+      }
+    }
+  },
+  "official_data_reopened": false,
+  "queries_reexecuted": false,
+  "model_called": false
+}

@@ -21,7 +21,9 @@ applies the pinned official Spider hardness rules to parsed gold SQL for all
 1,028 Spider VAL questions. The original BIRD TRAIN annotations supply no
 difficulty labels for the 1,276 BIRD VAL questions, which are reported as
 unknown. Both Qwen runs retain the same cohort, prompts and comparator. The
-price field in the saved Qwen evaluations is null, so measured cost stays unknown.
+price field in the saved Qwen evaluations is null. The archived Colab session
+log separately records zero-shot generation cash at USD 0. The full few-shot
+cash total remains unmeasured. [Recovered cost receipt](../results/phase8_zero_shot_cash_recovered_20261212.json)
 
 [Aggregate result file](../results/phase2_val_aggregates_20261129.json)
 

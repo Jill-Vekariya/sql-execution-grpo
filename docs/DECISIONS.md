@@ -478,3 +478,19 @@ saved scores and prediction logs, then recomputes the aggregates and
 paired intervals. Generation and SQL evaluation use the tagged protocol.
 The model card identifies the exact private artifact and the
 available VAL evidence while publication is pending.
+
+## Final evidence and cost recovery on 12 December 2026
+
+Use the CPU-verified aggregate receipt for the public final result. Kaggle
+keeps the final manifest, gold statuses, raw predictions and per-question
+scores private. The one-time run and its scoring rules remain the benchmark
+record. The separate resource-limit diagnostic uses project TRAIN and VAL
+only and leaves the primary benchmark metric fixed.
+
+Use the imported Colab session log as the source of the zero-shot generation
+cash figure. The runner recorded USD 0 for the complete generation stage on
+its free allocation. Preserve the few-shot and Gemini cash fields as
+unmeasured until a complete receipt exists.
+
+[Final verification receipt](../results/phase9_verified.json) ·
+[Recovered cost receipt](../results/phase8_zero_shot_cash_recovered_20261212.json)

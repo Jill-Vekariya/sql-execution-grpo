@@ -1,0 +1,22 @@
+{
+  "phase": 8,
+  "system": "Qwen zero-shot",
+  "scope": "historical frozen VAL generation",
+  "questions": 2304,
+  "seed": 42,
+  "cash_cost_usd": 0,
+  "inference_cash_usd_per_1000_queries": 0.0,
+  "generation_stage_wall_seconds": 3468.8057137080004,
+  "cost_basis": "user-selected free allocation",
+  "source_sha256": {
+    "results/colab_import_20261120_running/results/free_runs_batch8_v2/sessions.jsonl": "5086ea007d980ac316ce9f677cd4bd429a5e5e4c98da41568dc6621f948d6735",
+    "results/colab_import_20261120_running/export_manifest.json": "ac979814c055bdccc20164ceec3f6d0fa8a049405d9298c11d1e0b08d27a000d",
+    "results/colab_import_20261120_running/import_manifest.json": "fd15f56b15d4e41a221cb3e67f5f59acc03f552d0d18382c914cd4b5030bc58a",
+    "results/colab_import_20261120_running/results/live_progress_20261120.json": "7afea1270607ab5d6f121936fd930982271432b00ef73b3bdac7926104dc7b03",
+    "results/free_runs_batch8_v2/base_zero/status.json": "3691df1f91f7b951294eaeafd4069fec417a10181a0f8818c3fff9c2748f53c3",
+    "results/free_runs_batch8_v2/base_zero/predictions.jsonl": "eefe993b296ffc2ea207189ba44cf38777368f6a39979b648cb4f0e68b68741e",
+    "results/base_zero_replay_20261120.json": "df577f123bd5b0ce9402f5d43d7b6cb1940f041f7284e3f36940dfe232cbfa0d"
+  },
+  "final_test_accessed": false,
+  "new_model_runs": 0
+}

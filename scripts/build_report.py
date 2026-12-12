@@ -1,11 +1,13 @@
 """Render the project README using archived validation and final receipts."""
 import argparse
 import difflib
+import hashlib
 import json
 from pathlib import Path
 
 
 COST = Path("results/phase8_cost_efficiency_20261209.json")
+ZERO_CASH = Path("results/phase8_zero_shot_cash_recovered_20261212.json")
 GRPO = Path("results/phase5_grpo_full_verified_20261207.json")
 FRONTIER = Path("results/phase2_gemini_val_recheck_20261210.json")
 FINAL = Path("results/phase9_verified.json")
@@ -43,23 +45,30 @@ def final_section():
         raise ValueError("README requires the verified final receipt for the approved freeze")
     lines = [
         "", "## One-time final test", "",
-        "| System | Final execution accuracy [95% CI] | Generation cash |",
-        "| --- | ---: | ---: |",
+        "| System | Final execution accuracy [95% CI] | Generation GPU-hours | Generation cash |",
+        "| --- | ---: | ---: | ---: |",
     ]
     for label, name in (("Base zero-shot", "base"), ("LoRA SFT", "sft"), ("GRPO", "grpo")):
         result = evidence["metrics"][name]
         score = result["all"]
         value = accuracy({"accuracy": score["execution_accuracy"], "accuracy_ci95": score["execution_accuracy_ci95"]})
-        lines.append(f"| {label} | {value} | {cash(result['generation_cash_cost_usd'])} |")
-    lines.append("| Gemini frontier | Outside the approved final comparison | Unmeasured |")
-    for key, label in (("grpo_minus_base", "GRPO vs. base"), ("grpo_minus_sft", "GRPO vs. SFT")):
-        entry = evidence["comparisons"][key]["all"]
-        if entry["distinguishable_at_95pct"]:
-            inference = "The paired interval excludes zero."
-        else:
-            inference = "The paired interval includes zero."
-        lines += ["", f"{label} was **{paired(entry)}** with {entry['wins']} wins and {entry['losses']} losses. {inference}"]
-    lines += ["", f"[Final results and all paired comparisons]({FINAL})"]
+        lines.append(f"| {label} | {value} | {result['generation_gpu_hours']:.2f} | {cash(result['generation_cash_cost_usd'])} |")
+    lines.append("| Gemini frontier | Pending | — | Unmeasured |")
+    comparisons = evidence["comparisons"]
+    base = comparisons["grpo_minus_base"]["all"]
+    sft = comparisons["grpo_minus_sft"]["all"]
+    comparison_note = ""
+    if all(not entry["all"]["distinguishable_at_95pct"] for entry in comparisons.values()):
+        comparison_note = " All paired 95% intervals include zero."
+    gold_errors = evidence["metrics"]["base"]["all"]["gold_errors"]
+    n = sum(evidence["questions"].values())
+    lines += [
+        "",
+        f"On {n:,} official-dev questions, GRPO gained **{paired(base)}** over base and **{paired(sft)}** over SFT. "
+        f"The primary metric counts {gold_errors} gold-query failures for every system as incorrect."
+        f"{comparison_note} "
+        f"[Final results and paired comparisons]({FINAL})",
+    ]
     return lines
 
 
@@ -68,6 +77,16 @@ def render():
     grpo = read(GRPO)
     hosted = read(FRONTIER)
     rows = {row["system"]: row for row in evidence["systems"]}
+    recovered = read(ZERO_CASH) if ZERO_CASH.exists() else None
+    if recovered:
+        if (recovered["system"] != "Qwen zero-shot"
+                or recovered["questions"] != evidence["validation_questions_per_system"]
+                or recovered["final_test_accessed"] is not False):
+            raise ValueError("Recovered cash receipt differs from the zero-shot validation run")
+        for path, expected_hash in recovered["source_sha256"].items():
+            with Path(path).open("rb") as source:
+                if hashlib.file_digest(source, "sha256").hexdigest() != expected_hash:
+                    raise ValueError(f"Recovered cash source differs: {path}")
     selected = grpo["selected_checkpoint"]
     lines = [
         "# Execution-rewarded text-to-SQL with GRPO", "",
@@ -84,12 +103,16 @@ def render():
     }
     for name, label in labels.items():
         row = rows[name]
-        lines.append(f"| {label} | {accuracy(row)} | {row['pipeline_training_gpu_hours']:.2f} | {cash(row['inference_cash_usd_per_1000_queries'])} |")
+        inference_cash = row["inference_cash_usd_per_1000_queries"]
+        if label == "Base zero-shot" and recovered:
+            inference_cash = recovered["inference_cash_usd_per_1000_queries"]
+        lines.append(f"| {label} | {accuracy(row)} | {row['pipeline_training_gpu_hours']:.2f} | {cash(inference_cash)} |")
     lines += [
         f"| Gemini frontier | Pending, {hosted['completed_val_predictions']} predictions | — | Unmeasured |",
         "",
         f"All local systems use the same {evidence['validation_questions_per_system']:,} VAL questions. "
         f"GRPO's training time includes SFT. SFT and GRPO used free allocations. [VAL and cost receipts]({COST})",
+        *([f"[Recovered zero-shot cost receipt]({ZERO_CASH})"] if recovered else []),
         "",
         f"GRPO gained **{paired(grpo['paired_comparisons']['zero_shot']['all_val'])}** over zero-shot "
         f"and **{paired(grpo['paired_comparisons']['sft']['all_val'])}** over SFT. "

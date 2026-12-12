@@ -88,3 +88,24 @@ required input hashes and the original question schedule. Repeat with `lower-kl`
 and separate output directories when the free quota can cover both stages.
 
 [Observed Kaggle quota](../results/grpo_followup_free_gpu_quota_20261210.json)
+
+## Remaining controls after the planned trials
+
+For a matched-example comparison, recover the ordered question IDs from the
+verified Phase 5 step log and check them against the frozen eligible TRAIN
+manifest. Start a supervised continuation from the same step-807 SFT adapter,
+using the gold SQL for exactly those question exposures. Evaluate both arms
+on frozen VAL. Report example exposures, optimizer steps, tokens and GPU-hours
+separately because matching the questions does not match the computational
+budget of the two objectives.
+
+For a counterfactual-reward trial, first assemble a checksum-verified bank of
+alternate TRAIN snapshots. For each question using an alternate, verify that
+the gold SQL is executable and that the relevant schema, constraints and
+question assumptions still hold. Report the coverage of the bank and use the
+same TRAIN schedule, initialization and VAL rules as the reference trial.
+Evaluate paired accuracy and replay the documented shortcuts under both
+rewards. Changes to training experiments leave the Phase 9 freeze intact.
+
+[Reference training protocol](PHASE5_GRPO_FULL.md) ·
+[Counterfactual evidence](PHASE4_REWARD.md)

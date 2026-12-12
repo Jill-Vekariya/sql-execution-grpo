@@ -11,8 +11,9 @@ tags:
 # Qwen3-4B SQLite GRPO LoRA adapter
 
 This card describes the Phase 5 adapter frozen for the final comparison.
-The adapter weights are private. This repository provides the configuration,
-validation receipts, and verification code. [Freeze receipt](results/phase9_preflight_20261210.json)
+The verified release bundle contains the LoRA weights and PEFT configuration.
+[Freeze receipt](results/phase9_preflight_20261210.json) ·
+[Bundle checksums](results/phase10_adapter_release_preflight_20261212.json)
 
 ## Checkpoint and training
 
@@ -37,9 +38,15 @@ with validity, format, and length terms. [Training receipt](results/phase5_grpo_
 On 2,304 VAL questions, the adapter scored **67.23%** execution accuracy,
 with a **95% database-cluster bootstrap interval of 61.31%–73.52%**.
 The paired difference over SFT was **+0.22 percentage points**
-with a **95% interval of −0.58 to +1.06**. Final-test evaluation is pending.
-[Validation and paired receipt](results/phase5_grpo_full_verified_20261207.json) ·
-[Final preflight](results/phase9_kaggle_cpu_preflight_20261210.json)
+with a **95% interval of −0.58 to +1.06**.
+[Validation and paired receipt](results/phase5_grpo_full_verified_20261207.json)
+
+On the one-time final test of 2,562 Spider and BIRD dev questions, the
+adapter scored **57.46%** execution accuracy (95% CI **50.75%–65.72%**).
+Its paired change over SFT was **+0.47 percentage points** (95% CI
+**−0.20 to +1.31**, 35 wins and 23 losses). The interval includes zero.
+The frozen metric counted 25 gold-query failures as incorrect for all systems.
+[Verified final-test receipt](results/phase9_verified.json)
 
 ## Intended use and limitations
 

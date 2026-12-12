@@ -411,3 +411,26 @@ Colab declined the T4 connection due to usage limits. Kaggle showed
 52 minutes available. This falls below the estimated generation time for
 the three-system comparison. No final data was opened and the GPU run
 has not started. [Preflight receipt](../results/phase9_preflight_20261210.json)
+
+## Kaggle reward ablation TRAIN input restoration on 12 December 2026
+
+Kaggle version `381553496` stopped while restoring the frozen TRAIN SQLite
+databases. A partial HTTP range response raised `OSError: Short range
+response` before the first optimizer step. The private retry, version
+`381555410`, retried incomplete transfers in smaller ranges and verified the
+database checksums. It completed all 300 optimizer steps on a free T4 and
+saved checkpoint steps 150 and 300. Both versions used only TRAIN data and
+cost USD 0.
+
+[Failed TRAIN log](https://www.kaggle.com/code/jillvekariya/sqlrl-grpo-reward-ablation-train/log?scriptVersionId=381553496) · [Successful private TRAIN version](https://www.kaggle.com/code/jillvekariya/sqlrl-grpo-reward-ablation-train?scriptVersionId=381555410)
+
+## Phase 9 gold-query failures on 12 December 2026
+
+The one-time final run reached `results_saved` for all three systems. Of
+2,562 gold queries, 21 hit the row limit (2 Spider and 19 BIRD), 3 BIRD
+queries timed out, and 1 BIRD query hit the memory limit. The frozen primary
+metric counted these 25 questions as incorrect for all three systems. The
+paired analysis restricted to successful gold queries also had 95% intervals
+including zero for all three comparisons.
+
+[CPU verification receipt](../results/phase9_verified.json)
