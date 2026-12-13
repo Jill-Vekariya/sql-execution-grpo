@@ -86,6 +86,24 @@ time and check the saved job version, current quota and hardware before
 each stage. The few-shot cost pass follows the seed runs. The
 counterfactual and matched SFT controls follow that pass.
 
+### Verify the saved lower-KL VAL run on CPU
+
+Once both checkpoints have saved results, point the verifier at the
+private lower-KL VAL manifest and the verified Phase 5 VAL manifest.
+It checks the pinned TRAIN link, both checkpoint digests as recorded in
+the VAL receipt, the saved VAL file digests, the complete question order,
+the database snapshots, and the ordered prompts and generation settings.
+It recomputes both checkpoint scores and the paired database-cluster
+bootstrap from saved per-question verdicts. It saves aggregate results
+without running the model or executing SQL again.
+
+```sh
+uv run --no-sync python scripts/verify_lower_kl_val.py \
+  --validation-manifest "$LOWER_KL_VAL_MANIFEST" \
+  --reference-manifest "$PHASE5_VAL_MANIFEST" \
+  --output "$PRIVATE_OUTPUT/lower_kl_val_verified.json"
+```
+
 ## Historical checkpoint recovery test
 
 Keep the step 150 archive private with its recorded SHA-256. It contains the

@@ -524,3 +524,9 @@ schedule and compare the number of rewarded completions per question.
 Exclude unavailable gold from both matched logs and retain all 300
 steps in a separate summary. Checkpoint selection still uses frozen VAL.
 [Matched TRAIN comparison](../results/phase6_lower_kl_train_comparison_20261213.json)
+
+The saved lower-KL VAL verifier checks prompt content and the database
+snapshot manifest against Phase 5. Report accuracy for both checkpoints,
+paired change at the same training step, and paired change between the
+VAL-selected checkpoints. Keep the original 2,304-question denominator
+for the primary score, including gold errors.
