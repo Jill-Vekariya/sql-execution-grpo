@@ -47,6 +47,30 @@ logs match the manifest hashes, and the 1,200 recorded rewards
 reproduce the 300 step summaries. VAL will determine checkpoint selection.
 [TRAIN receipt](../results/phase6_lower_kl_train_verified_20261213.json)
 
+### Matched TRAIN comparison
+
+Compare seed 42 on the same 294 training questions. Exclude six steps
+from both runs because the lower-KL run could not execute the gold SQL
+on those steps. Each question had four sampled completions.
+
+| TRAIN metric | Phase 5, KL coefficient 0.04 | Lower-KL, coefficient 0.02 |
+| --- | ---: | ---: |
+| Execution points awarded | 737 / 1,176 (62.67%) | 717 / 1,176 (60.97%) |
+| Mean logged KL | 0.001070 | 0.000764 |
+| Mean output tokens | 47.80 | 47.83 |
+
+The lower-KL run earned more execution points on 36 questions, fewer on
+48, and tied on 210. The outputs were sampled during training as each
+policy changed. Use the frozen VAL evaluation to compare the saved
+checkpoints.
+[Matched TRAIN comparison](../results/phase6_lower_kl_train_comparison_20261213.json)
+
+Reproduce the comparison on CPU with the private version 381873179 step log.
+
+```sh
+uv run --no-sync python scripts/compare_lower_kl_train.py /path/to/lower_kl_train/run/steps.jsonl
+```
+
 The full Gemini VAL baseline takes priority over further GPU launches.
 After that baseline is verified, evaluate both lower-KL checkpoints on
 the frozen VAL split. Then run fresh TRAIN and VAL for seeds 43 and 44 in

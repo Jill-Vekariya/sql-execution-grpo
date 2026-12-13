@@ -1,0 +1,130 @@
+{
+  "status": "verified_saved_train_comparison",
+  "scope": "TRAIN step logs, seed 42, four completions per matched question",
+  "source": {
+    "reference_steps_sha256": "5cc3c90b3ae910670f1e45d487c12fbf62239393d8e972652fa03a2477f0526f",
+    "lower_kl_steps_sha256": "9100a552dd66772d9c55032e307d92d7d6d6724e8e9955578a1d6636b24a7558",
+    "matched_schedule_sha256": "f02d79702b2c96b21a971b6c46fd9185da66667bd8d16c985442aa825845e80e",
+    "reference_beta": 0.04,
+    "lower_kl_beta": 0.02,
+    "lower_kl_kaggle_version": 381873179
+  },
+  "comparison": {
+    "groups_excluded_from_both": 6,
+    "paired_question_groups": {
+      "lower_kl_higher": 36,
+      "reference_higher": 48,
+      "tied": 210
+    },
+    "all_steps": {
+      "reference": {
+        "groups": 300,
+        "execution_points": 750,
+        "mixed_execution_groups": 97,
+        "groups_with_reward_variation": 119,
+        "mean_reward": 0.652474978523,
+        "mean_logged_kl": 0.001054555686,
+        "mean_entropy": 0.063575199252,
+        "mean_output_tokens": 47.896666666667,
+        "invalid_fraction": 0.08,
+        "mean_execution_credit": 0.625
+      },
+      "lower_kl": {
+        "groups": 300,
+        "execution_points": 717,
+        "mixed_execution_groups": 98,
+        "groups_with_reward_variation": 127,
+        "mean_reward": 0.624516645822,
+        "mean_logged_kl": 0.000776215386,
+        "mean_entropy": 0.064222726753,
+        "mean_output_tokens": 47.898333333333,
+        "invalid_fraction": 0.075,
+        "mean_execution_credit": 0.5975
+      }
+    },
+    "matched_steps": {
+      "all_matched": {
+        "reference": {
+          "groups": 294,
+          "execution_points": 737,
+          "mixed_execution_groups": 95,
+          "groups_with_reward_variation": 116,
+          "mean_reward": 0.654175148523,
+          "mean_logged_kl": 0.001069912921,
+          "mean_entropy": 0.063538024313,
+          "mean_output_tokens": 47.803571428571,
+          "invalid_fraction": 0.079931972789,
+          "mean_execution_credit": 0.626700680272
+        },
+        "lower_kl": {
+          "groups": 294,
+          "execution_points": 717,
+          "mixed_execution_groups": 98,
+          "groups_with_reward_variation": 127,
+          "mean_reward": 0.637261883492,
+          "mean_logged_kl": 0.000763548157,
+          "mean_entropy": 0.06414954152,
+          "mean_output_tokens": 47.826530612245,
+          "invalid_fraction": 0.076530612245,
+          "mean_execution_credit": 0.609693877551
+        }
+      },
+      "steps_1_to_150": {
+        "reference": {
+          "groups": 147,
+          "execution_points": 369,
+          "mixed_execution_groups": 49,
+          "groups_with_reward_variation": 59,
+          "mean_reward": 0.65455780158,
+          "mean_logged_kl": 0.000514542473,
+          "mean_entropy": 0.06493452949,
+          "mean_output_tokens": 49.12074829932,
+          "invalid_fraction": 0.091836734694,
+          "mean_execution_credit": 0.627551020408
+        },
+        "lower_kl": {
+          "groups": 147,
+          "execution_points": 351,
+          "mixed_execution_groups": 57,
+          "groups_with_reward_variation": 67,
+          "mean_reward": 0.624234672566,
+          "mean_logged_kl": 0.000557472751,
+          "mean_entropy": 0.065849298853,
+          "mean_output_tokens": 49.095238095238,
+          "invalid_fraction": 0.081632653061,
+          "mean_execution_credit": 0.59693877551
+        }
+      },
+      "steps_151_to_300": {
+        "reference": {
+          "groups": 147,
+          "execution_points": 368,
+          "mixed_execution_groups": 46,
+          "groups_with_reward_variation": 57,
+          "mean_reward": 0.653792495466,
+          "mean_logged_kl": 0.001625283369,
+          "mean_entropy": 0.062141519136,
+          "mean_output_tokens": 46.486394557823,
+          "invalid_fraction": 0.068027210884,
+          "mean_execution_credit": 0.625850340136
+        },
+        "lower_kl": {
+          "groups": 147,
+          "execution_points": 366,
+          "mixed_execution_groups": 41,
+          "groups_with_reward_variation": 60,
+          "mean_reward": 0.650289094418,
+          "mean_logged_kl": 0.000969623564,
+          "mean_entropy": 0.062449784186,
+          "mean_output_tokens": 46.557823129252,
+          "invalid_fraction": 0.071428571429,
+          "mean_execution_credit": 0.622448979592
+        }
+      }
+    }
+  },
+  "additional_gpu_runs": 0,
+  "additional_cash_cost_usd": 0,
+  "validation_accessed": false,
+  "final_test_accessed": false
+}

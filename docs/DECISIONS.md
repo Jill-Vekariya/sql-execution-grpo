@@ -518,3 +518,9 @@ within-group variation using the execution points awarded by the frozen
 reward guards. For the historical few-shot run, report the cash from the
 last session against its 752 new predictions and leave full-run cost
 unmeasured until all sessions have receipts.
+
+For the lower-KL TRAIN comparison, pair by the checksum-verified optimizer
+schedule and compare the number of rewarded completions per question.
+Exclude unavailable gold from both matched logs and retain all 300
+steps in a separate summary. Checkpoint selection still uses frozen VAL.
+[Matched TRAIN comparison](../results/phase6_lower_kl_train_comparison_20261213.json)
