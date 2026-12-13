@@ -150,3 +150,63 @@ def test_cli_preserves_an_existing_receipt(verifier, tmp_path, monkeypatch):
     with pytest.raises(ValueError, match="new path"):
         verifier.main()
     assert output.read_text(encoding="utf-8") == "existing receipt"
+
+
+@pytest.mark.parametrize("seed", (43, 44))
+def test_fresh_seed_verifies_its_training_and_reproduces_val(verifier, saved_val, seed):
+    seed_verifier = importlib.import_module("verify_grpo_seed_val")
+    validation_path, reference_path = saved_val
+    root = validation_path.parent.parent / f"train-{seed}"
+    training_path = root / "colab_grpo_manifest.json"
+    config = seed_verifier.read(seed_verifier.CONFIG) | {
+        "seed": seed, "profile": f"kaggle_free_t4_grpo_seed-{seed}",
+    }
+    config_path = root / "experiment_config.json"
+    write_json(config_path, config)
+    adapters = {}
+    for step in verifier.STEPS:
+        folder = root / f"run/checkpoints/checkpoint-{step}"
+        write_json(folder / "adapter_config.json", {"fixture": True})
+        adapter = folder / "adapter_model.safetensors"
+        adapter.write_bytes(f"fixture weight {seed} {step}".encode())
+        adapters[step] = sha256(adapter)
+    status = {
+        "status": "training_verified", "initialization": "sft", "cost_usd": 0, "gpu_hours": 2.0,
+        "starting_adapter_sha256": config["initial_adapter_sha256"], "checkpoint_step": 300,
+        "optimizer_steps": 300, "generated_completions": 1200,
+        "checkpoint_adapter_sha256": adapters["300"], "checkpoint_adapter_sha256_by_step": adapters,
+    }
+    write_json(root / "run/status.json", status)
+    training = {
+        "kind": "training", "trial": f"seed-{seed}", "status": "complete", "stage": "verification",
+        "provider": seed_verifier.PROVIDER, "gpu": "Tesla T4", "cash_budget_usd": 0,
+        "final_test_accessed": False, "run_source_commit": seed_verifier.SOURCE_COMMIT,
+        "phase5_config_sha256": sha256(seed_verifier.CONFIG), "config_sha256": sha256(config_path),
+        "result": status,
+        "files": {p.relative_to(root).as_posix(): sha256(p) for p in root.rglob("*") if p.is_file()},
+    }
+    write_json(training_path, training)
+    val = verifier.read(validation_path)
+    val.update(trial=training["trial"], config_sha256=training["config_sha256"])
+    config_copy = validation_path.parent / "experiment_config.json"
+    config_copy.write_bytes(config_path.read_bytes())
+    val["files"][config_copy.name] = sha256(config_copy)
+    val["result"]["training_manifest_sha256"] = sha256(training_path)
+    for step in verifier.STEPS:
+        folder = validation_path.parent / f"checkpoint-{step}/evaluation"
+        summary = summarize(verifier.records(folder / "per_question.jsonl"), seed=seed)
+        summary_path = folder / "summary.json"
+        write_json(summary_path, summary)
+        val["files"][summary_path.relative_to(validation_path.parent).as_posix()] = sha256(summary_path)
+        val["result"]["checkpoint_results"][step].update(summary=summary, adapter_sha256=adapters[step])
+    write_json(validation_path, val)
+
+    receipt = seed_verifier.verify(training_path, validation_path, reference_path, seed=seed)
+    assert receipt["seed"] == receipt["bootstrap"]["seed"] == seed
+    assert receipt["selected_checkpoint"] == 150
+    assert receipt["paired_selected_vs_reference"]["losses"] == 1
+    assert receipt["training_manifest_sha256"] == sha256(training_path)
+
+    adapter.write_bytes(b"changed")
+    with pytest.raises(ValueError, match="TRAIN artifact checksum mismatch"):
+        seed_verifier.verify(training_path, validation_path, reference_path, seed=seed)

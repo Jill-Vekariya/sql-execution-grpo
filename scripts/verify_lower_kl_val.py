@@ -45,17 +45,17 @@ def cohort(path):
     return identities
 
 
-def verified_file(manifest_path, manifest, relative, expected=None):
+def verified_file(manifest_path, manifest, relative, expected=None, *, label="VAL"):
     root = manifest_path.parent.resolve()
     child = (root / relative).resolve()
-    require(child.is_relative_to(root), f"File path leaves the VAL export: {relative}")
+    require(child.is_relative_to(root), f"File path leaves the {label} export: {relative}")
     published = manifest["files"][relative]
     require((expected is None or published == expected) and sha256(child) == published,
-            f"VAL artifact checksum mismatch: {relative}")
+            f"{label} artifact checksum mismatch: {relative}")
     return child
 
 
-def checkpoint(path, manifest, step, expected_cohort, expected_adapter):
+def checkpoint(path, manifest, step, expected_cohort, expected_adapter, *, seed=SEED):
     row = manifest["result"]["checkpoint_results"][step]
     require(row["adapter_sha256"] == expected_adapter, f"Unexpected step {step} adapter")
     expected_cost = row["generation_cost_usd"]
@@ -73,7 +73,7 @@ def checkpoint(path, manifest, step, expected_cohort, expected_adapter):
     require(all(type(r["correct"]) is bool and r.get("cost_usd") in (None, 0)
                 and (r["status"] != "gold_error" or not r["correct"]) for r in outcomes),
             f"Step {step} contains invalid execution verdicts or cost")
-    summary = summarize(outcomes, seed=SEED, samples=SAMPLES)
+    summary = summarize(outcomes, seed=seed, samples=SAMPLES)
     correct = sum(r["correct"] for r in outcomes)
     saved_summary = read(verified_file(path, manifest, prefix + "evaluation/summary.json"))
     require(summary == row["summary"] == saved_summary and correct == row["correct"],
@@ -128,16 +128,16 @@ def verify_reference(path, expected_cohort, phase5):
     return manifest, chosen, checkpoints
 
 
-def verify(validation_path, reference_path):
+def verify_followup(validation_path, reference_path, train, *, phase, seed):
     expected_cohort = cohort(VAL)
-    phase5, train = read(PHASE5), read(TRAIN)
+    phase5 = read(PHASE5)
     ref, chosen5, reference = verify_reference(reference_path, expected_cohort, phase5)
     manifest = read(validation_path)
     chosen = verify_common(manifest, train["manifest_sha256"], train["run_source_commit"],
                            train["experiment_config_sha256"])
-    require(manifest["trial"] == "lower-kl" and manifest["provider"] == train["provider"]
+    require(manifest["trial"] == train["trial"] and manifest["provider"] == train["provider"]
             and manifest["phase5_config_sha256"] == ref["config_sha256"],
-            "Manifest does not describe the pinned lower-KL trial")
+            "Manifest does not describe the pinned follow-up trial")
     verified_file(validation_path, manifest, "experiment_config.json", train["experiment_config_sha256"])
     digests_file = "validation_database_hashes.json"
     require(read(verified_file(validation_path, manifest, digests_file)) ==
@@ -147,14 +147,14 @@ def verify(validation_path, reference_path):
     for step in STEPS:
         rows, controls, metrics = checkpoint(
             validation_path, manifest, step, expected_cohort,
-            train["checkpoint_adapter_sha256_from_manifest"][step],
+            train["checkpoint_adapter_sha256_from_manifest"][step], seed=seed,
         )
         require(controls == reference[step][1], f"Step {step} generation settings or prompts differ from Phase 5")
         metrics["ordered_prompt_sha256"] = controls["ordered_prompt_sha256"]
         outcomes[step] = [int(row["correct"]) for row in rows]
         metrics["paired_vs_reference_same_step"] = paired_comparison(
             [int(row["correct"]) for row in reference[step][0]], outcomes[step], groups,
-            seed=SEED, samples=SAMPLES,
+            seed=seed, samples=SAMPLES,
         )
         checkpoints[step] = metrics
     elapsed = (datetime.fromisoformat(manifest["completed_utc"])
@@ -162,10 +162,10 @@ def verify(validation_path, reference_path):
     gpu_hours = sum(row["generation_gpu_hours"] for row in checkpoints.values())
     require(elapsed >= gpu_hours * 3600, "VAL generation exceeds recorded run duration")
     return {
-        "phase": 6, "status": "verified_saved_val", "trial": "lower-kl",
-        "provider": train["provider"], "seed": SEED, "questions": len(expected_cohort),
+        "phase": phase, "status": "verified_saved_val", "trial": train["trial"],
+        "provider": train["provider"], "seed": seed, "questions": len(expected_cohort),
         "databases": len(set(groups)),
-        "bootstrap": {"method": "database_cluster_percentile_bootstrap", "seed": SEED, "samples": SAMPLES},
+        "bootstrap": {"method": "database_cluster_percentile_bootstrap", "seed": seed, "samples": SAMPLES},
         "source_commit": train["run_source_commit"], "config_sha256": train["experiment_config_sha256"],
         "validation_manifest_sha256": sha256(validation_path),
         "training_manifest_sha256": train["manifest_sha256"],
@@ -177,10 +177,14 @@ def verify(validation_path, reference_path):
         "checkpoints": checkpoints,
         "paired_selected_vs_reference": paired_comparison(
             [int(row["correct"]) for row in reference[chosen5][0]], outcomes[chosen], groups,
-            seed=SEED, samples=SAMPLES,
+            seed=seed, samples=SAMPLES,
         ),
         "generated_new_predictions_during_verification": False, "final_test_accessed": False,
     }
+
+
+def verify(validation_path, reference_path):
+    return verify_followup(validation_path, reference_path, read(TRAIN), phase=6, seed=SEED)
 
 
 def main():

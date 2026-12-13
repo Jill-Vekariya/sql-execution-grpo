@@ -105,6 +105,23 @@ uv run --no-sync python scripts/verify_lower_kl_val.py \
   --output "$PRIVATE_OUTPUT/lower_kl_val_verified.json"
 ```
 
+### Verify each fresh seed run on CPU
+
+After a fresh Kaggle TRAIN and VAL run finishes, verify seed 43 or 44
+against the pinned Phase 5 reference. The verifier checks the complete
+TRAIN receipt and both adapter files, frozen VAL prompts and database
+snapshots, scores and checkpoint selection. It reproduces the saved
+bootstrap using the run's seed and writes paired comparisons with seed 42.
+Save the aggregate receipt and keep the input artifacts private.
+
+```sh
+uv run --no-sync python scripts/verify_grpo_seed_val.py --seed 43 \
+  --training-manifest "$SEED_TRAIN_MANIFEST" \
+  --validation-manifest "$SEED_VAL_MANIFEST" \
+  --reference-manifest "$PHASE5_VAL_MANIFEST" \
+  --output "$PRIVATE_OUTPUT/seed43_val_verified.json"
+```
+
 ## Historical checkpoint recovery test
 
 Keep the step 150 archive private with its recorded SHA-256. It contains the
