@@ -78,11 +78,12 @@ Reproduce the comparison on CPU with the private version 381873179 step log.
 uv run --no-sync python scripts/compare_lower_kl_train.py /path/to/lower_kl_train/run/steps.jsonl
 ```
 
-The full Gemini VAL baseline takes priority over further GPU launches.
-After that baseline is verified, evaluate both lower-KL checkpoints on
-the frozen VAL split. Then run fresh TRAIN and VAL for seeds 43 and 44 in
-order. Keep the old Colab checkpoint in Colab. Use one free GPU job at a
-time and check the saved job version, current quota and hardware before
+On 13 December 2026, the project owner approved running the free Kaggle
+follow-ups alongside the separate Gemini VAL baseline. Lower-KL VAL
+version 382153573 was queued on GPU T4 x2. Verify both checkpoints on the
+frozen VAL split before running fresh TRAIN and VAL for seeds 43 and 44
+in order. Keep the old Colab checkpoint in Colab. Use one free Kaggle
+GPU job at a time and check current quota, active jobs and hardware before
 each stage. The few-shot cost pass follows the seed runs. The
 counterfactual and matched SFT controls follow that pass.
 
