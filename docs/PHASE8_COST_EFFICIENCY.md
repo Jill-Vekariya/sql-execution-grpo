@@ -99,6 +99,17 @@ PYTHONPATH=src python scripts/measure_few_shot_val_cost.py \
   --output /kaggle/working/few_shot_val_cost --free-runtime-confirmed
 ```
 
+Verify the completed cost measurement on CPU against the checksum-verified
+archive of all 2,304 historical predictions. The script compares each saved
+prompt, checks batch timings, and recomputes cash per 1,000 queries from the
+new run's receipt. It writes only aggregates and hashes.
+
+```sh
+uv run --no-sync python scripts/verify_few_shot_val_cost.py \
+  --run "$FEW_SHOT_COST_RUN" --historical-predictions "$HISTORICAL_FEW_SHOT_GZIP" \
+  --output "$PRIVATE_OUTPUT/few_shot_val_cost_verified.json"
+```
+
 ## Total resources used by the recorded runs
 
 | Run | TRAIN GPU-h | All measured VAL generation GPU-h | Recorded GPU-h total | Cash (USD) |

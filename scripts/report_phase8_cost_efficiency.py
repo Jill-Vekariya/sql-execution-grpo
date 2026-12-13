@@ -28,7 +28,7 @@ def verify_scope(receipts):
         raise ValueError("Cost report inputs must be from TRAIN and VAL only")
 
 
-def batch_metrics(path, digest, ids, summary):
+def batch_metrics(path, digest, ids, summary=None):
     """Use each saved batch once when estimating amortized processing time."""
     if sha256(path) != digest:
         raise ValueError(f"Prediction digest differs for {path.name}")
@@ -50,7 +50,7 @@ def batch_metrics(path, digest, ids, summary):
             raise ValueError("Saved batch telemetry is inconsistent")
         seconds.append(elapsed)
     mean_batch = mean(row["latency_s"] for row in rows)
-    if not isclose(mean_batch, summary["average_generation_latency_s"], abs_tol=1e-10):
+    if summary is not None and not isclose(mean_batch, summary["average_generation_latency_s"], abs_tol=1e-10):
         raise ValueError("Saved batch telemetry differs from the evaluation receipt")
     return {
         "source": "checksum_verified_prediction_telemetry",
