@@ -47,6 +47,13 @@ logs match the manifest hashes, and the 1,200 recorded rewards
 reproduce the 300 step summaries. VAL will determine checkpoint selection.
 [TRAIN receipt](../results/phase6_lower_kl_train_verified_20261213.json)
 
+Both adapter configs and both trainer states match the Kaggle manifest
+byte for byte by SHA-256. The final trainer state preserves the first
+150 log entries. Before generation the VAL runner also verifies the
+mounted adapter weights for both checkpoints. The browser did not
+provide a weight file for an independent byte check.
+[Checkpoint metadata receipt](../results/phase6_lower_kl_checkpoint_metadata_20261213.json)
+
 ### Matched TRAIN comparison
 
 Compare seed 42 on the same 294 training questions. Exclude six steps

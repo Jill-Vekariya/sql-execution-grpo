@@ -1,0 +1,43 @@
+{
+  "status": "verified_saved_checkpoint_metadata",
+  "scope": "private lower-KL TRAIN output metadata",
+  "kaggle_version": 381873179,
+  "manifest_sha256": "3d45aa32bec9d66c4aeea448d753ca88e3f593f17039dd17b4e77caa6699a9f8",
+  "adapter_configuration": {
+    "sha256": "99adf826a2b1a0a6a19a9d71f79e779ce623770ee7d0403503dab8ffdb627313",
+    "same_at_both_checkpoints": true,
+    "peft_type": "LORA",
+    "rank": 16,
+    "alpha": 32
+  },
+  "checkpoints": {
+    "150": {
+      "state_sha256": "e25a03e07562c73cf3625ee395fae90b0b848d13c64339366053ffce1ae8266c",
+      "optimizer_step": 150,
+      "logged_steps": 150
+    },
+    "300": {
+      "state_sha256": "dfa5fd783110d78bb20fe5568cee306d0897d40287a43d929957540b26a43b52",
+      "optimizer_step": 300,
+      "logged_steps": 300
+    }
+  },
+  "both_configs_and_states_match_manifest": true,
+  "history_prefix_matches": true,
+  "history_metrics_match_step_log": true,
+  "nonfinite_logged_metrics": [
+    {
+      "optimizer_step": 160,
+      "metric": "grad_norm",
+      "trainer_state_value": "NaN",
+      "step_log_value": null,
+      "next_step_logged_finite_gradient_norm": true,
+      "last_step_logged_finite_gradient_norm": true
+    }
+  ],
+  "adapter_weights_independently_hashed": false,
+  "binary_download": "Browser did not return a verifiable file for hashing",
+  "additional_gpu_runs": 0,
+  "additional_cash_cost_usd": 0,
+  "final_test_accessed": false
+}
