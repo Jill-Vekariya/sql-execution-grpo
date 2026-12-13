@@ -1,0 +1,19 @@
+{
+  "status": "historical_prompt_identity_verified",
+  "scope": "frozen VAL few-shot input and cash receipt",
+  "verified_ist": "2026-12-13",
+  "val_questions": 2304,
+  "frozen_config_sha256": "e287dfb5af7e45f44be426b23dcfd5ca2020a35689a9ee1eba54014ee1e8434f",
+  "ordered_question_ids_and_messages_sha256": "c472dc5397736f5866ee0efdf306c47b29905ea4d9ced5f2242c424b1e6e29",
+  "historical_archive_sha256": "f34458bf8734576b3f1f2768be8b95680816f030b68d3aae6cb465a07d0a8a83",
+  "historical_session_log_sha256": "63afb5d397cecc360898dc317ed84e89c0d36e94e0f41568623727268989acb7",
+  "few_shot_ids": ["bird:02176", "spider:04915", "spider:05697"],
+  "completed_session": {
+    "restored_predictions": 1552,
+    "new_predictions": 752,
+    "cash_cost_usd": 0
+  },
+  "full_run_inference_cost_per_1000_queries_usd": null,
+  "new_predictions_during_audit": 0,
+  "final_test_accessed": false
+}

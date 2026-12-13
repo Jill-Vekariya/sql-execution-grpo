@@ -508,3 +508,13 @@ one training cost. The hosted [partial sample](../results/phase2_gemini_free_val
 supports a progress count and observed spend only. The approved final
 comparison closed with three systems. Later trials cannot replace the
 frozen selection or add a fourth system to that run.
+
+## Reporting the completed audits on 13 December 2026
+
+Record lower-KL TRAIN separately from VAL. Cross-check both adapter
+hashes against the training manifest and notebook receipt. Future VAL
+will verify the mounted checkpoint bytes before using them. Record
+within-group variation using the execution points awarded by the frozen
+reward guards. For the historical few-shot run, report the cash from the
+last session against its 752 new predictions and leave full-run cost
+unmeasured until all sessions have receipts.

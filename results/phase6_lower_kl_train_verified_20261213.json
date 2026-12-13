@@ -1,0 +1,43 @@
+{
+  "status": "training_verified",
+  "trial": "lower-kl",
+  "provider": "Kaggle free T4",
+  "kaggle_version": 381873179,
+  "kaggle_notebook_version": 3,
+  "run_source_commit": "56e0ece9502eb3a78fffd2bf1b6bc13440ad4523",
+  "completed_utc": "2026-12-13T00:04:36.412967+00:00",
+  "seed": 42,
+  "initialization": "sft",
+  "beta": 0.02,
+  "gpu": "Tesla T4",
+  "optimizer_steps": 300,
+  "generated_completions": 1200,
+  "execution_points_awarded": 717,
+  "mean_adjusted_execution": 0.5975,
+  "mean_invalid_fraction": 0.075,
+  "groups_with_unavailable_gold": 6,
+  "groups_with_reward_variation": 127,
+  "training_gpu_hours": 2.033763616936389,
+  "notebook_runtime_seconds": 8547.4,
+  "cash_cost_usd": 0,
+  "manifest_sha256": "3d45aa32bec9d66c4aeea448d753ca88e3f593f17039dd17b4e77caa6699a9f8",
+  "experiment_config_sha256": "6e227f681514b973d850ac3497d26bd48afcedacc0570ccf8e37c6d2700cf019",
+  "train_question_schedule_sha256": "f02d79702b2c96b21a971b6c46fd9185da66667bd8d16c985442aa825845e80e",
+  "steps_sha256": "9100a552dd66772d9c55032e307d92d7d6d6724e8e9955578a1d6636b24a7558",
+  "rewards_sha256": "2072013ab573c17588627136a4d31f990438e10ca7e6d656ae26ebe4b2ae01df",
+  "checkpoint_adapter_sha256_from_manifest": {
+    "150": "cb140bd0d6c8a06a6384b86cefce717e62999fb52556acd85d03db197f8e6204",
+    "300": "91318810ce3b26fd3a4c81f0fb51c8afb4ade66063196960060e3fab16db3ae5"
+  },
+  "verification": {
+    "manifest_files_listed": 38,
+    "manifest_matches_notebook_receipt": true,
+    "config_and_logs_hashed_from_saved_bytes": true,
+    "group_metrics_reproduced_from_rewards": true,
+    "checkpoint_hashes_match_receipt_and_manifest": true,
+    "checkpoint_bytes_hashed_independently": false
+  },
+  "validation_accessed": false,
+  "validation_status": "pending_gemini_val_baseline",
+  "final_test_accessed": false
+}

@@ -78,6 +78,12 @@ allocation. The few-shot archive lacks a full-run cash receipt.
 [Batch timing evidence](../results/phase8_closeout_20261210.json) ·
 [Recovered zero-shot cost](../results/phase8_zero_shot_cash_recovered_20261212.json)
 
+The historical few-shot audit verified the ordered text of all 2,304
+prompts with the three original examples. The last session recorded
+USD 0 for 752 predictions after restoring 1,552. Earlier sessions still
+lack cash receipts, so the full-run USD per 1,000 queries remains
+unmeasured. [Historical archive audit](../results/phase8_few_shot_archive_audit_20261213.json)
+
 After confirming a free T4 and enough quota, a separate cost measurement
 can generate the same 2,304 VAL prompts with the archived few-shot
 examples. Attach the verified private Phase 3 SFT notebook output for

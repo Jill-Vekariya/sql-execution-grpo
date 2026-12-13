@@ -38,11 +38,22 @@ The CPU verifier reproduced both scores, their intervals, and the checkpoint
 selection from the saved VAL artifacts.
 [Aggregate receipt](../results/phase6_reward_ablation_val_verified_20261212.json)
 
-The remaining sequence is lower-KL TRAIN and VAL, then fresh TRAIN and VAL
-for seed 43 and seed 44 in order. Keep the old Colab checkpoint in Colab.
-Use only one free GPU job at a time. Check the saved job version, current
-quota and hardware before each stage. The few-shot cost pass follows the
-seed runs. The counterfactual and matched SFT controls follow that pass.
+## Lower-KL training result
+
+Kaggle TRAIN version 381873179 finished all 300 steps with seed 42 and
+KL coefficient 0.02. It saved checkpoint steps 150 and 300. The run
+used 2.034 TRAIN GPU-hours and cost USD 0. The saved configuration and
+logs match the manifest hashes, and the 1,200 recorded rewards
+reproduce the 300 step summaries. VAL will determine checkpoint selection.
+[TRAIN receipt](../results/phase6_lower_kl_train_verified_20261213.json)
+
+The full Gemini VAL baseline takes priority over further GPU launches.
+After that baseline is verified, evaluate both lower-KL checkpoints on
+the frozen VAL split. Then run fresh TRAIN and VAL for seeds 43 and 44 in
+order. Keep the old Colab checkpoint in Colab. Use one free GPU job at a
+time and check the saved job version, current quota and hardware before
+each stage. The few-shot cost pass follows the seed runs. The
+counterfactual and matched SFT controls follow that pass.
 
 ## Historical checkpoint recovery test
 
