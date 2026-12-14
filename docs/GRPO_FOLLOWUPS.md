@@ -44,7 +44,7 @@ Kaggle TRAIN version 381873179 finished all 300 steps with seed 42 and
 KL coefficient 0.02. It saved checkpoint steps 150 and 300. The run
 used 2.034 TRAIN GPU-hours and cost USD 0. The saved configuration and
 logs match the manifest hashes, and the 1,200 recorded rewards
-reproduce the 300 step summaries. VAL will determine checkpoint selection.
+reproduce the 300 step summaries. The saved VAL results below determine checkpoint selection.
 [TRAIN receipt](../results/phase6_lower_kl_train_verified_20261213.json)
 
 Both adapter configs and both trainer states match the Kaggle manifest
@@ -79,13 +79,23 @@ uv run --no-sync python scripts/compare_lower_kl_train.py /path/to/lower_kl_trai
 ```
 
 On 13 December 2026, the project owner approved running the free Kaggle
-follow-ups alongside the separate Gemini VAL baseline. Lower-KL VAL
-version 382153573 was queued on GPU T4 x2. Verify both checkpoints on the
-frozen VAL split before running fresh TRAIN and VAL for seeds 43 and 44
-in order. Keep the old Colab checkpoint in Colab. Use one free Kaggle
+follow-ups alongside the separate Gemini VAL baseline. Run fresh TRAIN
+and VAL for seeds 43 and 44 in order. Keep the old Colab checkpoint in Colab. Use one free Kaggle
 GPU job at a time and check current quota, active jobs and hardware before
 each stage. The few-shot cost pass follows the seed runs. The
 counterfactual and matched SFT controls follow that pass.
+
+### Verified lower-KL VAL result
+
+Kaggle VAL version 382153573 evaluated both checkpoints on the 2,304
+frozen project validation questions from 31 databases. Step 150 scored
+1,530 / 2,304 (66.41%). Step 300 scored 1,541 / 2,304 (66.88%) and was
+selected. Against the selected Phase 5 reference it had 14 wins, 22 losses
+and 2,268 ties, a difference of −0.35 percentage points (95% database-cluster
+bootstrap CI −0.84 to +0.17). Validation used 2.443 GPU-hours for generation
+and cost USD 0.
+
+[CPU-verified VAL receipt](../results/phase6_lower_kl_val_verified_20261213.json)
 
 ### Verify the saved lower-KL VAL run on CPU
 
