@@ -508,3 +508,25 @@ one training cost. The hosted [partial sample](../results/phase2_gemini_free_val
 supports a progress count and observed spend only. The approved final
 comparison closed with three systems. Later trials cannot replace the
 frozen selection or add a fourth system to that run.
+
+## Reporting the completed audits on 13 December 2026
+
+Record lower-KL TRAIN separately from VAL. Cross-check both adapter
+hashes against the training manifest and notebook receipt. Future VAL
+will verify the mounted checkpoint bytes before using them. Record
+within-group variation using the execution points awarded by the frozen
+reward guards. For the historical few-shot run, report the cash from the
+last session against its 752 new predictions and leave full-run cost
+unmeasured until all sessions have receipts.
+
+For the lower-KL TRAIN comparison, pair by the checksum-verified optimizer
+schedule and compare the number of rewarded completions per question.
+Exclude unavailable gold from both matched logs and retain all 300
+steps in a separate summary. Checkpoint selection still uses frozen VAL.
+[Matched TRAIN comparison](../results/phase6_lower_kl_train_comparison_20261213.json)
+
+The saved lower-KL VAL verifier checks prompt content and the database
+snapshot manifest against Phase 5. Report accuracy for both checkpoints,
+paired change at the same training step, and paired change between the
+VAL-selected checkpoints. Keep the original 2,304-question denominator
+for the primary score, including gold errors.

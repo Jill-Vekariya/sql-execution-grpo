@@ -1,0 +1,36 @@
+{
+  "status": "verified_cpu_reference_preflight",
+  "trial": "lower-kl",
+  "verifier_sha256": "edaab93c5fa516d1c5dfc8a50711b04adb36d386ad53f4e184f8e19984ab0dcf",
+  "phase5_val_manifest_sha256": "b3bed169a4491d4a78d592a1efc54f99511eafd06d1df7566a9fb5fccc20adef",
+  "frozen_val_questions_per_checkpoint": 2304,
+  "frozen_val_databases": 31,
+  "bootstrap_samples": 2000,
+  "reference": {
+    "selected_checkpoint": 300,
+    "checkpoints": {
+      "150": {
+        "correct": 1547,
+        "accuracy": 0.6714409722222222,
+        "confidence_interval_95": [
+          0.6126799004395266,
+          0.7344241858826406
+        ]
+      },
+      "300": {
+        "correct": 1549,
+        "accuracy": 0.6723090277777778,
+        "confidence_interval_95": [
+          0.6130617908841941,
+          0.7351504531135694
+        ]
+      }
+    }
+  },
+  "repository_tests_passed": 182,
+  "new_synthetic_tests_passed": 5,
+  "actual_lower_kl_val_artifacts_available": false,
+  "generated_predictions": 0,
+  "cash_cost_usd": 0,
+  "final_test_accessed": false
+}

@@ -78,6 +78,12 @@ allocation. The few-shot archive lacks a full-run cash receipt.
 [Batch timing evidence](../results/phase8_closeout_20261210.json) ·
 [Recovered zero-shot cost](../results/phase8_zero_shot_cash_recovered_20261212.json)
 
+The historical few-shot audit verified the ordered text of all 2,304
+prompts with the three original examples. The last session recorded
+USD 0 for 752 predictions after restoring 1,552. Earlier sessions still
+lack cash receipts, so the full-run USD per 1,000 queries remains
+unmeasured. [Historical archive audit](../results/phase8_few_shot_archive_audit_20261213.json)
+
 After confirming a free T4 and enough quota, a separate cost measurement
 can generate the same 2,304 VAL prompts with the archived few-shot
 examples. Attach the verified private Phase 3 SFT notebook output for
@@ -91,6 +97,17 @@ measure the few-shot inference cost.
 PYTHONPATH=src python scripts/measure_few_shot_val_cost.py \
   --work-dir /kaggle/temp/few_shot_val_cost \
   --output /kaggle/working/few_shot_val_cost --free-runtime-confirmed
+```
+
+Verify the completed cost measurement on CPU against the checksum-verified
+archive of all 2,304 historical predictions. The script compares each saved
+prompt, checks batch timings, and recomputes cash per 1,000 queries from the
+new run's receipt. It writes only aggregates and hashes.
+
+```sh
+uv run --no-sync python scripts/verify_few_shot_val_cost.py \
+  --run "$FEW_SHOT_COST_RUN" --historical-predictions "$HISTORICAL_FEW_SHOT_GZIP" \
+  --output "$PRIVATE_OUTPUT/few_shot_val_cost_verified.json"
 ```
 
 ## Total resources used by the recorded runs

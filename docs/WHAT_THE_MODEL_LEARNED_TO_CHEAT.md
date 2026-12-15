@@ -3,7 +3,7 @@
 Phase 7 audit of seed 42. The analysis pairs LoRA SFT, SFT-initialized GRPO
 (Phase 5 step 300), and base-initialized GRPO (Phase 6 step 300) on 2,304
 frozen VAL questions across 31 databases. It also audits 1,200 TRAIN
-rollouts from each GRPO run. The final test set is sealed for Phase 9.
+rollouts from each GRPO run. The scope of this audit is TRAIN and VAL.
 
 ## TRAIN reward audit
 
@@ -45,6 +45,17 @@ memorization would require additional controls. The audited TRAIN and VAL
 splits are database-disjoint, and the frozen VAL results are the basis for
 the comparison. [Split audit](../results/phase0_reverification_20261129.json)
 
+### Differences within rollout groups
+
+Each optimizer step scored four answers to one question. Execution credit
+varied in 97 of the 119 SFT-initialized groups with unequal rewards and
+35 of 54 from base. In the remaining 22 and 19 groups, respectively,
+shaping terms alone separated the four answers. Seven groups in the
+base-initialized run received zero reward because gold was unavailable.
+Reproduce the counts from the checked-in optimizer logs with
+`uv run --no-sync python scripts/audit_train_reward_groups.py`.
+[Group audit](../results/phase7_reward_groups_20261213.json)
+
 ### A confirmed false positive at maximum reward
 
 The screen parsed every maximum-reward rollout and checked for changes
@@ -76,9 +87,16 @@ new primary key and an existing carrier. The copy passed SQLite integrity
 and foreign-key checks. The gold query returned seven rows and the model's
 query returned six. Providing the copy as an alternate made the scorer
 withhold the execution point and assign **0.03**. This establishes a
-single-snapshot false positive for a saved model output. Only this case
-was replayed on a modified snapshot, so the screen cannot estimate the
-frequency of false positives. [Counterfactual evidence](../results/phase7_train_shortcuts_20261210.json)
+single-snapshot false positive for a saved model output.
+[Counterfactual evidence](../results/phase7_train_shortcuts_20261210.json)
+
+The archived answers at that step all used `DISTINCT` in the base run.
+The four answers from SFT preserved duplicates. We checked both SQL forms
+on the original and alternate snapshots. The alternate reduced all four
+base rewards to 0.03 and left the four SFT rewards at 1.03. Each training
+group still had equal rewards, giving GRPO no preference among the four
+answers within either group. This comparison covers one TRAIN question.
+[Group audit](../results/phase7_reward_groups_20261213.json)
 
 ### Shortcuts that lost execution credit
 

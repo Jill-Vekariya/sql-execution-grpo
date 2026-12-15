@@ -66,4 +66,4 @@ uv run --no-sync python scripts/build_report.py --check
 - Test reward equivalence on more counterfactual database snapshots.
 - Measure the hosted comparison with the same prompt.
 
-[Failure log](docs/FAILURES.md) · [Reward-hacking analysis](docs/WHAT_THE_MODEL_LEARNED_TO_CHEAT.md) · [Cost report](docs/PHASE8_COST_EFFICIENCY.md) · [Data terms](DATA_LICENSES.md)
+[Failure log](docs/FAILURES.md) · [Reward-hacking analysis](docs/WHAT_THE_MODEL_LEARNED_TO_CHEAT.md) · [Cost report](docs/PHASE8_COST_EFFICIENCY.md) · [Follow-up runs](docs/GRPO_FOLLOWUPS.md) · [Data terms](DATA_LICENSES.md)

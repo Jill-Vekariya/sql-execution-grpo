@@ -460,10 +460,22 @@ check stopped it when `nvidia-smi` was missing, before training began.
 After setting GPU T4 x2 in the notebook and reloading the saved draft,
 Kaggle queued version 3 with the T4 accelerator. The quota picker showed
 20 free GPU hours remaining before submission. On 13 December the
-version 3 log confirmed a Tesla T4 with 15,360 MiB and optimizer progress.
-This confirms startup only. It provides no VAL result.
+version 3 completed all 300 training steps and saved both checkpoints.
+The [verified TRAIN receipt](../results/phase6_lower_kl_train_verified_20261213.json)
+records the hashes and measured time. Lower-KL validation awaits completion
+of the full Gemini VAL baseline.
 
 [Canceled GPU version](https://www.kaggle.com/code/jillvekariya/sqlrl-grpo-lower-kl-train?scriptVersionId=381871204) · [CPU startup log](https://www.kaggle.com/code/jillvekariya/sqlrl-grpo-lower-kl-train?scriptVersionId=381871892) · [Corrected GPU version](https://www.kaggle.com/code/jillvekariya/sqlrl-grpo-lower-kl-train?scriptVersionId=381873179)
+
+### Lower-KL gradient log at step 160
+
+The saved step 300 trainer state records one `NaN` gradient norm at step
+160. The export writes that field as JSON `null`. The following step and
+the final step both recorded finite gradient norms. Both trainer state
+files and both LoRA configurations reproduced their manifest digests.
+This check establishes what the logs recorded. Whether the optimizer
+applied an update at step 160 is unverified.
+[Checkpoint metadata receipt](../results/phase6_lower_kl_checkpoint_metadata_20261213.json)
 
 ## Phase 9 gold-query failures on 12 December 2026
 

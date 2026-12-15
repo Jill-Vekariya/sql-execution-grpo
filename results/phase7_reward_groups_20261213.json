@@ -1,0 +1,55 @@
+{
+  "scope": "saved TRAIN groups only",
+  "seed": 42,
+  "group_size": 4,
+  "private_rollouts_previously_checked": 2400,
+  "private_trace_hashes": {
+    "phase5_reward_trace_sha256": "930caf7839b8624414e280c2b9908cbf8b5dfb9867e1362128bd1f15bd6843ad",
+    "phase6_reward_trace_sha256": "63d6c942bff685ecee32a0f309f6492181216c60ea15148364aa3c79b7b5bb96"
+  },
+  "public_step_log_replay": {
+    "sft_initialized": {
+      "groups": 300,
+      "groups_with_different_rewards": 119,
+      "mixed_execution": 97,
+      "shaping_only": 22,
+      "tied_all_credited": 139,
+      "tied_none_credited": 42,
+      "gold_unavailable": 0,
+      "steps_sha256": "5cc3c90b3ae910670f1e45d487c12fbf62239393d8e972652fa03a2477f0526f"
+    },
+    "base_initialized": {
+      "groups": 300,
+      "groups_with_different_rewards": 54,
+      "mixed_execution": 35,
+      "shaping_only": 19,
+      "tied_all_credited": 139,
+      "tied_none_credited": 100,
+      "gold_unavailable": 7,
+      "steps_sha256": "dc90827310645749863c1197fb233e0fe8c34f2916c4df12a4f8ce2bf577b937"
+    }
+  },
+  "archived_carrier_case_replay": {
+    "train_questions": 1,
+    "optimizer_step": 39,
+    "source_snapshot_sha256": "870dbe835b44d96a5b961fb81885a1660088410c8fe712008f8a40691ce81d00",
+    "alternate_snapshot_sha256": "3adef667654dc8ebca5d81d36210dbe2dbc5c3db968f1c365acc143f8e4f1ccf",
+    "groups": {
+      "sft_initialized": {
+        "plain": 4,
+        "distinct": 0,
+        "historical_reward": 1.03,
+        "strict_reward": 1.03
+      },
+      "base_initialized": {
+        "plain": 0,
+        "distinct": 4,
+        "historical_reward": 1.03,
+        "strict_reward": 0.03
+      }
+    }
+  },
+  "cash_cost_usd": 0,
+  "new_model_runs": 0,
+  "final_test_accessed": false
+}

@@ -38,11 +38,118 @@ The CPU verifier reproduced both scores, their intervals, and the checkpoint
 selection from the saved VAL artifacts.
 [Aggregate receipt](../results/phase6_reward_ablation_val_verified_20261212.json)
 
-The remaining sequence is lower-KL TRAIN and VAL, then fresh TRAIN and VAL
-for seed 43 and seed 44 in order. Keep the old Colab checkpoint in Colab.
-Use only one free GPU job at a time. Check the saved job version, current
-quota and hardware before each stage. The few-shot cost pass follows the
-seed runs. The counterfactual and matched SFT controls follow that pass.
+## Lower-KL training result
+
+Kaggle TRAIN version 381873179 finished all 300 steps with seed 42 and
+KL coefficient 0.02. It saved checkpoint steps 150 and 300. The run
+used 2.034 TRAIN GPU-hours and cost USD 0. The saved configuration and
+logs match the manifest hashes, and the 1,200 recorded rewards
+reproduce the 300 step summaries. The saved VAL results below determine checkpoint selection.
+[TRAIN receipt](../results/phase6_lower_kl_train_verified_20261213.json)
+
+Both adapter configs and both trainer states match the Kaggle manifest
+byte for byte by SHA-256. The final trainer state preserves the first
+150 log entries. Before generation the VAL runner also verifies the
+mounted adapter weights for both checkpoints. The browser did not
+provide a weight file for an independent byte check.
+[Checkpoint metadata receipt](../results/phase6_lower_kl_checkpoint_metadata_20261213.json)
+
+### Matched TRAIN comparison
+
+Compare seed 42 on the same 294 training questions. Exclude six steps
+from both runs because the lower-KL run could not execute the gold SQL
+on those steps. Each question had four sampled completions.
+
+| TRAIN metric | Phase 5, KL coefficient 0.04 | Lower-KL, coefficient 0.02 |
+| --- | ---: | ---: |
+| Execution points awarded | 737 / 1,176 (62.67%) | 717 / 1,176 (60.97%) |
+| Mean logged KL | 0.001070 | 0.000764 |
+| Mean output tokens | 47.80 | 47.83 |
+
+The lower-KL run earned more execution points on 36 questions, fewer on
+48, and tied on 210. The outputs were sampled during training as each
+policy changed. Use the frozen VAL evaluation to compare the saved
+checkpoints.
+[Matched TRAIN comparison](../results/phase6_lower_kl_train_comparison_20261213.json)
+
+Reproduce the comparison on CPU with the private version 381873179 step log.
+
+```sh
+uv run --no-sync python scripts/compare_lower_kl_train.py /path/to/lower_kl_train/run/steps.jsonl
+```
+
+On 13 December 2026, the project owner approved running the free Kaggle
+follow-ups alongside the separate Gemini VAL baseline. Run fresh TRAIN
+and VAL for seeds 43 and 44 in order. Keep the old Colab checkpoint in Colab. Use one free Kaggle
+GPU job at a time and check current quota, active jobs and hardware before
+each stage. The few-shot cost pass follows the seed runs. The
+counterfactual and matched SFT controls follow that pass.
+
+### Verified lower-KL VAL result
+
+Kaggle VAL version 382153573 evaluated both checkpoints on the 2,304
+frozen project validation questions from 31 databases. Step 150 scored
+1,530 / 2,304 (66.41%). Step 300 scored 1,541 / 2,304 (66.88%) and was
+selected. Against the selected Phase 5 reference it had 14 wins, 22 losses
+and 2,268 ties, a difference of −0.35 percentage points (95% database-cluster
+bootstrap CI −0.84 to +0.17). Validation used 2.443 GPU-hours for generation
+and cost USD 0.
+
+[CPU-verified VAL receipt](../results/phase6_lower_kl_val_verified_20261213.json)
+
+### Verify the saved lower-KL VAL run on CPU
+
+Once both checkpoints have saved results, point the verifier at the
+private lower-KL VAL manifest and the verified Phase 5 VAL manifest.
+It checks the pinned TRAIN link, both checkpoint digests as recorded in
+the VAL receipt, the saved VAL file digests, the complete question order,
+the database snapshots, and the ordered prompts and generation settings.
+It recomputes both checkpoint scores and the paired database-cluster
+bootstrap from saved per-question verdicts. It saves aggregate results
+without running the model or executing SQL again.
+
+```sh
+uv run --no-sync python scripts/verify_lower_kl_val.py \
+  --validation-manifest "$LOWER_KL_VAL_MANIFEST" \
+  --reference-manifest "$PHASE5_VAL_MANIFEST" \
+  --output "$PRIVATE_OUTPUT/lower_kl_val_verified.json"
+```
+
+### Verify each fresh seed run on CPU
+
+After a fresh Kaggle TRAIN and VAL run finishes, verify seed 43 or 44
+against the pinned Phase 5 reference. The verifier checks the complete
+TRAIN receipt and both adapter files, frozen VAL prompts and database
+snapshots, scores and checkpoint selection. It reproduces the saved
+bootstrap using the run's seed and writes paired comparisons with seed 42.
+Save the aggregate receipt and keep the input artifacts private.
+
+```sh
+uv run --no-sync python scripts/verify_grpo_seed_val.py --seed 43 \
+  --training-manifest "$SEED_TRAIN_MANIFEST" \
+  --validation-manifest "$SEED_VAL_MANIFEST" \
+  --reference-manifest "$PHASE5_VAL_MANIFEST" \
+  --output "$PRIVATE_OUTPUT/seed43_val_verified.json"
+```
+
+### Verified fresh seed 43 results
+
+The fresh Kaggle seed 43 run trained for 300 steps. Independent CPU
+verification matched the saved predictions, adapter checksums and Phase 5
+reference on the same 2,304 frozen VAL questions from 31 databases.
+
+| Checkpoint | Correct | Execution accuracy | 95% database-bootstrap CI |
+| --- | ---: | ---: | ---: |
+| Step 150 | 1,560 / 2,304 | 67.71% | 61.73% to 74.51% |
+| Step 300 (VAL-selected) | 1,565 / 2,304 | 67.93% | 61.85% to 74.71% |
+
+The selected checkpoint had 52 wins, 36 losses and 2,216 ties against
+the selected Phase 5 seed 42 checkpoint. The paired gain was 0.69
+percentage points (95% database-bootstrap CI 0.00 to 1.46). The interval
+includes zero. Training used 1.859 GPU-hours and VAL generation used 2.268
+GPU-hours, with USD 0 cash cost.
+
+[CPU-verified seed 43 receipt](../results/phase5_seed43_val_verified_20261215.json)
 
 ## Historical checkpoint recovery test
 
