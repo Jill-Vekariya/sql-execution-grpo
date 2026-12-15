@@ -132,6 +132,25 @@ uv run --no-sync python scripts/verify_grpo_seed_val.py --seed 43 \
   --output "$PRIVATE_OUTPUT/seed43_val_verified.json"
 ```
 
+### Verified fresh seed 43 results
+
+The fresh Kaggle seed 43 run trained for 300 steps. Independent CPU
+verification matched the saved predictions, adapter checksums and Phase 5
+reference on the same 2,304 frozen VAL questions from 31 databases.
+
+| Checkpoint | Correct | Execution accuracy | 95% database-bootstrap CI |
+| --- | ---: | ---: | ---: |
+| Step 150 | 1,560 / 2,304 | 67.71% | 61.73% to 74.51% |
+| Step 300 (VAL-selected) | 1,565 / 2,304 | 67.93% | 61.85% to 74.71% |
+
+The selected checkpoint had 52 wins, 36 losses and 2,216 ties against
+the selected Phase 5 seed 42 checkpoint. The paired gain was 0.69
+percentage points (95% database-bootstrap CI 0.00 to 1.46). The interval
+includes zero. Training used 1.859 GPU-hours and VAL generation used 2.268
+GPU-hours, with USD 0 cash cost.
+
+[CPU-verified seed 43 receipt](../results/phase5_seed43_val_verified_20261215.json)
+
 ## Historical checkpoint recovery test
 
 Keep the step 150 archive private with its recorded SHA-256. It contains the

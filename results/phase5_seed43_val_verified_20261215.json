@@ -1,0 +1,93 @@
+{
+  "phase": 5,
+  "status": "verified_saved_val",
+  "trial": "seed-43",
+  "provider": "Kaggle free T4",
+  "seed": 43,
+  "questions": 2304,
+  "databases": 31,
+  "bootstrap": {
+    "method": "database_cluster_percentile_bootstrap",
+    "seed": 43,
+    "samples": 2000
+  },
+  "source_commit": "56e0ece9502eb3a78fffd2bf1b6bc13440ad4523",
+  "config_sha256": "2bee35c4cc11b9c4c8b9934d6e43a12ae94dd797f6f2b57e0f5e5275f47163f6",
+  "validation_manifest_sha256": "3d63e55bb1b278d1c57f8a43f3cd4b486b90d6cba45cb9bff6f630b389ed1c4d",
+  "training_manifest_sha256": "91383001a639c45f1360e59f31bd81579b035bbd28ab3f4c9535c976033156e7",
+  "reference_manifest_sha256": "b3bed169a4491d4a78d592a1efc54f99511eafd06d1df7566a9fb5fccc20adef",
+  "selected_checkpoint": 300,
+  "reference_selected_checkpoint": 300,
+  "selection_rule": "VAL correct count, ties to earlier checkpoint",
+  "training_gpu_hours": 1.859147081289722,
+  "all_validation_generation_gpu_hours": 2.2675446220130553,
+  "validation_run_wall_time_seconds": 9013.680332,
+  "cash_cost_usd": 0,
+  "checkpoints": {
+    "150": {
+      "correct": 1560,
+      "execution_accuracy": 0.6770833333333334,
+      "execution_accuracy_ci95": [
+        0.6173495079447708,
+        0.7450845580129488
+      ],
+      "gold_errors": 22,
+      "generation_gpu_hours": 1.1447001192369446,
+      "generation_cost_usd": 0,
+      "adapter_sha256": "996225a5955f08b09f54b8dcb52506b5ddd0ab4c2636c1720a89bce0fa0e9f6e",
+      "predictions_sha256": "fea818ad5d2f36d467e0c37cf53d841368494ca30d23c1308c92b2c540f7a2ba",
+      "per_question_sha256": "812a70548cd2fe3a849f05f99c2a3ba0eaa1ccdef9471c3631184609efb23919",
+      "ordered_prompt_sha256": "e813dffc27f75f01c654d6661ecaa2bc97b32f2be3006b2dc5ab75b5b425dac5",
+      "paired_vs_reference_same_step": {
+        "wins": 54,
+        "losses": 41,
+        "ties": 2209,
+        "delta": 0.005642361111111111,
+        "delta_ci95": [
+          -0.0009620822120822121,
+          0.012118415837360242
+        ],
+        "distinguishable_at_95pct": false
+      }
+    },
+    "300": {
+      "correct": 1565,
+      "execution_accuracy": 0.6792534722222222,
+      "execution_accuracy_ci95": [
+        0.6184617222752815,
+        0.7470501474324893
+      ],
+      "gold_errors": 22,
+      "generation_gpu_hours": 1.122844502776111,
+      "generation_cost_usd": 0,
+      "adapter_sha256": "104515b7a1a1d9df45be4adfddb94aa11beca2ac7405f802450043cf0777d72d",
+      "predictions_sha256": "120ab7d5ad65568037ecb30f3be3179fb349e7380f1498890d9d2a8a6d294bb6",
+      "per_question_sha256": "4ded7d8a58f283dcbb75debd998615f0dc4d42c6af865064250e62164634df1e",
+      "ordered_prompt_sha256": "e813dffc27f75f01c654d6661ecaa2bc97b32f2be3006b2dc5ab75b5b425dac5",
+      "paired_vs_reference_same_step": {
+        "wins": 52,
+        "losses": 36,
+        "ties": 2216,
+        "delta": 0.006944444444444444,
+        "delta_ci95": [
+          0.0,
+          0.01463664703023694
+        ],
+        "distinguishable_at_95pct": false
+      }
+    }
+  },
+  "paired_selected_vs_reference": {
+    "wins": 52,
+    "losses": 36,
+    "ties": 2216,
+    "delta": 0.006944444444444444,
+    "delta_ci95": [
+      0.0,
+      0.01463664703023694
+    ],
+    "distinguishable_at_95pct": false
+  },
+  "generated_new_predictions_during_verification": false,
+  "final_test_accessed": false
+}
