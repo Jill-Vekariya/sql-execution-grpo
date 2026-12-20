@@ -84,16 +84,24 @@ def followup_note(result, reference):
     reference_step = reference["selected_checkpoint"]
     reference_correct = reference_val["checkpoint_results"][str(reference_step)]["correct"]
     seed44 = result["seed44"]
-    counts = seed44["checkpoint_correct"]
-    chosen = min(counts, key=lambda step: (-counts[step], int(step)))
     matched = result["matched_sft"]
+    strict = result["strict_counterfactual_val"]
     if (result["split"] != "val" or result["final_test_accessed"] is not False
             or questions != reference_val["validation_questions"]
             or result["databases"] != reference_val["validation_databases"]
-            or result["reference_checkpoint"] != reference_step or result["reference_correct"] != reference_correct
-            or seed44["selected_checkpoint"] != int(chosen)):
+            or result["reference_checkpoint"] != reference_step or result["reference_correct"] != reference_correct):
         raise ValueError("Unexpected validation follow-up evidence")
-    for row, correct in ((seed44, counts[chosen]), (matched, matched["correct"])):
+    selected = []
+    for row in (seed44, strict):
+        counts = row["checkpoint_correct"]
+        if set(counts) != set(reference_val["checkpoint_results"]):
+            raise ValueError("Unexpected validation follow-up checkpoints")
+        chosen = min(counts, key=lambda step: (-counts[step], int(step)))
+        if row["selected_checkpoint"] != int(chosen):
+            raise ValueError("Incorrect validation follow-up checkpoint selection")
+        selected.append(counts[chosen])
+    seed44_correct, strict_correct = selected
+    for row, correct in ((seed44, seed44_correct), (matched, matched["correct"]), (strict, strict_correct)):
         pair = row["paired_vs_reference"]
         if (row["status"] != "verified_saved_val" or not 0 <= correct <= questions
                 or pair["wins"] + pair["losses"] + pair["ties"] != questions
@@ -101,8 +109,10 @@ def followup_note(result, reference):
                 or pair["delta"] != (correct - reference_correct) / questions):
             raise ValueError("Inconsistent validation follow-up counts")
     return (
-        f"The selected seed 44 checkpoint scored **{counts[chosen] / questions:.2%}**. "
+        f"The selected seed 44 checkpoint scored **{seed44_correct / questions:.2%}**. "
         f"The matched-example SFT continuation scored **{matched['correct'] / questions:.2%}**. "
+        f"Strict counterfactual reward scored **{strict_correct / questions:.2%}**, "
+        f"a paired difference of **{paired(strict['paired_vs_reference'])}** versus Phase 5 GRPO. "
         f"[Verified follow-up aggregates]({FOLLOWUPS.as_posix()})"
     )
 

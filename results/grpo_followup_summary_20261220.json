@@ -49,5 +49,26 @@
     "training_gpu_hours": 1.90474,
     "cash_cost_usd": 0
   },
+  "strict_counterfactual_val": {
+    "status": "verified_saved_val",
+    "seed": 42,
+    "checkpoint_correct": {"150": 1535, "300": 1542},
+    "checkpoint_accuracy_ci95": {
+      "150": [0.6060230158730159, 0.7292324121676034],
+      "300": [0.608354896178072, 0.7324998990112778]
+    },
+    "selected_checkpoint": 300,
+    "checkpoint_generation_gpu_hours": {"150": 1.1864314123805555, "300": 1.1546712001538888},
+    "all_validation_generation_gpu_hours": 2.3411026125344443,
+    "validation_run_wall_time_seconds": 9263.66137,
+    "cash_cost_usd": 0,
+    "paired_vs_reference": {
+      "wins": 14,
+      "losses": 21,
+      "ties": 2269,
+      "delta": -0.0030381944444444445,
+      "delta_ci95": [-0.00946403706821275, 0.0029287587726637065]
+    }
+  },
   "final_test_accessed": false
 }
