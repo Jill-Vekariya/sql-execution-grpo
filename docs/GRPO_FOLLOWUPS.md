@@ -151,6 +151,16 @@ GPU-hours, with USD 0 cash cost.
 
 [CPU-verified seed 43 receipt](../results/phase5_seed43_val_verified_20261215.json)
 
+### Verified fresh seed 44 results
+
+Independent CPU verification confirmed 1,543 of 2,304 correct at step 150
+(66.97%) and 1,550 at the VAL-selected step 300 (67.27%). The selected
+checkpoint had 42 wins, 41 losses and 2,221 ties against Phase 5 seed 42.
+The difference was +0.04 percentage points (95% database-bootstrap CI
+−0.74 to +0.79). Training took 1.815 GPU-hours and VAL generation for both
+checkpoints took 2.352 GPU-hours. The cash cost was USD 0.
+[Seed 44 aggregate](../results/grpo_followup_summary_20261220.json)
+
 ## Historical checkpoint recovery test
 
 Keep the step 150 archive private with its recorded SHA-256. It contains the
@@ -218,7 +228,7 @@ and separate output directories when the free quota can cover both stages.
 
 [Observed Kaggle quota](../results/grpo_followup_free_gpu_quota_20261210.json)
 
-## Remaining controls after the planned trials
+## Matched SFT and strict reward controls
 
 For a matched-example comparison, recover the ordered question IDs from the
 verified Phase 5 step log and check them against the frozen eligible TRAIN
@@ -246,12 +256,24 @@ Evaluate the saved adapter on the same frozen VAL cohort and generation
 settings as Phase 5. The CPU smoke test verified ordered sampling and
 adapter updates on a tiny fixture.
 
+The matched SFT continuation completed 300 optimizer steps on the 300
+reference TRAIN questions. Its saved predictions scored 1,538 of 2,304 on
+VAL (66.75%, 95% database-bootstrap CI 60.52% to 73.25%). Against the Phase 5
+GRPO checkpoint it had 37 wins, 48 losses and 2,219 ties. The paired difference
+was −0.48 percentage points (95% CI −1.36 to +0.55). The interval includes
+zero. Training took 0.234 GPU-hours, generation took 4,031.28 seconds, and
+cash cost was USD 0. Matching the TRAIN questions controls exposure to those
+questions while compute differs between the two objectives.
+[Matched SFT aggregate](../results/grpo_followup_summary_20261220.json)
+
 The `counterfactual-reward` follow-up uses the strict row-cap scorer for
 the matched Phase 5 TRAIN schedule and adds the verified duplicate-carrier
 snapshot for the documented Spider question. Before training, the runner
 checks the original snapshot, SQLite integrity and schema, and reproduces
 the shortcut rejection. The alternate covers one reference exposure at
-step 39. Report that coverage alongside matched VAL accuracy.
+step 39. The 300-step TRAIN run completed in 1.905 GPU-hours for USD 0,
+and independent CPU verification confirmed both saved checkpoints.
+[Strict TRAIN aggregate](../results/grpo_followup_summary_20261220.json)
 
 [Matched-input receipt](../results/phase5_matched_control_inputs_20261212.json) ·
 [CPU smoke receipt](../results/phase4_5_control_cpu_smoke_20261212.json)

@@ -1,0 +1,15 @@
+{
+  "status": "verified_saved_cost_and_historical_prompt_identity",
+  "system": "Qwen few-shot",
+  "split": "val",
+  "questions": 2304,
+  "historical_archive_verified": true,
+  "historical_prompt_rows_matched": 2304,
+  "cash_cost_usd": 0,
+  "inference_cash_usd_per_1000_queries": 0,
+  "generation_gpu_hours": 2.0730251338580556,
+  "generation_batches": 288,
+  "batch_wall_seconds_sum": 7343.243792048996,
+  "amortized_seconds_per_question": 3.1871717847434877,
+  "final_test_accessed": false
+}
