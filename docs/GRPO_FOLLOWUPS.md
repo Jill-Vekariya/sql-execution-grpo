@@ -273,7 +273,21 @@ checks the original snapshot, SQLite integrity and schema, and reproduces
 the shortcut rejection. The alternate covers one reference exposure at
 step 39. The 300-step TRAIN run completed in 1.905 GPU-hours for USD 0,
 and independent CPU verification confirmed both saved checkpoints.
-[Strict TRAIN aggregate](../results/grpo_followup_summary_20261220.json)
+
+Independent CPU verification confirmed the strict run's saved results on
+2,304 frozen VAL questions from 31 train-source databases.
+
+| Checkpoint | Correct | Execution accuracy | 95% database-bootstrap CI |
+| --- | ---: | ---: | ---: |
+| Step 150 | 1,535 / 2,304 | 66.62% | 60.60% to 72.92% |
+| Step 300 (VAL-selected) | 1,542 / 2,304 | 66.93% | 60.84% to 73.25% |
+
+Against Phase 5 step 300, the selected checkpoint had 14 wins, 21 losses
+and 2,269 ties. The paired difference was −0.30 percentage points (95%
+database-bootstrap CI −0.95 to +0.29). The interval includes zero.
+Validation generation took 2.341 GPU-hours, and validation took 9,263.66
+seconds from manifest start to completion. The cash cost was USD 0.
+[Strict TRAIN and VAL aggregates](../results/grpo_followup_summary_20261220.json)
 
 [Matched-input receipt](../results/phase5_matched_control_inputs_20261212.json) ·
 [CPU smoke receipt](../results/phase4_5_control_cpu_smoke_20261212.json)

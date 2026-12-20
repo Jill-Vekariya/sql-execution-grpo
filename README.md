@@ -22,7 +22,7 @@ GRPO gained **+2.47 pp [+0.89, +4.52]** over zero-shot and **+0.22 pp [-0.58, +1
 
 Removing the validity bonus and length penalty gave **66.93%** at step 300. The paired difference from full GRPO was **-0.30 pp [-0.94, +0.19]**. [Reward ablation](results/phase6_reward_ablation_val_verified_20261212.json)
 
-The selected seed 44 checkpoint scored **67.27%**. The matched-example SFT continuation scored **66.75%**. [Verified follow-up aggregates](results/grpo_followup_summary_20261220.json)
+The selected seed 44 checkpoint scored **67.27%**. The matched-example SFT continuation scored **66.75%**. Strict counterfactual reward scored **66.93%**, a paired difference of **-0.30 pp [-0.95, +0.29]** versus Phase 5 GRPO. [Verified follow-up aggregates](results/grpo_followup_summary_20261220.json)
 
 ## One-time final test
 
