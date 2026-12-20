@@ -8,6 +8,8 @@ from pathlib import Path
 
 COST = Path("results/phase8_cost_efficiency_20261209.json")
 ZERO_CASH = Path("results/phase8_zero_shot_cash_recovered_20261212.json")
+FEW_SHOT = Path("results/phase8_few_shot_val_cost_summary_20261220.json")
+FOLLOWUPS = Path("results/grpo_followup_summary_20261220.json")
 GRPO = Path("results/phase5_grpo_full_verified_20261207.json")
 ABLATION = Path("results/phase6_reward_ablation_val_verified_20261212.json")
 GOLD = Path("results/phase1_full_resource_replay_20261212.json")
@@ -61,7 +63,47 @@ def ablation_note(result, reference):
     return (
         f"Removing the validity bonus and length penalty gave **{row['execution_accuracy']:.2%}** "
         f"at step {selected}. The paired difference from full GRPO was **{paired(pair)}**. "
-        f"[Reward ablation]({ABLATION})"
+        f"[Reward ablation]({ABLATION.as_posix()})"
+    )
+
+
+def few_shot_cash(result, questions):
+    if (result["status"] != "verified_saved_cost_and_historical_prompt_identity"
+            or result["system"] != "Qwen few-shot" or result["split"] != "val"
+            or result["historical_archive_verified"] is not True
+            or result["final_test_accessed"] is not False
+            or result["questions"] != questions or result["historical_prompt_rows_matched"] != questions
+            or result["inference_cash_usd_per_1000_queries"] != result["cash_cost_usd"] * 1000 / questions):
+        raise ValueError("Unexpected few-shot cost evidence")
+    return result["inference_cash_usd_per_1000_queries"]
+
+
+def followup_note(result, reference):
+    questions = result["questions"]
+    reference_val = reference["validation"]
+    reference_step = reference["selected_checkpoint"]
+    reference_correct = reference_val["checkpoint_results"][str(reference_step)]["correct"]
+    seed44 = result["seed44"]
+    counts = seed44["checkpoint_correct"]
+    chosen = min(counts, key=lambda step: (-counts[step], int(step)))
+    matched = result["matched_sft"]
+    if (result["split"] != "val" or result["final_test_accessed"] is not False
+            or questions != reference_val["validation_questions"]
+            or result["databases"] != reference_val["validation_databases"]
+            or result["reference_checkpoint"] != reference_step or result["reference_correct"] != reference_correct
+            or seed44["selected_checkpoint"] != int(chosen)):
+        raise ValueError("Unexpected validation follow-up evidence")
+    for row, correct in ((seed44, counts[chosen]), (matched, matched["correct"])):
+        pair = row["paired_vs_reference"]
+        if (row["status"] != "verified_saved_val" or not 0 <= correct <= questions
+                or pair["wins"] + pair["losses"] + pair["ties"] != questions
+                or pair["wins"] - pair["losses"] != correct - reference_correct
+                or pair["delta"] != (correct - reference_correct) / questions):
+            raise ValueError("Inconsistent validation follow-up counts")
+    return (
+        f"The selected seed 44 checkpoint scored **{counts[chosen] / questions:.2%}**. "
+        f"The matched-example SFT continuation scored **{matched['correct'] / questions:.2%}**. "
+        f"[Verified follow-up aggregates]({FOLLOWUPS.as_posix()})"
     )
 
 
@@ -69,7 +111,7 @@ def final_section():
     if not FINAL.exists():
         return [
             "", "The base, SFT, and GRPO final run is frozen. The Kaggle CPU preflight passed.",
-            f"The official dev sets remain sealed. [Preflight receipt]({PREFLIGHT})",
+            f"The official dev sets remain sealed. [Preflight receipt]({PREFLIGHT.as_posix()})",
         ]
     evidence = read(FINAL)
     if (evidence["status"] != "verified_saved_run" or evidence["phase"] != 9
@@ -99,7 +141,7 @@ def final_section():
         f"On {n:,} official-dev questions, GRPO gained **{paired(base)}** over base and **{paired(sft)}** over SFT. "
         f"The primary metric counts {gold_errors} gold-query failures for every system as incorrect."
         f"{comparison_note} "
-        f"[Final results and paired comparisons]({FINAL})",
+        f"[Final results and paired comparisons]({FINAL.as_posix()})",
     ]
     return lines
 
@@ -125,12 +167,13 @@ def render():
         hosted_note += (
             f" Gemini recovered and saved {hosted_count:,} of {progress['required_predictions']:,} VAL predictions for "
             f"{cash(progress['cash_spent_usd'])}. Full-cohort accuracy and costs are pending. "
-            f"[Progress receipt]({FRONTIER_PROGRESS})"
+            f"[Progress receipt]({FRONTIER_PROGRESS.as_posix()})"
         )
-    hosted_note += f" [Attempt receipt]({FRONTIER})"
+    hosted_note += f" [Attempt receipt]({FRONTIER.as_posix()})"
     rows = {row["system"]: row for row in evidence["systems"]}
     release = read(RELEASE) if RELEASE.exists() else None
     recovered = read(ZERO_CASH) if ZERO_CASH.exists() else None
+    measured_few_shot = few_shot_cash(read(FEW_SHOT), evidence["validation_questions_per_system"])
     if recovered:
         if (recovered["system"] != "Qwen zero-shot"
                 or recovered["questions"] != evidence["validation_questions_per_system"]
@@ -144,7 +187,7 @@ def render():
     lines = [
         "# Execution-rewarded text-to-SQL with GRPO", "",
         "Can execution rewards help a small Qwen model write more accurate SQLite queries than prompting or LoRA SFT?", "",
-        *([f"[Download the GRPO adapter]({release['release_url']}) · [Publication receipt]({RELEASE})", ""]
+        *([f"[Download the GRPO adapter]({release['release_url']}) · [Publication receipt]({RELEASE.as_posix()})", ""]
           if release and release["status"] == "verified_public_release" else []),
         "## Validation", "",
         "| System | Execution accuracy [95% CI] | TRAIN GPU-hours | Inference cash / 1k queries |",
@@ -161,18 +204,22 @@ def render():
         inference_cash = row["inference_cash_usd_per_1000_queries"]
         if label == "Base zero-shot" and recovered:
             inference_cash = recovered["inference_cash_usd_per_1000_queries"]
+        if label == "Base few-shot":
+            inference_cash = measured_few_shot
         lines.append(f"| {label} | {accuracy(row)} | {row['pipeline_training_gpu_hours']:.2f} | {cash(inference_cash)} |")
     lines += [
         f"| Gemini frontier | Pending, {hosted_count:,} predictions | — | Unmeasured |",
         "",
         f"All local systems use the same {evidence['validation_questions_per_system']:,} VAL questions. "
-        f"GRPO's training time includes SFT. SFT and GRPO used free allocations. [VAL and cost receipts]({COST})",
-        *([f"[Recovered zero-shot cost receipt]({ZERO_CASH})"] if recovered else []),
+        f"GRPO's training time includes SFT. SFT and GRPO used free allocations. [VAL and cost receipts]({COST.as_posix()})",
+        *([f"[Recovered zero-shot cost receipt]({ZERO_CASH.as_posix()})"] if recovered else []),
+        f"[Verified few-shot cost summary]({FEW_SHOT.as_posix()})",
         "",
         f"GRPO gained **{paired(grpo['paired_comparisons']['zero_shot']['all_val'])}** over zero-shot "
         f"and **{paired(grpo['paired_comparisons']['sft']['all_val'])}** over SFT. "
-        f"The SFT comparison remains inconclusive. [Paired VAL results]({GRPO})",
+        f"The SFT comparison remains inconclusive. [Paired VAL results]({GRPO.as_posix()})",
         "", ablation_note(read(ABLATION), grpo),
+        "", followup_note(read(FOLLOWUPS), grpo),
         *final_section(),
         "",
         "```mermaid",
@@ -199,15 +246,15 @@ def render():
         "## Failures and limitations", "",
         f"- {hosted_note}",
         f"- Gold SQL executed for {gold['executed']:,} of {gold['total']:,} TRAIN and VAL questions "
-        f"({gold['execution_rate']:.2%}). [Frozen score and diagnostic replay]({GOLD})",
+        f"({gold['execution_rate']:.2%}). [Frozen score and diagnostic replay]({GOLD.as_posix()})",
         "- A saved maximum-reward query lost correctness when a valid duplicate row was added. "
         "[Shortcut evidence](results/phase7_train_shortcuts_20261210.json)",
         "- The reference GRPO result uses one seed. Benchmark contamination is possible. "
         "Evaluation covers SQLite, with official dev as the project final test. "
-        f"[Run receipt]({GRPO}) · [Cohort protocol](results/phase9_preflight_20261210.json)",
+        f"[Run receipt]({GRPO.as_posix()}) · [Cohort protocol](results/phase9_preflight_20261210.json)",
         "",
         "## How I would extend this", "",
-        "- Measure variability across training seeds and match the training example budgets.",
+        "- Repeat the matched-example SFT comparison across more seeds.",
         "- Test reward equivalence on more counterfactual database snapshots.",
         "- Measure the hosted comparison with the same prompt.",
         "",

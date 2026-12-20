@@ -10,7 +10,7 @@ reported separately in the [one-time final receipt](../results/phase9_verified.j
 | Configuration | VAL accuracy [95% CI] | TRAIN GPU-h | TRAIN cash (USD) | Generation USD / 1,000 queries | Gain vs. zero-shot (pp) | Cash USD / accuracy point | Gain pp / additional USD |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Qwen zero-shot | 64.76% [58.68%, 70.53%] | 0.0000 | 0.00 | 0.00 | +0.00 | 0.00 | Unavailable |
-| Qwen few-shot | 63.28% [57.12%, 69.03%] | 0.0000 | 0.00 | Unavailable | -1.48 | Unavailable | Unavailable |
+| Qwen few-shot | 63.28% [57.12%, 69.03%] | 0.0000 | 0.00 | 0.00 | -1.48 | 0.00 | Unavailable |
 | LoRA SFT | 67.01% [60.56%, 73.74%] | 15.5422 | 0.00 | 0.00 | +2.26 | 0.00 | Unavailable |
 | Phase 5 GRPO from SFT, step 150 | 67.14% [61.27%, 73.44%] | 1.9352 | 0.00 | 0.00 | +2.39 | 0.00 | Unavailable |
 | Phase 5 GRPO from SFT, step 300 (selected) | 67.23% [61.31%, 73.52%] | 1.9352 | 0.00 | 0.00 | +2.47 | 0.00 | Unavailable |
@@ -29,12 +29,12 @@ combined training to **17.4774 GPU-hours**.
   1,000 divided by the 2,304 questions. Recorded USD 0 reflects free allocations.
 - Cash per accuracy point divides pipeline training cash plus one
   checkpoint's full VAL generation cash by execution accuracy expressed
-  in percentage points. The rate is USD 0 for the trained configurations
-  under the measured free allocations.
+  in percentage points. The rate is USD 0 wherever full-run cash was
+  measured under a free allocation.
 - Gain per additional USD divides the observed accuracy improvement by
   the cash increase over zero-shot for the same workload. A zero
-  incremental cash denominator is undefined. Few-shot and hosted
-  generation cash are unmeasured.
+  incremental cash denominator is undefined. Hosted generation cash
+  remains unmeasured.
 
 As a compute-based comparison, observed pipeline TRAIN GPU-hours per
 VAL point gained over zero-shot were **6.89** for SFT and
@@ -67,7 +67,7 @@ shared batch. The amortized value counts each batch once, sums the
 times, and divides by the number of queries. It describes batch
 throughput. The timings reflect the recorded sessions and prompts.
 
-Few-shot averaged **3.39 s/query** versus **1.48** for zero-shot.
+The historical few-shot run averaged **3.39 s/query** versus **1.48** for zero-shot.
 The selected Phase 5 checkpoint averaged **1.74 s/query** versus **1.89** for
 SFT. These are descriptive differences across saved runs.
 
@@ -79,18 +79,22 @@ allocation. The few-shot archive lacks a full-run cash receipt.
 [Recovered zero-shot cost](../results/phase8_zero_shot_cash_recovered_20261212.json)
 
 The historical few-shot audit verified the ordered text of all 2,304
-prompts with the three original examples. The last session recorded
-USD 0 for 752 predictions after restoring 1,552. Earlier sessions still
-lack cash receipts, so the full-run USD per 1,000 queries remains
-unmeasured. [Historical archive audit](../results/phase8_few_shot_archive_audit_20261213.json)
+prompts with the three original examples. The last historical session
+recorded USD 0 for 752 predictions after restoring 1,552. Earlier historical
+sessions still lack cash receipts.
+[Historical archive audit](../results/phase8_few_shot_archive_audit_20261213.json)
 
-After confirming a free T4 and enough quota, a separate cost measurement
-can generate the same 2,304 VAL prompts with the archived few-shot
-examples. Attach the verified private Phase 3 SFT notebook output for
-the frozen manifests. The new receipt covers generation on that allocation.
-The CPU preflight verified the 2,304-question cohort, the three archived
-examples, and the first 600 saved prompts. A GPU run is still needed to
-measure the few-shot inference cost.
+The separate free T4 cost run generated answers for all 2,304 VAL prompts.
+Independent CPU verification matched the historical archive checksum and
+the ordered question IDs and messages for all 2,304 prompts. The cost run
+measured **USD 0 per 1,000 queries**, **3.19 amortized seconds per query**
+across 288 batches, and **2.0730 generation GPU-hours**. Accuracy in the
+table comes from the original scored run.
+[Verified few-shot cost aggregate](../results/phase8_few_shot_val_cost_summary_20261220.json)
+
+To reproduce the cost run, attach the verified private Phase 3 SFT notebook
+output after confirming a free T4 and enough quota. The CPU preflight checked
+the 2,304-question cohort, three archived examples and first 600 saved prompts.
 [CPU preflight receipt](../results/phase8_few_shot_cost_preflight_20261212.json)
 
 ```sh
@@ -170,8 +174,8 @@ was USD 0. [Rate assumptions and calculations](../results/phase8_closeout_202612
 ## Reproduce
 
 The commands below reproduce the dated 9–10 December reports. The
-later linked receipts provide the zero-shot cash recovery, few-shot
-preflight, partial Gemini results and reward ablation.
+later linked receipts provide the zero-shot cash recovery, verified few-shot
+cost run, partial Gemini results and reward ablation.
 
 Point the script at the verified zero-shot JSONL, full few-shot gzip
 archive, SFT predictions, and the two private GRPO artifact roots.

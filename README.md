@@ -9,17 +9,20 @@ Can execution rewards help a small Qwen model write more accurate SQLite queries
 | System | Execution accuracy [95% CI] | TRAIN GPU-hours | Inference cash / 1k queries |
 | --- | ---: | ---: | ---: |
 | Base zero-shot | 64.76% [58.68%, 70.53%] | 0.00 | $0.00 |
-| Base few-shot | 63.28% [57.12%, 69.03%] | 0.00 | Unmeasured |
+| Base few-shot | 63.28% [57.12%, 69.03%] | 0.00 | $0.00 |
 | LoRA SFT | 67.01% [60.56%, 73.74%] | 15.54 | $0.00 |
 | GRPO | 67.23% [61.31%, 73.52%] | 17.48 | $0.00 |
 | Gemini frontier | Pending, 18 predictions | — | Unmeasured |
 
 All local systems use the same 2,304 VAL questions. GRPO's training time includes SFT. SFT and GRPO used free allocations. [VAL and cost receipts](results/phase8_cost_efficiency_20261209.json)
 [Recovered zero-shot cost receipt](results/phase8_zero_shot_cash_recovered_20261212.json)
+[Verified few-shot cost summary](results/phase8_few_shot_val_cost_summary_20261220.json)
 
 GRPO gained **+2.47 pp [+0.89, +4.52]** over zero-shot and **+0.22 pp [-0.58, +1.06]** over SFT. The SFT comparison remains inconclusive. [Paired VAL results](results/phase5_grpo_full_verified_20261207.json)
 
 Removing the validity bonus and length penalty gave **66.93%** at step 300. The paired difference from full GRPO was **-0.30 pp [-0.94, +0.19]**. [Reward ablation](results/phase6_reward_ablation_val_verified_20261212.json)
+
+The selected seed 44 checkpoint scored **67.27%**. The matched-example SFT continuation scored **66.75%**. [Verified follow-up aggregates](results/grpo_followup_summary_20261220.json)
 
 ## One-time final test
 
@@ -62,7 +65,7 @@ uv run --no-sync python scripts/build_report.py --check
 
 ## How I would extend this
 
-- Measure variability across training seeds and match the training example budgets.
+- Repeat the matched-example SFT comparison across more seeds.
 - Test reward equivalence on more counterfactual database snapshots.
 - Measure the hosted comparison with the same prompt.
 
