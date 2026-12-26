@@ -1,0 +1,11 @@
+source_id,study,source_table,pdf_page,source_url,size_billions,comparison,metric,baseline,candidate,second_metric,baseline_second,candidate_second,difference_pp,second_difference_pp
+2026.acl-long.35,ReEx-SQL,4,7,https://aclanthology.org/2026.acl-long.35.pdf#page=7,7,"Spider-Syn, direct SFT vs execution-aware RL",EX,75.7,78.5,TS,68.3,72.1,2.8,3.8
+2026.acl-long.35,ReEx-SQL,4,7,https://aclanthology.org/2026.acl-long.35.pdf#page=7,7,"Spider-Realistic, direct SFT vs execution-aware RL",EX,81.9,85.0,TS,74.2,78.7,3.1,4.5
+2026.acl-long.35,ReEx-SQL,4,7,https://aclanthology.org/2026.acl-long.35.pdf#page=7,7,"Spider dev, standard RL vs execution-aware RL",EX,85.7,88.4,TS,83.5,83.5,2.7,0.0
+2026.acl-long.1677,SQL-Trail,6,16,https://aclanthology.org/2026.acl-long.1677.pdf#page=16,7,"BIRD dev, SFT vs RL majority voting",EX,58.7,64.2,NR,,,5.5,
+2026.findings-emnlp.834,Progress-SQL,1,7,https://aclanthology.org/2026.findings-emnlp.834.pdf#page=7,7,"Spider dev, external OmniSQL vs Progress-SQL",EX,85.8,87.1,TS,81.0,80.9,1.3,-0.1
+2026.findings-emnlp.834,Progress-SQL,1,7,https://aclanthology.org/2026.findings-emnlp.834.pdf#page=7,7,"Spider dev, external SFT CodeS vs Progress-SQL",EX,85.4,87.1,TS,80.3,80.9,1.7,0.6
+2026.findings-emnlp.951,SCOPE-SQL,2,7,https://aclanthology.org/2026.findings-emnlp.951.pdf#page=7,7,"Query repair subset, full SFT vs RL",repair success,39.1,48.8,NR,,,9.7,
+2026.findings-emnlp.1533,Ada-SQL,3,7,https://aclanthology.org/2026.findings-emnlp.1533.pdf#page=7,7,"BIRD dev, original OmniSQL vs final model",EX,64.41,64.54,NR,,,0.13,
+2611.34363v1,Single-Database Rewards,2,4,https://arxiv.org/pdf/2611.34363v1#page=4,3.35,"Retail seed 0, SFT vs counterfactual reward",EX,14.5,14.0,5DB,9.4,9.0,-0.5,-0.4
+2611.34363v1,Single-Database Rewards,2,4,https://arxiv.org/pdf/2611.34363v1#page=4,3.35,"Retail seed 0, SFT vs single-database reward",EX,14.5,17.8,5DB,9.4,12.7,3.3,3.3

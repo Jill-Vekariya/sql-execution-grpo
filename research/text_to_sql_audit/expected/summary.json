@@ -1,0 +1,56 @@
+{
+  "broad_including_exact_match": "1/9",
+  "decisions": {
+    "Alignment by DPO or offline distillation": 2,
+    "Generator RL no qualifying task SFT": 3,
+    "Generator RL other outcome": 1,
+    "Generator RL with EX pair": 9,
+    "No new reward-optimized SQL policy": 39,
+    "Other task or output": 40,
+    "Selector, memory or schema RL": 4
+  },
+  "eligible": 13,
+  "focal_studies": 9,
+  "frequency": {
+    "0/8": 192,
+    "0/9": 960,
+    "1/8": 192,
+    "1/9": 960
+  },
+  "matched_bird": "0/5",
+  "matched_spider": "1/5",
+  "missing_abstracts": 16,
+  "paired_suite_checks": [
+    {
+      "ex_gap_pp": "3.0",
+      "split": "Spider dev",
+      "study": "ReEx-SQL",
+      "ts_gap_pp": "2.1"
+    }
+  ],
+  "pairs": 26,
+  "primary": "0/9",
+  "records": 10440,
+  "selections": 2304,
+  "spider_first": "1/9",
+  "split_signs": {
+    "BIRD dev": {
+      "negative": 1,
+      "positive": 14,
+      "tied": 0
+    },
+    "CoSQL in-domain": {
+      "negative": 0,
+      "positive": 1,
+      "tied": 0
+    },
+    "Spider dev": {
+      "negative": 0,
+      "positive": 10,
+      "tied": 0
+    }
+  },
+  "sql_hits": 98,
+  "upper_bound": "1/8",
+  "within_experiment": "0/4"
+}

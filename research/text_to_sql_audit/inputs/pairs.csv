@@ -1,0 +1,27 @@
+source_id,study,source_table,pdf_page,source_url,size_billions,split,sft_ex,rl_ex,second_metric,sft_second,rl_second,focal
+2026.acl-long.35,ReEx-SQL,4,7,https://aclanthology.org/2026.acl-long.35.pdf#page=7,7,BIRD dev,56.3,63.4,NR,,,1
+2026.acl-long.35,ReEx-SQL,4,7,https://aclanthology.org/2026.acl-long.35.pdf#page=7,7,Spider dev,85.4,88.4,TS,81.4,83.5,0
+2026.acl-long.1563,MTSQL-R1,2,7,https://aclanthology.org/2026.acl-long.1563.pdf#page=7,1.7,CoSQL in-domain,73.0,77.3,EM,62.1,63.5,1
+2026.acl-long.1677,SQL-Trail,6,16,https://aclanthology.org/2026.acl-long.1677.pdf#page=16,7,BIRD dev,57.8,60.1,NR,,,1
+2026.acl-long.1677,SQL-Trail,7,16,https://aclanthology.org/2026.acl-long.1677.pdf#page=16,3,BIRD dev,55.7,55.2,NR,,,0
+2026.acl-long.1677,SQL-Trail,7,16,https://aclanthology.org/2026.acl-long.1677.pdf#page=16,14,BIRD dev,64.8,66.7,NR,,,0
+2026.acl-long.1677,SQL-Trail,7,16,https://aclanthology.org/2026.acl-long.1677.pdf#page=16,3,Spider dev,83.1,84.6,NR,,,0
+2026.acl-long.1677,SQL-Trail,7,16,https://aclanthology.org/2026.acl-long.1677.pdf#page=16,7,Spider dev,83.6,86.5,NR,,,0
+2026.acl-long.1677,SQL-Trail,7,16,https://aclanthology.org/2026.acl-long.1677.pdf#page=16,14,Spider dev,83.3,87.1,NR,,,0
+2026.findings-acl.237,CORES,8,15,https://aclanthology.org/2026.findings-acl.237.pdf#page=15,3,BIRD dev,44.46,52.22,NR,,,1
+2026.findings-acl.237,CORES,8,15,https://aclanthology.org/2026.findings-acl.237.pdf#page=15,7,BIRD dev,62.45,66.04,NR,,,0
+2026.findings-acl.237,CORES,8,15,https://aclanthology.org/2026.findings-acl.237.pdf#page=15,3,Spider dev,71.37,80.85,NR,,,0
+2026.findings-acl.237,CORES,8,15,https://aclanthology.org/2026.findings-acl.237.pdf#page=15,7,Spider dev,80.27,85.98,NR,,,0
+2026.findings-acl.920,SQL-ASTRA,1,6,https://aclanthology.org/2026.findings-acl.920.pdf#page=6,7,BIRD dev,64.1,69.1,NR,,,1
+2026.findings-acl.920,SQL-ASTRA,1,6,https://aclanthology.org/2026.findings-acl.920.pdf#page=6,32,BIRD dev,64.4,71.3,NR,,,0
+2026.findings-acl.920,SQL-ASTRA,1,6,https://aclanthology.org/2026.findings-acl.920.pdf#page=6,7,Spider dev,85.0,88.8,NR,,,0
+2026.findings-acl.920,SQL-ASTRA,1,6,https://aclanthology.org/2026.findings-acl.920.pdf#page=6,32,Spider dev,82.3,91.3,NR,,,0
+2026.findings-acl.1107,EXPO-SQL,9,8,https://aclanthology.org/2026.findings-acl.1107.pdf#page=8,7,BIRD dev,66.1,72.5,NR,,,1
+2026.findings-acl.1107,EXPO-SQL,9,8,https://aclanthology.org/2026.findings-acl.1107.pdf#page=8,14,BIRD dev,65.9,73.2,NR,,,0
+2026.findings-acl.1107,EXPO-SQL,9,8,https://aclanthology.org/2026.findings-acl.1107.pdf#page=8,7,Spider dev,85.5,87.2,NR,,,0
+2026.findings-acl.1107,EXPO-SQL,9,8,https://aclanthology.org/2026.findings-acl.1107.pdf#page=8,14,Spider dev,86.2,87.9,NR,,,0
+2026.findings-acl.1345,Arctic-Text2SQL-R1,5,6,https://aclanthology.org/2026.findings-acl.1345.pdf#page=6,7,BIRD dev,63.9,68.9,NR,,,1
+2026.findings-acl.1345,Arctic-Text2SQL-R1,5,6,https://aclanthology.org/2026.findings-acl.1345.pdf#page=6,14,BIRD dev,64.2,70.1,NR,,,0
+2026.findings-acl.1345,Arctic-Text2SQL-R1,5,6,https://aclanthology.org/2026.findings-acl.1345.pdf#page=6,32,BIRD dev,64.5,70.5,NR,,,0
+2026.emnlp-main.2560,TRUST-SQL,3,8,https://aclanthology.org/2026.emnlp-main.2560.pdf#page=8,4,BIRD dev,46.2,64.9,NR,,,1
+2026.findings-emnlp.1533,Ada-SQL,6,6,https://aclanthology.org/2026.findings-emnlp.1533.pdf#page=6,7,BIRD dev,59.13,64.54,NR,,,1

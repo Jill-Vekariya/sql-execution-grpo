@@ -1,0 +1,10 @@
+study,comparator,split,size_billions,sft_ex,rl_ex,difference_pp,tie_percent,table,link
+ReEx-SQL,parallel,BIRD dev,7,56.3,63.4,7.1,11.2,4,https://aclanthology.org/2026.acl-long.35.pdf#page=7
+MTSQL-R1,within,CoSQL in-domain,1.7,73.0,77.3,4.3,5.6,2,https://aclanthology.org/2026.acl-long.1563.pdf#page=7
+SQL-Trail,within,BIRD dev,7,57.8,60.1,2.3,3.8,6,https://aclanthology.org/2026.acl-long.1677.pdf#page=16
+CORES,parallel,BIRD dev,3,44.46,52.22,7.76,14.9,8,https://aclanthology.org/2026.findings-acl.237.pdf#page=15
+SQL-ASTRA,ancestor,BIRD dev,7,64.1,69.1,5.0,7.2,1,https://aclanthology.org/2026.findings-acl.920.pdf#page=6
+EXPO-SQL,ancestor,BIRD dev,7,66.1,72.5,6.4,8.8,9,https://aclanthology.org/2026.findings-acl.1107.pdf#page=8
+Arctic-Text2SQL-R1,ancestor,BIRD dev,7,63.9,68.9,5.0,7.3,5,https://aclanthology.org/2026.findings-acl.1345.pdf#page=6
+TRUST-SQL,within,BIRD dev,4,46.2,64.9,18.7,28.8,3,https://aclanthology.org/2026.emnlp-main.2560.pdf#page=8
+Ada-SQL,within,BIRD dev,7,59.13,64.54,5.41,8.4,6,https://aclanthology.org/2026.findings-emnlp.1533.pdf#page=6
