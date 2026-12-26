@@ -1,0 +1,11 @@
+setting,d,second_gap
+"Spider-Syn, direct SFT vs execution-aware RL",2.8,3.8
+"Spider-Realistic, direct SFT vs execution-aware RL",3.1,4.5
+"Spider dev, standard RL vs execution-aware RL",2.7,0.0
+"BIRD dev, SFT vs RL majority voting",5.5,
+"Spider dev, external OmniSQL vs Progress-SQL",1.3,-0.1
+"Spider dev, external SFT CodeS vs Progress-SQL",1.7,0.6
+"Query repair subset, full SFT vs RL",9.7,
+"BIRD dev, original OmniSQL vs final model",0.13,
+"Retail seed 0, SFT vs counterfactual reward",-0.5,-0.4
+"Retail seed 0, SFT vs single-database reward",3.3,3.3

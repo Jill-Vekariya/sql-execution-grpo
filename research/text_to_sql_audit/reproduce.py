@@ -152,13 +152,48 @@ def main():
     outputs = calculate()
     for name, data in outputs.items():
         require((EXPECTED/name).read_text(encoding='utf-8') == data, 'Output mismatch: ' + name)
-    if args.output:
-        args.output.mkdir(parents=True, exist_ok=False)
-        for name, data in outputs.items():
-            (args.output/name).write_bytes(data.encode('utf-8'))
-    print(outputs['summary.json'])
-    print('PASS: inputs and all computed outputs match the snapshot.')
 
+    import tempfile
+    from recalculate import compile_tables, read as rows
+    with tempfile.TemporaryDirectory() as tmp:
+        stage = Path(tmp) / 'tables'
+        compile_tables(stage)
+        names = {f.name for f in stage.iterdir()}
+        require(names == {f.name for f in (ROOT/'tables').iterdir() if not f.name.startswith('.')}, 'Reference table list changed')
+        for name in sorted(names):
+            require((stage/name).read_text(encoding='utf8') == (ROOT/'tables'/name).read_text(encoding='utf8'), 'Revised output mismatch: ' + name)
+        def table(name):
+            with (stage/(name+'.csv')).open(encoding='utf8',newline='') as f:
+                return list(csv.DictReader(f))
+        hits = {r['anthology_id']:r['decision'] for r in rows('inputs/decisions.csv')}
+        old = {'Other task or output':'Other task or output','Selector, memory or schema RL':'RL for supporting task','Alignment by DPO or offline distillation':'No qualifying generator update','No new reward-optimized SQL policy':'No qualifying generator update'}
+        for r in rows('screening_review.csv'):
+            reason = hits[r['id']]
+            require(reason == r['prior_reason'] and r['revision_group']==old.get(reason,'Eligible'),'Screening decision changed for '+r['id'])
+        nonhits=rows('nonhit_check.csv')
+        frame={r['anthology_id']:r for r in rows('inputs/screen.csv')}
+        require(len(nonhits)==len({r['id']for r in nonhits})==61,'Diagnostic records')
+        require(all(r['id'] in frame and r['id'] not in hits for r in nonhits),'Unexpected diagnostic ID')
+        require(Counter(r['group'] for r in nonhits)=={'missing indexed abstract':16,'synonym hit':5,'five per volume':40},'Diagnostic groups')
+        require({r['id'] for r in nonhits if r['group']=='missing indexed abstract'}=={k for k,v in frame.items() if v['abstract_present']=='0'},'Missing abstract IDs')
+        ext=rows('spider_test_extension.csv')
+        require(len(ext)==len(table('Spider_test'))==12,'Spider test count')
+        require([(r['study'],r['size_billions'],r['split'],r['sft_ex'],r['rl_ex'],r['difference_pp'])for r in ext]==[(r['study'],r['size_B'],r['split'],r['SFT'],r['RL'],r['gap'])for r in table('Spider_test')],'Spider test rows')
+        focal=table('T1')
+        classes={r['study']:r['class_code'] for r in rows('criteria.csv') if r['group']=='pairs'}
+        report=json.loads((stage/'summary.json').read_text(encoding='utf8'))
+        report.update(years=sorted({i.split('.')[0] for i in frame}),volumes=len(table('A1')), comparator_mix=Counter(classes[r['study']]for r in focal),focal_pairs=len(focal),positive_focal=sum(D(r['gap'])>0 for r in focal),diagnostic_groups=Counter(r['group'] for r in nonhits),spider_test_rows=len(ext),table4=table('T4'),paired_check=table('T3')[0])
+        if args.output:
+            args.output.mkdir(parents=True,exist_ok=False)
+            for name, data in outputs.items():
+                (args.output/name).write_bytes(data.encode('utf8'))
+            target=args.output/'tables'
+            target.mkdir()
+            for name in names:
+                (target/name).write_bytes((stage/name).read_bytes())
+            (args.output/'audit.json').write_text(json.dumps(report,indent=2,sort_keys=True)+chr(10),encoding='utf8')
+        print(json.dumps(report,indent=2,sort_keys=True))
+        print('PASS. Original and revised outputs agree with the saved tables.')
 
 if __name__ == '__main__':
     main()

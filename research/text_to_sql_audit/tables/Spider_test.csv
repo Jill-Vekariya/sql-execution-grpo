@@ -1,0 +1,13 @@
+study,size_B,split,SFT,RL,gap,check,source_table,source_pdf_page
+ReEx-SQL,7,Spider test,84.5,86.4,1.9,0,4,7
+SQL-Trail,3,Spider test,82.9,84.3,1.4,0,7,16
+SQL-Trail,7,Spider test,83.5,87.0,3.5,0,7,16
+SQL-Trail,14,Spider test,86.1,88.5,2.4,0,7,16
+CORES,3,Spider test,70.66,82.25,11.59,0,8,15
+CORES,7,Spider test,81.88,86.77,4.89,0,8,15
+EXPO-SQL,7,Spider test,88.9,88.2,-0.7,0,9,8
+EXPO-SQL,14,Spider test,88.3,88.7,0.4,0,9,8
+Arctic-Text2SQL-R1,7,Spider test,87.9,88.8,0.9,0,5,6
+Arctic-Text2SQL-R1,14,Spider test,88.3,89.4,1.1,0,5,6
+Arctic-Text2SQL-R1,32,Spider test,87.6,88.7,1.1,0,5,6
+TRUST-SQL,4,Spider test,66.7,82.8,16.1,0,3,8

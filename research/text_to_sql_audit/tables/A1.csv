@@ -1,0 +1,9 @@
+volume,records,hits,eligible,articles
+eacl-long,394,2,0,
+eacl-short,51,0,0,
+findings-eacl,354,5,0,
+acl-long,2222,18,3,35 1563 1677
+acl-short,74,1,0,
+findings-acl,2163,20,4,237 920 1107 1345
+emnlp-main,2704,24,2,1036 2560
+findings-emnlp,2478,28,4,834 951 1128 1533

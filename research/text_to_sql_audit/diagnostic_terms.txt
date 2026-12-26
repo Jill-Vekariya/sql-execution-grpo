@@ -1,0 +1,5 @@
+Nonhit diagnostic, 26 December 2026
+From records with no case-insensitive sql substring in title or available indexed abstract, first take the 16 missing abstracts. Use the following two Python regular expressions together for the five additional metadata matches. Apply case-insensitively to title, space, abstract.
+pat=re.compile(r'\b(spider|bird|relation(?:al)? database|semantic pars(?:ing|er)|query generation|database quer\w*|natural language quer\w*|tabular question answering|structured quer\w*)\b',re.I)
+rl=re.compile(r'\b(grpo|ppo|rlvr|rl|reinforcement learning|reward\w*|policy optimi\w*)\b',re.I)
+The further 40 are identified by additional_check_plan.txt. All 61 PDF text layers were searched page by page using PyMuPDF and the expression s[\s\-]*q[\s\-]*l with re.I. Pages are 1-based. The single match was reviewed in context. Files are identified by hashes and publisher links.

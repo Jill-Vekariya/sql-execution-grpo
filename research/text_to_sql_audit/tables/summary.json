@@ -1,0 +1,66 @@
+{
+  "classes": {
+    "Eligible": 13,
+    "No qualifying generator update": 41,
+    "Other task or output": 40,
+    "RL for supporting task": 4
+  },
+  "coverage": {
+    "any_positive_pair": "1/9",
+    "broad": "1/9",
+    "primary": "0/9",
+    "spider": "1/9",
+    "strict": "0/9",
+    "subset": "all"
+  },
+  "eligible": 13,
+  "hits": 98,
+  "matched_bird": 0,
+  "matched_pairs": 5,
+  "matched_spider": 1,
+  "preprint_scenarios": [
+    {
+      "arm": "Retail seed 0, SFT vs counterfactual reward",
+      "combined": "0/9",
+      "first_gap": "-0.5",
+      "preprint": "undefined",
+      "verified_gap": "-0.4"
+    },
+    {
+      "arm": "Retail seed 0, SFT vs single-database reward",
+      "combined": "1/10",
+      "first_gap": "3.3",
+      "preprint": "1/1",
+      "verified_gap": "3.3"
+    }
+  ],
+  "records": 10440,
+  "rescreen": 61,
+  "reversals_at_five": [
+    "MTSQL-R1",
+    "SQL-Trail"
+  ],
+  "signs": {
+    "BIRD dev": {
+      "+": 14,
+      "-": 1
+    },
+    "CoSQL in-domain": {
+      "+": 1
+    },
+    "Spider dev": {
+      "+": 10
+    },
+    "Spider test": {
+      "+": 11,
+      "-": 1
+    }
+  },
+  "sql_in_nonhits": [
+    "2026.findings-eacl.31"
+  ],
+  "ties_at_five": [
+    "SQL-ASTRA",
+    "Arctic-Text2SQL-R1"
+  ]
+}

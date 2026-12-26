@@ -1,0 +1,13 @@
+study,size_billions,source_id,source_table,pdf_page,split,sft_ex,rl_ex,difference_pp,second_metric
+ReEx-SQL,7,2026.acl-long.35,4,7,Spider test,84.5,86.4,1.9,NR
+SQL-Trail,3,2026.acl-long.1677,7,16,Spider test,82.9,84.3,1.4,NR
+SQL-Trail,7,2026.acl-long.1677,7,16,Spider test,83.5,87.0,3.5,NR
+SQL-Trail,14,2026.acl-long.1677,7,16,Spider test,86.1,88.5,2.4,NR
+CORES,3,2026.findings-acl.237,8,15,Spider test,70.66,82.25,11.59,NR
+CORES,7,2026.findings-acl.237,8,15,Spider test,81.88,86.77,4.89,NR
+EXPO-SQL,7,2026.findings-acl.1107,9,8,Spider test,88.9,88.2,-0.7,NR
+EXPO-SQL,14,2026.findings-acl.1107,9,8,Spider test,88.3,88.7,0.4,NR
+Arctic-Text2SQL-R1,7,2026.findings-acl.1345,5,6,Spider test,87.9,88.8,0.9,NR
+Arctic-Text2SQL-R1,14,2026.findings-acl.1345,5,6,Spider test,88.3,89.4,1.1,NR
+Arctic-Text2SQL-R1,32,2026.findings-acl.1345,5,6,Spider test,87.6,88.7,1.1,NR
+TRUST-SQL,4,2026.emnlp-main.2560,3,8,Spider test,66.7,82.8,16.1,NR

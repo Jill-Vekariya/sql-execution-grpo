@@ -1,52 +1,39 @@
-# Verifying Reinforcement Learning Gains in Text-to-SQL
+# How Often Are Reported Reinforcement Learning Gains in Text-to-SQL Checked? A Proceedings Audit
 
-This folder supports an audit of published text-to-SQL comparisons. It asks whether an advantage over supervised fine-tuning (SFT) was evaluated again for the same systems on the same questions. The source snapshot is dated 21 December 2026.
+This directory contains the audit data and code for the revised paper. No observations come from the separate model-training project. The 2,304 original selections are combinations of published comparisons.
 
-## Reproduce the reported counts
+## Reproduce the analysis
 
-From the repository root, run the following command with Python 3.10 or later.
-
-```sh
-python research/text_to_sql_audit/reproduce.py
-```
-
-The default run uses only Python's standard library, reads local CSV files, checks their SHA-256 digests, recalculates the outputs and compares them with the saved results. It requires no network connection, model, GPU, credentials or database files. To save a copy, append `--output audit-run` with a new directory name. Run the regression checks with `python research/text_to_sql_audit/test_audit.py`.
-
-| Question | Recorded result |
-|---|---:|
-| Proceedings records screened | 10,440 |
-| Records containing “sql” in title or indexed abstract | 98 |
-| Eligible generator studies | 13 |
-| Studies with an eligible comparison | 9 |
-| Qualifying second assessments among positive focal pairs | 0/9 |
-| Giving Spider development priority | 1/9 |
-| Same five studies and sizes on BIRD and Spider | 0/5 and 1/5 |
-| ReEx-SQL lead on Spider under ordinary execution and test-suite evaluation | 3.0 and 2.1 percentage points |
-| Selections of one extracted comparison per study | 2,304 |
-| Maximum coverage across these selections | 1/8 |
-
-An unreported second assessment leaves the outcome unknown. The counts describe the sampled literature. They cannot show how often RL improves semantic correctness.
-
-The 2,304 selections are combinations of literature rows. The GRPO training project's validation set happens to contain 2,304 questions. Those questions contribute no observations to this analysis. The [duplicate-carrier example](https://github.com/Jill-Vekariya/sql-execution-grpo/blob/31fcd77c70d5f122f79b051f6c30865c0ef8199c/results/phase7_train_shortcuts_20261210.json) illustrates the evaluation problem and is excluded from both study samples.
-
-## Trace the evidence
-
-- [Protocol and definitions](METHODS.md) describe screening, eligibility, comparisons and sensitivity analyses.
-- [Screen](inputs/screen.csv) records the ID and match flags for each proceedings entry. [Decisions](inputs/decisions.csv) gives the full-text disposition, source link and PDF digest for each hit.
-- [Study notes](inputs/studies.csv) summarize the training setup and comparator for the eligible papers. [Pair scores](inputs/pairs.csv) link the extracted rows to the corresponding PDF pages.
-- [Other comparisons](inputs/sensitivity.csv) and [supplementary search](inputs/supplementary_search.csv) are kept separate from the primary comparisons.
-- [Summary](expected/summary.json), [focal pairs](expected/focal_results.csv) and [other differences](expected/sensitivity_results.csv) are machine-readable outputs.
-
-## Optional replay of the title and abstract screen
-
-The saved flags let readers verify the accounting offline. To rerun the text filter, save the original HTML source of the [EACL](https://aclanthology.org/events/eacl-2026/), [ACL](https://aclanthology.org/events/acl-2026/) and [EMNLP](https://aclanthology.org/events/emnlp-2026/) event pages outside the repository as `eacl.html`, `acl.html` and `emnlp.html`. With lxml installed (tested with 6.1.1), run the command below from the repository root.
+Use Python 3.10 or newer in this directory. The following commands use only the standard library, require no network access and never run a model.
 
 ```sh
-python research/text_to_sql_audit/rescreen.py /path/to/event-pages
+python -B reproduce.py
+python -B reproduce.py --output replay
+python -B -m unittest test_audit test_revision
 ```
 
-The script reports changes to IDs or match flags. Later metadata edits or HTML layout changes may cause differences. Original pages, abstracts and third-party PDFs are omitted. Links point to their publishers.
+Choose a fresh output directory. The first two commands check the input digests in SHA256SUMS, reproduce the historical results in expected/ and call recalculate.py to build the revised tables from the row records. They compare all generated table files with tables/. With --output, read replay/audit.json for the revised abstract counts, replay/tables/ for every table, and replay/summary.json for the original results. The legacy summary describes only the original row set. To generate the revised tables separately, run `python -B recalculate.py new_tables`.
 
-## Scope of verification
+## What was checked by people
 
-OpenAI Codex assisted with the search, eligibility coding, table extraction, calculations, documentation and software. The checks reproduce the arithmetic conditional on the supplied coding. They cannot independently decide whether a paper qualifies, whether two checkpoints are comparable, or whether a paper omitted a qualifying assessment. A PDF digest identifies the bytes examined. A changed digest warrants checking the version and relevant tables.
+The authors report that they independently checked the original screening decisions, extracted scores and table locators against the proceedings PDFs and jointly adjudicated comparator classifications. Both also manually checked the 61 additional PDFs, 12 Spider test pairs and all comparator classifications against the sources. The records give the resulting classifications. They do not document individual agreement rates, timestamps or a blinded assessment. OpenAI Codex (GPT-6) assisted with framing, searches, initial extraction and coding, software, analysis and writing.
+
+## What the software checks
+
+The scripts test identifiers, group membership, transcription consistency, counts, arithmetic, seeded selection and output agreement. They cannot establish whether training met the eligibility rule, whether two systems share a starting checkpoint or whether a source omitted an evaluation. The script uses the supplied assessments. In particular, ReEx-SQL's supervised scale and lineage are inferred. Omitting that study leaves 0/8 under either priority. For source and rule details see METHODS.md and DATA_GUIDE.txt.
+
+## Files and results
+
+| Manuscript location | Inputs or procedure | Expected result |
+|---|---|---|
+| Appendix A | inputs/screen.csv, inputs/decisions.csv, inputs/studies.csv, screening_review.csv | 10,440 records, 98 matches, 13 eligible. The 85 exclusions split into 40, 4 and 41. The last group combines the original 2 and 39 without changing eligibility. |
+| Additional PDF check | nonhit_check.csv, additional_check_plan.txt, diagnostic_terms.txt | 16 title-only, 5 targeted and 40 seeded records. The only text-layer SQL match was a decoding-speed evaluation. This diagnostic cannot estimate recall. |
+| Tables 1–3 and B.1 | inputs/pairs.csv, criteria.csv, candidate_decisions.csv, source_pages.csv, inputs/sensitivity.csv | 26 original pairs. Primary coverage 0/9. Any positive comparison by study 1/9. Spider-first 1/9. |
+| Table 4 | recalculate.py, criteria.csv, spider_test_extension.csv | 2,304 original selections, 384 omitting SQL-Trail Table 7, 3,456 adding the two EXPO-SQL test rows, 46,656 adding all 12 test rows including those two. |
+| Preprint analysis | inputs/supplementary_search.csv, seed_differences.csv, historical_searches.csv | Separate preprint scenarios. The two retail arms share a baseline and are alternatives. |
+
+See tables/T1.csv through tables/T4.csv, tables/A1.csv, tables/B1.csv, tables/Spider_test.csv, tables/coverage.csv, tables/other_scores.csv and tables/summary.json. Import fractions as text. Article IDs and PDF links locate the primary evidence. Third-party PDFs and private author records are excluded.
+
+## Optional search replay
+
+Save the original ACL Anthology 2026 event HTML pages as eacl.html, acl.html and emnlp.html in one directory. With lxml installed, run `python -B rescreen.py /path/to/event-pages`. Later page or metadata changes may affect flags. This replay tests the title and abstract filter. It does not repeat human full-text assessment.

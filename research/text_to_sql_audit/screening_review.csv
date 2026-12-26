@@ -1,0 +1,99 @@
+id,prior_reason,revision_group,topic_or_decision,pdf_pages,objective_term_pages,assessment_term_pages,source
+2026.eacl-long.64,No new reward-optimized SQL policy,No qualifying generator update,Clinical cohort questions,46,9 12,37,https://aclanthology.org/2026.eacl-long.64/
+2026.eacl-long.143,Other task or output,Other task or output,API benchmark,33,11,none,https://aclanthology.org/2026.eacl-long.143/
+2026.findings-eacl.134,No new reward-optimized SQL policy,No qualifying generator update,Schema linking,15,none,5 12,https://aclanthology.org/2026.findings-eacl.134/
+2026.findings-eacl.161,Other task or output,Other task or output,Tabular fact verification,31,10 17,none,https://aclanthology.org/2026.findings-eacl.161/
+2026.findings-eacl.186,Alignment by DPO or offline distillation,No qualifying generator update,"DPO for correction, PDF p. 4",16,3 4 10 11,none,https://aclanthology.org/2026.findings-eacl.186/
+2026.findings-eacl.236,No new reward-optimized SQL policy,No qualifying generator update,Bidirectional schema retrieval,31,12 19,none,https://aclanthology.org/2026.findings-eacl.236/
+2026.findings-eacl.316,Other task or output,Other task or output,Access-control benchmark,17,10 11 12,none,https://aclanthology.org/2026.findings-eacl.316/
+2026.acl-long.35,Generator RL with EX pair,Eligible,Reward-trained SQL with direct SFT row,24,1 2 3 4 5 6 7 9 10 11 12 13 16,2 4 5 6 7 13 14 15 16,https://aclanthology.org/2026.acl-long.35/
+2026.acl-long.116,No new reward-optimized SQL policy,No qualifying generator update,"Refinement, RL as prior or future work",19,1 9 10 12,none,https://aclanthology.org/2026.acl-long.116/
+2026.acl-long.221,Other task or output,Other task or output,Clinical calculators,29,3 12 13,none,https://aclanthology.org/2026.acl-long.221/
+2026.acl-long.257,No new reward-optimized SQL policy,No qualifying generator update,Evaluation metric,28,9 10 17,1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18,https://aclanthology.org/2026.acl-long.257/
+2026.acl-long.313,No new reward-optimized SQL policy,No qualifying generator update,Candidate selection without training,17,10,3,https://aclanthology.org/2026.acl-long.313/
+2026.acl-long.402,No new reward-optimized SQL policy,No qualifying generator update,Gold-query rewriting and supervised transfer,19,none,4 5 6 7 8 9 13 14 15 18 19,https://aclanthology.org/2026.acl-long.402/
+2026.acl-long.591,Other task or output,Other task or output,Table pruning for QA,17,2 3 6 10 11 13,5 6 14,https://aclanthology.org/2026.acl-long.591/
+2026.acl-long.804,Other task or output,Other task or output,Graph query language,18,none,4 5 7 8 9 12 13 14 15 16 17,https://aclanthology.org/2026.acl-long.804/
+2026.acl-long.837,No new reward-optimized SQL policy,No qualifying generator update,Generation with back-translation,16,none,11,https://aclanthology.org/2026.acl-long.837/
+2026.acl-long.926,No new reward-optimized SQL policy,No qualifying generator update,Contamination probe,18,none,14,https://aclanthology.org/2026.acl-long.926/
+2026.acl-long.1242,Other task or output,Other task or output,Tool reasoning benchmark,21,12,4 9 10 12 18,https://aclanthology.org/2026.acl-long.1242/
+2026.acl-long.1476,Other task or output,Other task or output,Graph language benchmark,26,none,4 6 13 14,https://aclanthology.org/2026.acl-long.1476/
+2026.acl-long.1556,Other task or output,Other task or output,Analytics agents,26,none,6 8 20 21,https://aclanthology.org/2026.acl-long.1556/
+2026.acl-long.1563,Generator RL with EX pair,Eligible,Multi-turn SQL policy,34,1 2 3 4 5 6 7 8 9 10 11 13 14 15 16 17,5 6 7 8 13 16 17 18 19,https://aclanthology.org/2026.acl-long.1563/
+2026.acl-long.1601,Other task or output,Other task or output,Cypher generation,18,none,2 5,https://aclanthology.org/2026.acl-long.1601/
+2026.acl-long.1677,Generator RL with EX pair,Eligible,Feedback-trained SQL policy,23,1 2 3 4 5 6 7 8 9 10 11 12 14 15 16 17 18,none,https://aclanthology.org/2026.acl-long.1677/
+2026.acl-long.1826,Other task or output,Other task or output,Table retrieval,15,9,12,https://aclanthology.org/2026.acl-long.1826/
+2026.acl-long.2107,No new reward-optimized SQL policy,No qualifying generator update,Role-based reasoning,18,10 11,1 2 3 4 5 6 7 8 9 10 12 13 14 15 18,https://aclanthology.org/2026.acl-long.2107/
+2026.acl-short.48,No new reward-optimized SQL policy,No qualifying generator update,Parallel exploration,31,6 9,4 13 18,https://aclanthology.org/2026.acl-short.48/
+2026.findings-acl.36,Other task or output,Other task or output,OverpassQL,22,12,2 4 7 8 10 14,https://aclanthology.org/2026.findings-acl.36/
+2026.findings-acl.100,Other task or output,Other task or output,Memory operations,15,10 11,none,https://aclanthology.org/2026.findings-acl.100/
+2026.findings-acl.237,Generator RL with EX pair,Eligible,SQL policy trained on ProcQA,21,1 2 3 4 6 7 8 9 10 11 12 14 15 16 17,5 6 11 13,https://aclanthology.org/2026.findings-acl.237/
+2026.findings-acl.253,No new reward-optimized SQL policy,No qualifying generator update,Decomposition and self-correction,19,10,none,https://aclanthology.org/2026.findings-acl.253/
+2026.findings-acl.347,Other task or output,Other task or output,Open-domain tabular QA,26,none,3 7 9,https://aclanthology.org/2026.findings-acl.347/
+2026.findings-acl.369,Other task or output,Other task or output,Schema routing,15,2 10 11 13,6 7 8,https://aclanthology.org/2026.findings-acl.369/
+2026.findings-acl.453,Other task or output,Other task or output,Table summarization,18,none,6 7 8 9,https://aclanthology.org/2026.findings-acl.453/
+2026.findings-acl.635,Other task or output,Other task or output,Table retrieval,24,12,none,https://aclanthology.org/2026.findings-acl.635/
+2026.findings-acl.719,No new reward-optimized SQL policy,No qualifying generator update,Training-free memory adaptation,17,2 9 10 11,5 6 7 15,https://aclanthology.org/2026.findings-acl.719/
+2026.findings-acl.842,Other task or output,Other task or output,Rule discovery,18,5 6 8 10 11 14 15,4 13,https://aclanthology.org/2026.findings-acl.842/
+2026.findings-acl.920,Generator RL with EX pair,Eligible,Tool-using SQL policy,18,1 2 3 4 5 6 8 9 10 11 12 13 14 15,11,https://aclanthology.org/2026.findings-acl.920/
+2026.findings-acl.1007,No new reward-optimized SQL policy,No qualifying generator update,Refusal behavior,18,none,2 15,https://aclanthology.org/2026.findings-acl.1007/
+2026.findings-acl.1107,Generator RL with EX pair,Eligible,Clause-level policy optimization,20,1 2 3 5 6 7 8 9 11 12 13 16 17,13 14,https://aclanthology.org/2026.findings-acl.1107/
+2026.findings-acl.1286,No new reward-optimized SQL policy,No qualifying generator update,Probing with rule verification,19,none,3 6 7 8 9 15,https://aclanthology.org/2026.findings-acl.1286/
+2026.findings-acl.1345,Generator RL with EX pair,Eligible,Execution rewards,30,1 2 3 4 5 6 7 9 10 11 12 13 14 18,none,https://aclanthology.org/2026.findings-acl.1345/
+2026.findings-acl.1544,No new reward-optimized SQL policy,No qualifying generator update,Execution traces,17,3 8,none,https://aclanthology.org/2026.findings-acl.1544/
+2026.findings-acl.1654,No new reward-optimized SQL policy,No qualifying generator update,Multi-turn interaction,23,9 10 14,4 18,https://aclanthology.org/2026.findings-acl.1654/
+2026.findings-acl.1677,No new reward-optimized SQL policy,No qualifying generator update,Supervised self-improvement,21,none,4 9 13,https://aclanthology.org/2026.findings-acl.1677/
+2026.findings-acl.1959,No new reward-optimized SQL policy,No qualifying generator update,Exploration and imported RL baselines,21,7 11,none,https://aclanthology.org/2026.findings-acl.1959/
+2026.findings-acl.2146,"Selector, memory or schema RL",RL for supporting task,Ranking reward,19,4 7 10 11 13,none,https://aclanthology.org/2026.findings-acl.2146/
+2026.emnlp-main.23,No new reward-optimized SQL policy,No qualifying generator update,Cross-dialect evaluation,14,none,1,https://aclanthology.org/2026.emnlp-main.23/
+2026.emnlp-main.89,Other task or output,Other task or output,Table retrieval,33,none,none,https://aclanthology.org/2026.emnlp-main.89/
+2026.emnlp-main.459,No new reward-optimized SQL policy,No qualifying generator update,Cache precomputation,13,none,2,https://aclanthology.org/2026.emnlp-main.459/
+2026.emnlp-main.465,No new reward-optimized SQL policy,No qualifying generator update,Information-gap diagnosis,33,11 12 14,16,https://aclanthology.org/2026.emnlp-main.465/
+2026.emnlp-main.922,Other task or output,Other task or output,Data analysis,23,1 2 3 4 5 6 7 9 10 11 12 13,9 18 22,https://aclanthology.org/2026.emnlp-main.922/
+2026.emnlp-main.1036,Generator RL no qualifying task SFT,Eligible,"Agent training, no SQL SFT arm",20,1 2 4 6 7 9 10 11 12 13 18,7 13 16 19,https://aclanthology.org/2026.emnlp-main.1036/
+2026.emnlp-main.1267,No new reward-optimized SQL policy,No qualifying generator update,Agent benchmark,26,10,6 9 20 26,https://aclanthology.org/2026.emnlp-main.1267/
+2026.emnlp-main.1345,No new reward-optimized SQL policy,No qualifying generator update,"Part-NPO and recovery SFT, PDF pp. 4–5",21,1 2 3 4 5 6 7 8 9 11 12 13 14 15 17 18 19 20 21,14,https://aclanthology.org/2026.emnlp-main.1345/
+2026.emnlp-main.1353,Other task or output,Other task or output,Medical agent benchmark,25,none,6 7 14 15 16,https://aclanthology.org/2026.emnlp-main.1353/
+2026.emnlp-main.1493,Other task or output,Other task or output,SQL-to-SQL rewrite,15,1 2 3 4 5 6 7 8 9 10 11 13,3 11,https://aclanthology.org/2026.emnlp-main.1493/
+2026.emnlp-main.1589,Other task or output,Other task or output,Retrieval routing,25,11,5 6 7 8 13 15 18 19 20,https://aclanthology.org/2026.emnlp-main.1589/
+2026.emnlp-main.1688,No new reward-optimized SQL policy,No qualifying generator update,"Schema objective, comparison with existing GRPO model, PDF p. 7",15,3 7 9 10 11,5 10,https://aclanthology.org/2026.emnlp-main.1688/
+2026.emnlp-main.1792,Other task or output,Other task or output,Composition benchmark,16,none,4,https://aclanthology.org/2026.emnlp-main.1792/
+2026.emnlp-main.1872,Other task or output,Other task or output,Analytics benchmark,27,13,25,https://aclanthology.org/2026.emnlp-main.1872/
+2026.emnlp-main.1880,"Selector, memory or schema RL",RL for supporting task,Candidate judge,19,1 2 3 4 5 8 9 11 13 14 15 16,12,https://aclanthology.org/2026.emnlp-main.1880/
+2026.emnlp-main.1947,Other task or output,Other task or output,Table QA,13,12,5,https://aclanthology.org/2026.emnlp-main.1947/
+2026.emnlp-main.1958,No new reward-optimized SQL policy,No qualifying generator update,Tree search,29,1 3 10 11,none,https://aclanthology.org/2026.emnlp-main.1958/
+2026.emnlp-main.1986,"Selector, memory or schema RL",RL for supporting task,Memory selectors,24,1 2 3 4 5 6 7 8 9 10 11 12 14 15,none,https://aclanthology.org/2026.emnlp-main.1986/
+2026.emnlp-main.2019,"Selector, memory or schema RL",RL for supporting task,Schema token selection,23,1 2 5 6 7 8 9 10 13 18 21 23,5,https://aclanthology.org/2026.emnlp-main.2019/
+2026.emnlp-main.2446,No new reward-optimized SQL policy,No qualifying generator update,Training-free intent probing,12,1 2 5 8 9,10,https://aclanthology.org/2026.emnlp-main.2446/
+2026.emnlp-main.2454,No new reward-optimized SQL policy,No qualifying generator update,Conversational benchmark,20,11,2 4 9,https://aclanthology.org/2026.emnlp-main.2454/
+2026.emnlp-main.2560,Generator RL with EX pair,Eligible,Unknown-schema SQL generator,24,1 2 3 4 5 6 8 9 10 11 12 13 14 15 16 18 19,14,https://aclanthology.org/2026.emnlp-main.2560/
+2026.emnlp-main.2594,Other task or output,Other task or output,Table-text task,20,none,6 10 13,https://aclanthology.org/2026.emnlp-main.2594/
+2026.emnlp-main.2686,No new reward-optimized SQL policy,No qualifying generator update,Training with validated traces,24,2 9 11,none,https://aclanthology.org/2026.emnlp-main.2686/
+2026.findings-emnlp.436,Other task or output,Other task or output,GPU optimization,16,10,7,https://aclanthology.org/2026.findings-emnlp.436/
+2026.findings-emnlp.467,No new reward-optimized SQL policy,No qualifying generator update,Single or multiple queries,30,12,2 9 16 17 27,https://aclanthology.org/2026.findings-emnlp.467/
+2026.findings-emnlp.593,No new reward-optimized SQL policy,No qualifying generator update,History benchmark,23,11,none,https://aclanthology.org/2026.findings-emnlp.593/
+2026.findings-emnlp.717,Alignment by DPO or offline distillation,No qualifying generator update,"Offline teacher alignment, PDF p. 6",29,1 2 3 4 6 7 9 10 11 13 14 15 17 28 29,none,https://aclanthology.org/2026.findings-emnlp.717/
+2026.findings-emnlp.834,Generator RL no qualifying task SFT,Eligible,"Progressive policy rewards, external SFT comparisons",21,1 2 3 4 6 7 8 9 10 11 12 14 15 16 17 18 19,2 3 5 6 7 8 18 19,https://aclanthology.org/2026.findings-emnlp.834/
+2026.findings-emnlp.869,Other task or output,Other task or output,Stock table QA,24,12,4 9 16 18,https://aclanthology.org/2026.findings-emnlp.869/
+2026.findings-emnlp.951,Generator RL other outcome,Eligible,"Interactive repair policy, success endpoint",22,1 2 3 4 5 6 7 8 9 11 12 14 15 16 17 18 19,8 12,https://aclanthology.org/2026.findings-emnlp.951/
+2026.findings-emnlp.965,Other task or output,Other task or output,Linker and bridge path prediction,17,none,14,https://aclanthology.org/2026.findings-emnlp.965/
+2026.findings-emnlp.1025,No new reward-optimized SQL policy,No qualifying generator update,Budgeted search,28,10 13,15 22,https://aclanthology.org/2026.findings-emnlp.1025/
+2026.findings-emnlp.1128,Generator RL no qualifying task SFT,Eligible,"Step rewards, no related SFT pair",19,1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17,3 4 5 9 12 13,https://aclanthology.org/2026.findings-emnlp.1128/
+2026.findings-emnlp.1229,Other task or output,Other task or output,Multimodal data analysis,22,11 12,3 4 10 13 15,https://aclanthology.org/2026.findings-emnlp.1229/
+2026.findings-emnlp.1279,Other task or output,Other task or output,Analytics,24,none,15,https://aclanthology.org/2026.findings-emnlp.1279/
+2026.findings-emnlp.1533,Generator RL with EX pair,Eligible,Two RL stages,22,1 2 3 4 5 6 7 8 9 10 12 13 14 16,none,https://aclanthology.org/2026.findings-emnlp.1533/
+2026.findings-emnlp.1543,Other task or output,Other task or output,Tabular QA,17,10,3 6,https://aclanthology.org/2026.findings-emnlp.1543/
+2026.findings-emnlp.1623,Other task or output,Other task or output,Hierarchical tables,30,10,20,https://aclanthology.org/2026.findings-emnlp.1623/
+2026.findings-emnlp.1653,Other task or output,Other task or output,Retrieval benchmark,19,none,1 2 3 5 10,https://aclanthology.org/2026.findings-emnlp.1653/
+2026.findings-emnlp.1717,Other task or output,Other task or output,Table transformation,22,none,5 6 7 8 14 15 16,https://aclanthology.org/2026.findings-emnlp.1717/
+2026.findings-emnlp.1752,No new reward-optimized SQL policy,No qualifying generator update,Constrained decoding,14,none,9,https://aclanthology.org/2026.findings-emnlp.1752/
+2026.findings-emnlp.1772,No new reward-optimized SQL policy,No qualifying generator update,"Data synthesis, explicit SFT restriction, PDF p. 6",21,1 2 6 9 11 15 16,6 12,https://aclanthology.org/2026.findings-emnlp.1772/
+2026.findings-emnlp.1777,Other task or output,Other task or output,Elasticsearch language,19,2 9,5 6 13 16,https://aclanthology.org/2026.findings-emnlp.1777/
+2026.findings-emnlp.1867,Other task or output,Other task or output,Knowledge graph construction,22,none,3 7 8 9 14 17,https://aclanthology.org/2026.findings-emnlp.1867/
+2026.findings-emnlp.1961,Other task or output,Other task or output,Knowledge graph construction,19,none,4 10,https://aclanthology.org/2026.findings-emnlp.1961/
+2026.findings-emnlp.1971,No new reward-optimized SQL policy,No qualifying generator update,Enterprise benchmark,33,9 11,15 16 17,https://aclanthology.org/2026.findings-emnlp.1971/
+2026.findings-emnlp.2032,No new reward-optimized SQL policy,No qualifying generator update,Knowledge mining,22,11,none,https://aclanthology.org/2026.findings-emnlp.2032/
+2026.findings-emnlp.2210,Other task or output,Other task or output,Cohort and feature extraction,33,none,33,https://aclanthology.org/2026.findings-emnlp.2210/
+2026.findings-emnlp.2390,No new reward-optimized SQL policy,No qualifying generator update,"DPO, PDF pp. 3–4 and 8",11,3 4 8 9,3 4 7 8,https://aclanthology.org/2026.findings-emnlp.2390/
+2026.findings-emnlp.2422,No new reward-optimized SQL policy,No qualifying generator update,Query plan transfer,20,none,3 7 10 11 13,https://aclanthology.org/2026.findings-emnlp.2422/
+2026.findings-emnlp.2466,No new reward-optimized SQL policy,No qualifying generator update,Memory-based selection,19,10,3,https://aclanthology.org/2026.findings-emnlp.2466/

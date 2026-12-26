@@ -1,0 +1,61 @@
+id,study,locator,size_B,contrast,disposition
+2026.acl-long.35,ReEx-SQL,T4 PDF 7,7,BIRD dev,Retained in original grid
+2026.acl-long.35,ReEx-SQL,T4 PDF 7,7,Spider dev,Retained in original grid
+2026.acl-long.1563,MTSQL-R1,T2 PDF 7,1.7,CoSQL in-domain,Retained in original grid
+2026.acl-long.1677,SQL-Trail,T6 PDF 16,7,BIRD dev,Retained in original grid
+2026.acl-long.1677,SQL-Trail,T7 PDF 16,3,BIRD dev,Retained in original grid
+2026.acl-long.1677,SQL-Trail,T7 PDF 16,14,BIRD dev,Retained in original grid
+2026.acl-long.1677,SQL-Trail,T7 PDF 16,3,Spider dev,Retained in original grid
+2026.acl-long.1677,SQL-Trail,T7 PDF 16,7,Spider dev,Retained in original grid
+2026.acl-long.1677,SQL-Trail,T7 PDF 16,14,Spider dev,Retained in original grid
+2026.findings-acl.237,CORES,T8 PDF 15,3,BIRD dev,Retained in original grid
+2026.findings-acl.237,CORES,T8 PDF 15,7,BIRD dev,Retained in original grid
+2026.findings-acl.237,CORES,T8 PDF 15,3,Spider dev,Retained in original grid
+2026.findings-acl.237,CORES,T8 PDF 15,7,Spider dev,Retained in original grid
+2026.findings-acl.920,SQL-ASTRA,T1 PDF 6,7,BIRD dev,Retained in original grid
+2026.findings-acl.920,SQL-ASTRA,T1 PDF 6,32,BIRD dev,Retained in original grid
+2026.findings-acl.920,SQL-ASTRA,T1 PDF 6,7,Spider dev,Retained in original grid
+2026.findings-acl.920,SQL-ASTRA,T1 PDF 6,32,Spider dev,Retained in original grid
+2026.findings-acl.1107,EXPO-SQL,T9 PDF 8,7,BIRD dev,Retained in original grid
+2026.findings-acl.1107,EXPO-SQL,T9 PDF 8,14,BIRD dev,Retained in original grid
+2026.findings-acl.1107,EXPO-SQL,T9 PDF 8,7,Spider dev,Retained in original grid
+2026.findings-acl.1107,EXPO-SQL,T9 PDF 8,14,Spider dev,Retained in original grid
+2026.findings-acl.1345,Arctic-Text2SQL-R1,T5 PDF 6,7,BIRD dev,Retained in original grid
+2026.findings-acl.1345,Arctic-Text2SQL-R1,T5 PDF 6,14,BIRD dev,Retained in original grid
+2026.findings-acl.1345,Arctic-Text2SQL-R1,T5 PDF 6,32,BIRD dev,Retained in original grid
+2026.emnlp-main.2560,TRUST-SQL,T3 PDF 8,4,BIRD dev,Retained in original grid
+2026.findings-emnlp.1533,Ada-SQL,T6 PDF 6,7,BIRD dev,Retained in original grid
+2026.acl-long.35,ReEx-SQL,T4 PDF 7,7,"Spider-Syn, direct SFT vs execution-aware RL","Variant of same pair, outside development grid"
+2026.acl-long.35,ReEx-SQL,T4 PDF 7,7,"Spider-Realistic, direct SFT vs execution-aware RL","Variant of same pair, outside development grid"
+2026.acl-long.35,ReEx-SQL,T4 PDF 7,7,"Spider dev, standard RL vs execution-aware RL",RL compared with RL
+2026.acl-long.1677,SQL-Trail,T6 PDF 16,7,"BIRD dev, SFT vs RL majority voting",Greedy takes priority within T6
+2026.findings-emnlp.834,Progress-SQL,T1 PDF 7,7,"Spider dev, external OmniSQL vs Progress-SQL",External baseline absent from T13
+2026.findings-emnlp.834,Progress-SQL,T1 PDF 7,7,"Spider dev, external SFT CodeS vs Progress-SQL",External baseline absent from T13
+2026.findings-emnlp.951,SCOPE-SQL,T2 PDF 7,7,"Query repair subset, full SFT vs RL","Repair success, not EX"
+2026.findings-emnlp.1533,Ada-SQL,T3 PDF 7,7,"BIRD dev, original OmniSQL vs final model","Earlier ancestor, immediate cold-start checkpoint available"
+2611.34363v1,Single-Database Rewards,T2 PDF 4,3.35,"Retail seed 0, SFT vs counterfactual reward","Separate sampled preprint, proposed arm"
+2611.34363v1,Single-Database Rewards,T2 PDF 4,3.35,"Retail seed 0, SFT vs single-database reward","Separate sampled preprint, alternate control"
+2026.acl-long.35,ReEx-SQL,T4 PDF 7,7,Spider test,Spider test extension only
+2026.acl-long.1677,SQL-Trail,T7 PDF 16,3,Spider test,Spider test extension only
+2026.acl-long.1677,SQL-Trail,T7 PDF 16,7,Spider test,Spider test extension only
+2026.acl-long.1677,SQL-Trail,T7 PDF 16,14,Spider test,Spider test extension only
+2026.findings-acl.237,CORES,T8 PDF 15,3,Spider test,Spider test extension only
+2026.findings-acl.237,CORES,T8 PDF 15,7,Spider test,Spider test extension only
+2026.findings-acl.1107,EXPO-SQL,T9 PDF 8,7,Spider test,Spider test extension only
+2026.findings-acl.1107,EXPO-SQL,T9 PDF 8,14,Spider test,Spider test extension only
+2026.findings-acl.1345,Arctic-Text2SQL-R1,T5 PDF 6,7,Spider test,Spider test extension only
+2026.findings-acl.1345,Arctic-Text2SQL-R1,T5 PDF 6,14,Spider test,Spider test extension only
+2026.findings-acl.1345,Arctic-Text2SQL-R1,T5 PDF 6,32,Spider test,Spider test extension only
+2026.emnlp-main.2560,TRUST-SQL,T3 PDF 8,4,Spider test,Spider test extension only
+2026.acl-long.1677,SQL-Trail,"T1, T7",,3B BIRD and 7B Spider dev,Do not substitute full-system values from a different table with uncertain decoding
+2026.acl-long.1677,SQL-Trail,T7,,7B BIRD dev,Table 6 contains earlier qualifying pair with greedy decoding
+2026.emnlp-main.2560,TRUST-SQL,T3,,RL only,Use full training pipeline
+2026.findings-acl.237,CORES,T8,,PI variant,Additional Python pivot method
+2026.findings-emnlp.1533,Ada-SQL,T15,,OmniSQL vs final Spider dev,No paired immediate SFT stage for this split
+2026.acl-long.1563,MTSQL-R1,T2,,Earlier warm-start rounds,Last supervised round selected
+2026.acl-long.35,ReEx-SQL,T4,,Direct output without post-training,No task SFT
+2026.findings-emnlp.834,Progress-SQL,T13,,Common-data comparison,No eligible supervised arm
+2026.findings-emnlp.1128,FineStep,T1,,External SFT rows,No eligible supervised arm
+2026.emnlp-main.1036,DART,"T6, App. B.3 and B.4",,SQL versus QA,No qualifying SQL SFT arm
+2510.08896v1,HES-SQL,T1 and Fig. 4,,Cold start,"Preprint, no isolated SFT pair"
+2611.29930v1,Reward Blindness,Simulation,,Simulation,"Preprint, no qualifying generator"

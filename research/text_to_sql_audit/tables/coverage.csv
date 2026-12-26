@@ -1,0 +1,11 @@
+subset,primary,strict,broad,spider,any_positive_pair
+all,0/9,0/9,1/9,1/9,1/9
+sequential,0/4,0/4,1/4,0/4,0/4
+exclude released,0/6,0/6,1/6,1/6,1/6
+exclude released and inferred,0/5,0/5,1/5,0/5,0/5
+exclude ReEx and SQL-ASTRA,0/7,0/7,1/7,0/7,0/7
+exclude ReEx-SQL,0/8,0/8,1/8,0/8,0/8
+exclude SQL-ASTRA,0/8,0/8,1/8,1/8,1/8
+exclude MTSQL-R1,0/8,0/8,0/8,1/8,1/8
+exclude Progress-SQL,0/9,0/9,1/9,1/9,1/9
+exclude Arctic-Text2SQL-R1,0/8,0/8,1/8,1/8,1/8
